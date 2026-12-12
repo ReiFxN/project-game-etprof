@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     index.html — STRUKTUR SAJA, TANPA LOGIKA
+     ----------------------------------------------------------------------------
+     Markup ini sudah lengkap dan TIDAK perlu diubah. Yang kosong adalah
+     style.css, transisi.js, save.js, dan app.js. Jadi halaman akan tampil
+     sebagai teks polos bertumpuk sampai kamu mengisi style.css.
+
+     Kenapa markup disediakan: yang sedang dipelajari adalah LOGIKA, bukan
+     penulisan tag. Semua penghubung ke JavaScript sudah dipasang lewat
+     atribut data-*.
+
+     Atribut yang dipakai (hafalkan lima ini):
+
+       data-scene="pasar"        nama scene. Dipakai transisi.js untuk memilih
+                                 <section> mana yang ditampilkan.
+       data-pergi="sungai"       tombol: pindah ke scene bernama "sungai".
+       data-aksi="simpan"        tombol panel: simpan / muat / hapus.
+       data-slot="1"             nomor slot simpanan (0 = otomatis).
+       data-ambil / data-dialog  id barang bukti / id dialog. Dicatat di state,
+                                 jadi ikut tersimpan.
+
+     Perhatikan: yang disimpan adalah NAMA, bukan id elemen. Menambah scene
+     cukup menambah satu tombol dan satu <section> — tidak ada daftar lain
+     yang harus ikut diperbarui.
+     ========================================================================== -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan — Simpan &amp; Lanjutkan</title>
+
+<!-- Mencegah browser meminta /favicon.ico yang tidak ada, supaya console
+     tidak menampilkan 404 yang mengganggu saat mencari error sungguhan. -->
+<link rel="icon" href="data:,">
+
+<!-- style.css masih KOSONG. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- KEPALA
+       #waktu dan #bab sengaja di sini, bukan di dalam scene: keduanya milik
+       seluruh permainan, bukan milik satu ruangan.
+
+       #btn-lanjut adalah inti tugas ini: memuat simpanan TERBARU dari slot
+       mana pun, supaya pemain bisa "tinggal load game" saat mau main lagi. -->
+  <header id="kepala">
+    <h1>Simpan &amp; Lanjutkan</h1>
+
+    <nav id="nav">
+      <button type="button" data-pergi="pasar">Pasar</button>
+      <button type="button" data-pergi="sungai">Sungai</button>
+      <button type="button" data-pergi="balai">Balai Desa</button>
+    </nav>
+
+    <button type="button" id="btn-lanjut">Lanjutkan</button>
+
+    <span id="bab" title="bab cerita">Bab 1</span>
+    <span id="waktu" title="waktu bermain">0:00</span>
+  </header>
+
+  <!-- PANGGUNG
+       Semua scene ada di sini sejak awal, hanya satu yang terlihat.
+
+       Kenapa tidak membuat elemen baru tiap pindah? Karena menyembunyikan
+       jauh lebih murah, dan isi scene tidak hilang saat ditinggal. Kalau
+       scene dibuat ulang, semua state di dalamnya ikut lenyap.
+
+       Atribut hidden di sini akan DIABAIKAN browser sampai style.css
+       menulis aturan .scene[hidden] { display: none }. Itu bukan bug —
+       atribut hidden kalah oleh aturan display apa pun. -->
+  <main id="panggung">
+
+    <section class="scene" data-scene="pasar">
+      <h2>Pasar</h2>
+      <p class="ket">Los dagangan masih basah. Ada yang aneh di balik meja ikan.</p>
+      <p>
+        <button type="button" data-ambil="keris">Ambil keris</button>
+        <button type="button" data-ambil="nota">Ambil nota</button>
+        <button type="button" data-dialog="pasar-meja">Baca meja ikan</button>
+        <span class="tanda" data-dialog-tanda="pasar-meja">belum dibaca</span>
+      </p>
+    </section>
+
+    <section class="scene" data-scene="sungai">
+      <h2>Sungai</h2>
+      <p class="ket">Airnya keruh. Sebuah perahu ditambatkan tanpa pemilik.</p>
+      <p>
+        <button type="button" data-ambil="tali">Ambil tali</button>
+        <button type="button" data-ambil="lampu">Ambil lampu</button>
+        <button type="button" data-dialog="sungai-perahu">Periksa perahu</button>
+        <span class="tanda" data-dialog-tanda="sungai-perahu">belum dibaca</span>
+      </p>
+    </section>
+
+    <section class="scene" data-scene="balai">
+      <h2>Balai Desa</h2>
+      <p class="ket">Kursi-kursi ditata menghadap satu meja panjang.</p>
+      <p>
+        <button type="button" data-ambil="surat">Ambil surat</button>
+        <button type="button" data-dialog="balai-meja">Baca surat meja</button>
+        <span class="tanda" data-dialog-tanda="balai-meja">belum dibaca</span>
+      </p>
+    </section>
+
+    <!-- POSISI PEMAIN
+         Di game sungguhan ini koordinat dunia hasil gerak karakter. Di sini
+         diganti penggeser supaya bisa diubah tanpa menunggu game.js.
+
+         Inilah contoh hal yang HARUS ikut tersimpan: kalau tidak, pemain
+         memuat save dan mendapati dirinya di tempat lain. -->
+    <div id="posisi">
+      <label for="geser-posisi">Posisi pemain</label>
+      <input type="range" id="geser-posisi" min="0" max="2400" step="10" value="300">
+      <output id="nilai-posisi">300</output>
+    </div>
+
+  </main>
+
+  <!-- PANEL SIMPAN
+       Slot 0 khusus simpanan otomatis: hanya punya tombol Muat, tidak punya
+       Simpan. Kalau tombol Simpan dipasang di slot 0, pemain bisa menimpa
+       simpanan otomatis dan kehilangan progres tanpa sadar.
+
+       data-info="1" dipakai app.js untuk menulis ringkasan slot. Dipisah
+       dari .slot karena .slot juga membungkus tombol. -->
+  <aside id="panel-save">
+    <h2>Simpan</h2>
+
+    <ul id="daftar-bukti"></ul>
+
+    <div class="slot" data-slot="0">
+      <div class="slot-teks">
+        <span class="slot-nama">Otomatis</span>
+        <span class="slot-info kosong" data-info="0">kosong</span>
+      </div>
+      <div class="slot-aksi">
+        <button type="button" data-aksi="muat" data-slot="0">Muat</button>
+      </div>
+    </div>
+
+    <div class="slot" data-slot="1">
+      <div class="slot-teks">
+        <span class="slot-nama">Slot 1</span>
+        <span class="slot-info kosong" data-info="1">kosong</span>
+      </div>
+      <div class="slot-aksi">
+        <button type="button" data-aksi="simpan" data-slot="1">Simpan</button>
+        <button type="button" data-aksi="muat" data-slot="1">Muat</button>
+        <button type="button" data-aksi="hapus" data-slot="1">Hapus</button>
+      </div>
+    </div>
+
+    <div class="slot" data-slot="2">
+      <div class="slot-teks">
+        <span class="slot-nama">Slot 2</span>
+        <span class="slot-info kosong" data-info="2">kosong</span>
+      </div>
+      <div class="slot-aksi">
+        <button type="button" data-aksi="simpan" data-slot="2">Simpan</button>
+        <button type="button" data-aksi="muat" data-slot="2">Muat</button>
+        <button type="button" data-aksi="hapus" data-slot="2">Hapus</button>
+      </div>
+    </div>
+
+    <div class="slot" data-slot="3">
+      <div class="slot-teks">
+        <span class="slot-nama">Slot 3</span>
+        <span class="slot-info kosong" data-info="3">kosong</span>
+      </div>
+      <div class="slot-aksi">
+        <button type="button" data-aksi="simpan" data-slot="3">Simpan</button>
+        <button type="button" data-aksi="muat" data-slot="3">Muat</button>
+        <button type="button" data-aksi="hapus" data-slot="3">Hapus</button>
+      </div>
+    </div>
+
+    <p class="petunjuk">Otomatis tersimpan setiap ganti scene, ambil bukti,
+      baca dialog, dan ubah posisi.</p>
+  </aside>
+
+  <!-- STATUS
+       Satu tempat untuk semua pesan: berhasil, gagal, atau informasi.
+       role="status" + aria-live membuat pembaca layar ikut membacanya. -->
+  <div id="status" role="status" aria-live="polite">siap</div>
+
+</div>
+
+<!-- TIRAI
+       Elemen terakhir di body, menutupi seluruh layar. Urutan di sini penting:
+       karena letaknya paling bawah, dia otomatis berada di atas semua elemen
+       sebelumnya. Saat diam dia tak terlihat dan tidak menangkap klik.
+
+       Jangan taruh tirai di dalam #app — grid akan menganggapnya sel dan
+       merusak tata letak. -->
+<div id="tirai"></div>
+
+<!-- Urutan pemuatan WAJIB seperti ini:
+
+       1. transisi.js   — tidak butuh apa pun
+       2. save.js       — tidak butuh apa pun
+       3. app.js        — butuh dua yang di atas
+
+     Kalau app.js dimuat lebih dulu, `Scene` dan `Save` belum ada dan halaman
+     langsung error. Script di akhir body supaya elemen yang dicarinya sudah
+     ada di DOM.
+
+     Ketiga file itu sekarang hanya berisi komentar. Isi sendiri sesuai
+     LANGKAH di masing-masing file. -->
+<script src="transisi.js"></script>
+<script src="save.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

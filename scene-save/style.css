@@ -1,0 +1,227 @@
+/* ============================================================================
+   style.css — KERANGKA KOSONG
+   ----------------------------------------------------------------------------
+   Isinya hanya petunjuk. Tulis sendiri, urut dari 1 sampai 5.
+
+   Sebelum diisi, halaman tampil sebagai teks polos: semua scene menumpuk
+   (karena atribut hidden belum didukung aturan apa pun), panel simpan jatuh
+   di bawah isi, dan tirai belum terlihat sama sekali. Itu kondisi awal yang
+   benar.
+
+   Yang diatur di sini:
+     #app         tata letak dua kolom (isi di kiri, panel simpan di kanan)
+     #kepala      judul, tombol nav, Lanjutkan, bab, penghitung waktu
+     .scene       isi satu ruangan, dan aturan [hidden]-nya
+     #posisi      penggeser posisi pemain
+     #panel-save  daftar bukti dan empat slot
+     .slot        nama + keterangan + tombol aksi
+     #status      satu baris pesan di bawah
+     #tirai       layar transisi
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------- LANGKAH 1
+   DASAR
+
+   Universal: box-sizing border-box.
+
+   html dan body: margin 0, min-height 100%, latar #12131a, warna teks
+   #e8e2d6, font monospace.
+
+   #app: min-height 100vh, display grid, dua kolom (1fr untuk isi, 340px
+   untuk panel), tiga baris (auto untuk kepala, 1fr untuk isi, auto untuk
+   status).
+
+   KENAPA grid, bukan float: dengan grid, kepala cukup diberi
+   grid-column 1 / -1 untuk merentang dua kolom, tanpa clearfix.
+
+   KENAPA kolom panel diberi lebar TETAP 340px: panel berisi teks pendek.
+   Kalau ikut 1fr, tombol Simpan/Muat/Hapus menyebar jauh dari labelnya.
+
+   CARA CEK: halaman masih polos, tapi latarnya sudah gelap dan teksnya
+   terang.
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------- LANGKAH 2
+   KEPALA
+
+   #kepala: grid-column 1 / -1, display flex, align-items center,
+   gap 20px, flex-wrap wrap, padding 14px 20px, border-bottom 1px #2a2b36.
+
+   #kepala h1: margin 0, font-size 15px, letter-spacing 0.08em, warna #f4c04a.
+
+   #nav: display flex, gap 8px.
+
+   button: font inherit, font-size 12px, padding 6px 12px, warna #d8d2c6,
+   latar #1c1d27, border 1px #33333f, border-radius 4px, cursor pointer.
+
+   button:hover:not(:disabled): latar #262735.
+   button:disabled: opacity 0.4, cursor default.
+
+   #nav button.aktif: latar dan border #f4c04a, teks #1a1a22, font-weight 700.
+
+   #waktu: margin-left auto, font-size 12px, warna #8b8b9a.
+
+   Tiga elemen khusus halaman ini:
+
+   #btn-lanjut: border-color #3d6b47, warna #9fd6ab.
+   #btn-lanjut.ada: latar #1d3324, border-color #4d8a5b, warna #b6e6c1.
+
+   KENAPA Lanjutkan diberi warna sendiri: dia satu-satunya tombol yang
+   mengakhiri sesi sebelumnya. Kalau warnanya sama dengan nav, pemain
+   mengira dia pindah ruangan.
+
+   KENAPA class `ada`, bukan langsung `:disabled`: tombol yang mati sudah
+   diredupkan aturan `button:disabled`, jadi dua keadaan itu tidak perlu
+   ditulis dua kali. Class `ada` hanya menambah penekanan saat hidup.
+
+   #bab: font-size 12px, padding 4px 9px, border 1px dashed #3a3b4a,
+   border-radius 4px, warna #f4c04a, cursor pointer, user-select none.
+   #bab:hover: border-style solid.
+
+   KENAPA `user-select: none`: elemen ini bisa diklik untuk menaikkan bab.
+   Tanpa itu, klik ganda memblok teksnya dan terlihat seperti halaman rusak.
+
+   CARA CEK: judul kuning, tiga tombol nav berjajar, Lanjutkan hijau redup
+   (karena belum ada simpanan), Bab 1 bergaris putus-putus, waktu di kanan.
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------- LANGKAH 3
+   SCENE, POSISI, DAN PANEL — bagian terpenting
+
+   #panggung: position relative, padding 26px 22px, min-height 300px.
+
+   .scene: display block.
+
+   LALU ATURAN YANG WAJIB ADA:
+
+     .scene[hidden] { display: none; }
+
+   KENAPA wajib ditulis: atribut `hidden` dari HTML hanya berlaku selama
+   tidak ada aturan `display` lain yang menimpanya. Begitu kamu menulis
+   `.scene { display: grid }`, semua scene muncul menumpuk dan atribut
+   hidden seolah tidak berfungsi.
+
+   .scene h2: margin 0 0 10px, font-size 22px, warna #f4c04a.
+   .scene .ket: margin 0 0 18px, max-width 46ch, line-height 1.7, warna #b9b3a6.
+   .scene p: margin 0 0 10px.
+
+   #posisi: display flex, align-items center, gap 10px, margin-top 22px,
+   padding-top 14px, border-top 1px dashed #2a2b36, font-size 11px,
+   warna #8b8b9a.
+   #geser-posisi: flex 1, max-width 320px, accent-color #f4c04a.
+   #nilai-posisi: min-width 4ch, warna #f4c04a, font-weight 700.
+
+   KENAPA `min-width: 4ch` pada #nilai-posisi: tanpa itu angkanya bergeser
+   ke kiri-kanan saat berubah dari 300 ke 1000, dan penggeser ikut bergerak.
+
+   #panel-save: grid-row 2, grid-column 2, border-left 1px #2a2b36,
+   padding 16px 14px, display flex, flex-direction column, gap 8px.
+
+   #panel-save h2: margin 0 0 4px, font-size 12px, letter-spacing 0.14em,
+   warna #8b8b9a.
+
+   KENAPA max-width 46ch pada .ket: baris teks yang terlalu panjang melelahkan
+   dibaca. 46 karakter kira-kira batas nyaman.
+
+   CARA CEK: hanya scene "Pasar" yang terlihat, penggeser posisi di bawahnya.
+   Klik tombol nav — BELUM berpindah, karena transisi.js belum ada. Tapi
+   kalau kamu sementara menambahkan atribut hidden ke dua <section> lain
+   lewat DevTools, hanya satu yang tampil. Itu bukti aturan [hidden] bekerja.
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------- LANGKAH 4
+   DAFTAR BUKTI, TANDA DIALOG, DAN SLOT
+
+   #daftar-bukti: list-style none, margin 0 0 8px, padding 0, font-size 12px,
+   display flex, flex-wrap wrap, gap 5px.
+
+   #daftar-bukti li: padding 2px 7px, latar #23242f, border 1px #33333f,
+   border-radius 3px, warna #f4c04a.
+
+   #daftar-bukti li.kosong: latar none, border none, warna #6d6d7d, padding 0.
+
+   .tanda: font-size 10px, margin-left 6px, warna #6d6d7d.
+   .tanda.sudah: warna #7ec98b.
+
+   KENAPA ada dua elemen untuk satu dialog (tombol + .tanda): tombolnya mati
+   setelah dibaca, dan tanpa tanda pemain tidak tahu kenapa tombolnya tidak
+   bisa ditekan lagi. Tanda memberi alasannya.
+
+   .slot: display flex, align-items center, gap 8px, padding 7px 8px,
+   latar #191a23, border 1px #262733, border-radius 5px.
+
+   .slot-teks: flex 1, min-width 0, display flex, flex-direction column, gap 2px.
+
+   KENAPA min-width 0 pada .slot-teks: elemen flex menolak menyusut di bawah
+   lebar isinya. Tanpa min-width 0, keterangan slot yang panjang akan mendorong
+   tombol keluar panel, bukan dipotong dengan elipsis.
+
+   .slot-nama: font-size 11px, warna #b9b3a6.
+   .slot-info: font-size 10px, warna #f4c04a, white-space nowrap,
+   overflow hidden, text-overflow ellipsis.
+   .slot-info.kosong: warna #5d5d6d.
+   .slot-aksi: display flex, gap 4px, flex-shrink 0.
+   .slot button: padding 3px 7px, font-size 10px.
+
+   .petunjuk: margin 4px 0 0, font-size 10px, line-height 1.6, warna #5d5d6d.
+
+   KENAPA keterangan slot dipotong elipsis: isinya "Bab 3 · sungai · 2 bukti ·
+   15:30". Tanpa pemotongan, tombol Hapus terdorong keluar layar dan tidak
+   bisa diklik.
+
+   CARA CEK: empat kotak slot berjajar rapi, tombolnya di kanan dan tidak
+   terlempar ke baris baru.
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------- LANGKAH 5
+   STATUS DAN TIRAI
+
+   #status: grid-column 1 / -1, padding 10px 20px, border-top 1px #2a2b36,
+   font-size 12px, warna #8b8b9a, min-height 40px.
+
+   #status[data-jenis="ok"]: warna #7ec98b.
+   #status[data-jenis="err"]: warna #e07a6a.
+
+   KENAPA min-height 40px: tanpa itu baris ini berubah tinggi setiap kali
+   pesannya satu baris atau dua baris, dan seluruh tata letak ikut bergeser.
+   Tinggi tetap membuat halaman tidak melompat.
+
+   #tirai — bagian yang paling mudah salah:
+
+     position fixed
+     inset 0
+     z-index 10
+     background #0b0c11
+     opacity 0
+     pointer-events none
+     transition opacity 260ms ease
+
+   Lalu:
+
+     #tirai.aktif { opacity: 1; pointer-events: auto; }
+
+   KENAPA position fixed, bukan absolute: tirai harus menutupi JENDELA,
+   termasuk saat halaman digulir.
+
+   KENAPA pointer-events none saat diam: tanpa itu tirai transparan tetap
+   menangkap semua klik, dan tidak satu pun tombol bisa ditekan. Gejalanya
+   membingungkan — halaman terlihat normal tapi mati total.
+
+   KENAPA 260ms: angka ini HARUS sama dengan DURASI di transisi.js. Kalau
+   berbeda, scene berganti sebelum layar benar-benar gelap (atau sebaliknya),
+   dan transisinya terlihat patah.
+
+   Terakhir, @media (max-width: 720px): #app jadi satu kolom, #panel-save
+   pindah ke baris 3 dengan border-top menggantikan border-left, dan #status
+   ke baris 4.
+
+   CARA CEK: tirai tidak terlihat dan tombol tetap bisa diklik. Untuk
+   memastikan, jalankan di console:
+     document.getElementById('tirai').classList.add('aktif')
+   Layar harus jadi gelap total. Hapus lagi dengan remove('aktif').
+   ========================================================================== */

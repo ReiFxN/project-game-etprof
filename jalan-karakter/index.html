@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     index.html — STRUKTUR SAJA, TANPA LOGIKA
+     ----------------------------------------------------------------------------
+     Markup ini sudah lengkap dan TIDAK perlu diubah. Yang kosong adalah
+     style.css dan game.js. Jadi halaman akan tampil polos sampai kamu mengisi
+     keduanya.
+
+     Kenapa markup disediakan: yang sedang dipelajari adalah LOGIKA, bukan
+     penulisan tag. Kalau id dan strukturnya ikut ditulis ulang, setiap error
+     jadi bercampur antara salah ketik id dan salah logika.
+
+     Baca komentar di tiap bagian. Setelah itu isi style.css, baru game.js.
+     ========================================================================== -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template — Karakter Jalan + Kamera</title>
+
+<!-- Baris ini hanya mencegah browser meminta /favicon.ico yang tidak ada.
+     Tanpa ini, console menampilkan satu error 404 yang mengganggu saat kamu
+     sedang mencari error sungguhan. -->
+<link rel="icon" href="data:,">
+
+<!-- style.css masih KOSONG. Halaman tampil tanpa gaya sampai kamu mengisinya. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================================
+     TIGA TINGKAT STRUKTUR
+     ----------------------------------------------------------------------------
+       #stage  menutupi seluruh jendela, tugasnya hanya memusatkan #frame
+       #frame  kotak berukuran PERSIS 16:9 — inilah "layar game" sebenarnya
+       #game   canvas di dalam #frame, ukuran logis 960x540
+
+     Kenapa #frame perlu ada: kalau HUD ditempel langsung ke body, HUD menempel
+     ke sudut JENDELA, termasuk ke area garis hitam (letterbox). Di layar
+     ultrawide panelnya melayang jauh dari gambar.
+
+     Prinsipnya: apa pun yang harus "ikut gambar" ditaruh di dalam #frame.
+     ========================================================================== -->
+<div id="stage">
+  <div id="frame">
+
+    <!-- Ukuran 960x540 = ukuran LOGIS (koordinat di JavaScript), sama dengan
+         CONFIG.VIEW_W / VIEW_H. Ukuran tampilan diatur style.css. Dua hal
+         berbeda: mengubah atribut di sini mengubah koordinat, bukan besar
+         gambar di layar.
+
+         Teks di dalam tag hanya muncul kalau canvas tidak didukung. -->
+    <canvas id="game" width="960" height="540">
+      Browser-mu tidak mendukung canvas.
+    </canvas>
+
+    <!-- PANEL HUD
+         Tiga baris pertama adalah inti pelajarannya:
+
+           Dunia X   posisi pemain dalam koordinat dunia (0 .. 2400)
+           Kamera X  titik kiri jendela kamera di dunia (0 .. 1440)
+           Layar X   Dunia X dikurangi Kamera X — satu-satunya angka yang
+                     boleh dipakai untuk menggambar (0 .. 960)
+
+         Kalau Layar X keluar dari 0..960, pemain sedang di luar layar.
+
+         id-nya harus persis seperti ini: game.js mencari berdasarkan id.
+         Ganti satu huruf, nilainya tidak pernah diperbarui — tanpa error,
+         hanya angka yang diam. -->
+    <div id="hud">
+      <div class="hud-row"><span class="k">Dunia X</span><span id="hud-world">0</span></div>
+      <div class="hud-row"><span class="k">Kamera X</span><span id="hud-cam">0</span></div>
+      <div class="hud-row"><span class="k">Layar X</span><span id="hud-screen">0</span></div>
+      <div class="hud-row"><span class="k">Kamera</span><span id="hud-follow">AKTIF</span></div>
+      <div class="hud-row"><span class="k">FPS</span><span id="hud-fps">0</span></div>
+    </div>
+
+    <!-- PENANDA TEPI DUNIA
+         Awalnya tak terlihat (opacity 0 di style.css). game.js menyalakannya
+         saat kamera mentok, untuk membuktikan bahwa yang berhenti di ujung
+         peta adalah KAMERA, bukan pemain. -->
+    <div class="edge l" id="edge-l">&#9664; TEPI DUNIA</div>
+    <div class="edge r" id="edge-r">TEPI DUNIA &#9654;</div>
+
+    <!-- STRIP BANTUAN
+         Pengingat tombol. pointer-events: none di style.css membuat klik
+         menembus ke canvas di bawahnya. -->
+    <div id="help">
+      <b>&larr; &rarr;</b> / <b>A</b> <b>D</b> jalan &nbsp;·&nbsp;
+      <b>C</b> kamera ikut / diam &nbsp;·&nbsp;
+      <b>F1</b> panel
+    </div>
+
+  </div>
+</div>
+
+<!-- game.js dimuat di AKHIR body, bukan di head.
+     Kenapa: script di head berjalan sebelum canvas ada, jadi
+     document.getElementById('game') mengembalikan null.
+
+     File itu sekarang hanya berisi komentar. Isi sendiri bagian 1-10. -->
+<script src="game.js"></script>
+</body>
+</html>

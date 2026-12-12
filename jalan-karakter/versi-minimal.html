@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     versi-minimal.html — KERANGKA KOSONG
+     ----------------------------------------------------------------------------
+     Ini versi paling kecil dari "karakter jalan kiri/kanan": satu file, satu
+     canvas, satu loop. Tujuannya supaya kamu melihat INTI-nya terpisah dari
+     semua pelengkap.
+
+     Kerjakan ini SESUDAH game.js jalan, bukan sebelumnya. Versi ini adalah
+     RINGKASAN dari yang sudah kamu bangun: tanpa HUD, tanpa batas layar,
+     tanpa percepatan, TANPA KAMERA — karakter bisa keluar layar dan hilang.
+     Itu memang tujuannya, supaya kelihatan bagian mana yang memperbaikinya.
+
+     Isi LANGKAH 1-8 di bawah, satu per satu, muat ulang browser tiap
+     langkah. Jangan tulis semuanya lalu berharap jalan.
+
+     Sebelum LANGKAH 1-2 diisi, halaman ini benar-benar putih kosong: canvas
+     tidak terlihat sama sekali karena belum punya latar maupun ukuran.
+     ========================================================================== -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Versi Minimal</title>
+<link rel="icon" href="data:,">
+
+<style>
+/* ---------------------------------------------------------------- LANGKAH 1
+   Reset: margin 0, tinggi 100%, latar gelap, overflow hidden.
+   Lalu body memakai display grid + place-items center untuk memusatkan.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- LANGKAH 2
+   #c: display block, latar biru gelap (#24406b), dan UKURAN 16:9:
+     width  min(100vw, calc(100vh * 16 / 9));
+     height min(100vh, calc(100vw * 9 / 16));
+   Inilah letterbox. Tanpa ini, gambar gepeng di jendela tidak 16:9.
+   ========================================================================== */
+</style>
+</head>
+<body>
+
+<!-- LANGKAH 3: satu canvas, id "c", ukuran logis 960x540. -->
+<canvas id="c" width="960" height="540"></canvas>
+
+<script>
+/* ============================================================================
+   LANGKAH 4 — ambil canvas dan konteksnya
+   ----------------------------------------------------------------------------
+   Dua baris saja: ambil elemen #c, lalu panggil getContext('2d') pada elemen
+   itu. Simpan hasil konteks ke variabel, misal `ctx`.
+   ========================================================================== */
+
+
+/* ============================================================================
+   LANGKAH 5 — input berbasis status
+   ----------------------------------------------------------------------------
+   Objek `keys` berisi { left: false, right: false }.
+
+   Lalu empat listener:
+     keydown  -> panah kiri atau A menyalakan keys.left
+                 panah kanan atau D menyalakan keys.right
+     keyup    -> kebalikannya, matikan
+
+   Periksa tombol lewat `e.code`, bukan `e.key`. e.code tidak berubah walau
+   keyboard berganti layout.
+
+   KENAPA tidak menggeser karakter langsung di dalam keydown: keydown
+   terpicu berulang dengan jeda tidak teratur saat ditahan, jadi geraknya
+   tersendat.
+   ========================================================================== */
+
+
+/* ============================================================================
+   LANGKAH 6 — data dan loop
+   ----------------------------------------------------------------------------
+   a. Muat spritesheet: Image baru, src 'assets/gala-sheet.png'.
+
+   b. Objek `player` berisi angka saja:
+        x: 480          posisi awal di tengah (lebar 960 / 2)
+        y: 452          garis tanah
+        vx: 0           kecepatan horizontal
+        facing: 1       1 = kanan, -1 = kiri
+        animTime: 0     lama animasi berjalan
+        frame: 0        frame yang ditampilkan
+
+   c. Variabel `last` untuk waktu frame sebelumnya, mulai dari 0.
+
+   d. Fungsi loop(now):
+        1. dt = (now - last) / 1000, dibatasi maksimal 0,05
+        2. last = now
+        3. arah = (kanan ? 1 : 0) - (kiri ? 1 : 0)
+        4. vx = arah x 210            <-- di sini LANGSUNG penuh,
+                                          tidak ada percepatan
+        5. x += vx x dt               <-- ini intinya: kecepatan x waktu
+        6. arah positif -> facing 1, arah negatif -> facing -1
+        7. animTime += dt
+        8. frame = (diam ? 0 : 2) + (Math.floor(animTime x fps) % jumlah)
+           fps 3 untuk diam, 12 untuk jalan. Jumlah frame 2 untuk diam,
+           6 untuk jalan. Ingat frame 0-1 idle, 2-7 walk.
+        9. panggil draw()
+       10. requestAnimationFrame(loop)
+
+   KENAPA dt: tanpa dt, kecepatan ikut FPS. Di monitor 144 Hz karakternya
+   jalan 2,4x lebih cepat daripada di laptop 60 Hz. Ini bug yang tidak
+   terlihat di komputer pembuatnya.
+   ========================================================================== */
+
+
+/* ============================================================================
+   LANGKAH 7 — gambar
+   ----------------------------------------------------------------------------
+   Isi draw():
+     1. ctx.clearRect seluruh canvas
+     2. tanah: kotak cokelat dari y sampai bawah canvas
+     3. simpan lebar dan tinggi gambar (64 x 1.5, 96 x 1.5)
+
+     4. Pola gambarnya WAJIB begini:
+          ctx.save();
+          ctx.translate(player.x, player.y);   // pivot di tengah kaki
+          ctx.scale(player.facing, 1);         // -1 = cermin
+          ctx.drawImage(sheet, frame x 64, 0, 64, 96,
+                        -lebar/2, -tinggi, lebar, tinggi);
+          ctx.restore();
+
+        Baca drawImage: potong frame ke-`frame` dari sheet (lebar 64,
+        tinggi 96), lalu gambar di posisi minus setengah lebar dan minus
+        setinggi penuh. Titik itu membuat (x, y) jatuh di tengah kaki,
+        bukan di pojok kiri atas.
+
+        Lewatkan gambar kalau sheet belum selesai dimuat, supaya tidak ada
+        error.
+
+   KENAPA translate sebelum scale: scale(-1, 1) tanpa translate
+   mencerminkan dari titik (0,0), jadi karakter MELOMPAT POSISI tiap kali
+   berbalik badan. Ini bug klasik kedua.
+   KENAPA save/restore: transform menular ke semua gambar berikutnya.
+   ========================================================================== */
+
+
+/* ============================================================================
+   LANGKAH 8 — jalankan
+   ----------------------------------------------------------------------------
+   Panggil requestAnimationFrame(loop) sekali di akhir.
+   ========================================================================== */
+</script>
+</body>
+</html>
