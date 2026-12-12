@@ -1,266 +1,363 @@
-/* ============================================================================
-   app.js — KERANGKA KOSONG: lem antara transisi.js dan save.js
-   ----------------------------------------------------------------------------
-   File ini TIDAK berisi kode. Isinya petunjuk, urut dari 1 sampai 6.
 
-   Ini bagian yang nanti dipindahkan ke game sungguhan. Pekerjaannya sempit
-   dan membosankan, dan itu memang tujuannya: semua keputusan sulit sudah
-   diambil di dua modul sebelumnya.
-
-   ATURAN YANG DIPEGANG: app.js tidak menyentuh localStorage secara langsung,
-   dan tidak mengatur `hidden` pada .scene. Semua lewat Save dan Scene.
-
-   Satu-satunya baris kode di file ini adalah 'use strict'.
-   ========================================================================== */
 'use strict';
 
+// ======================================================
+// 1. STATE — SELURUH KEADAAN PERMAINAN
+// ======================================================
+
+function stateAwal() {
+  return {
+    versi: Save.VERSI,
+    scene: 'pasar',
+    posisiX: 300,
+    bukti: [],
+    dialogDibaca: [],
+    bab: 1,
+    waktuDetik: 0
+  };
+}
+
+let state = stateAwal();
+
+// Mengambil elemen HTML
+const elStatus = document.getElementById('status');
+const elBukti = document.getElementById('daftar-bukti');
+const elWaktu = document.getElementById('waktu');
+const elBab = document.getElementById('bab');
+const elPanggung = document.getElementById('panggung');
+const elPanel = document.getElementById('panel-save');
+const elGeser = document.getElementById('geser-posisi');
+const elNilaiPosisi = document.getElementById('nilai-posisi');
+const elLanjut = document.getElementById('btn-lanjut');
 
 
-/* ============================================================================
-   1. STATE — SELURUH KEADAAN PERMAINAN
-   ----------------------------------------------------------------------------
-   TULIS SENDIRI:
+// ======================================================
+// 2. PESAN
+// ======================================================
 
-   function stateAwal() {
-     return { versi: Save.VERSI, scene:'pasar', posisiX:300, bukti:[],
-              dialogDibaca:[], bab:1, waktuDetik:0 };
-   }
-   let state = stateAwal();
+function pesan(teks, jenis) {
+  elStatus.textContent = teks;
 
-   Lalu ambil elemen yang akan sering dipakai:
-     status, daftar-bukti, waktu, bab, panggung, panel-save,
-     geser-posisi, nilai-posisi, btn-lanjut
-
-   KENAPA dibuat fungsi `stateAwal()`, bukan objek literal sekali: kamu akan
-   membutuhkannya lagi saat "Lanjutkan" gagal dan pemain harus mulai dari
-   awal. Kalau objeknya satu-satunya, memulai ulang berarti memuat ulang
-   halaman.
-
-   KENAPA semua yang berubah dikumpulkan di satu objek: apa pun yang tidak
-   tercatat di sini tidak akan ikut tersimpan. Ini daftar periksa yang bisa
-   dibaca sekilas.
-
-   CARA CEK: `state` muncul di console dengan tujuh properti di atas.
-   ========================================================================== */
+  if (jenis) {
+    elStatus.dataset.jenis = jenis;
+  } else {
+    delete elStatus.dataset.jenis;
+  }
+}
 
 
+// ======================================================
+// 3. GAMBAR ULANG DARI STATE
+// ======================================================
 
-/* ============================================================================
-   2. pesan(teks, jenis)
-   ----------------------------------------------------------------------------
-   TULIS SENDIRI:
+// Menggambar daftar bukti
+function gambarBukti() {
+  elBukti.replaceChildren();
 
-     - tulis `teks` ke elemen status
-     - kalau `jenis` ada -> status.dataset.jenis = jenis
-       kalau tidak ada  -> hapus dataset.jenis
-       (pakai delete; jangan diisi string kosong, karena atribut kosong tetap
-       ada dan warnanya ikut berubah)
+  if (state.bukti.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = '(belum ada bukti)';
+    li.classList.add('kosong');
+    elBukti.appendChild(li);
+    return;
+  }
 
-   Jenis yang dipakai: 'ok', 'err', 'info'. Warnanya diatur style.css.
+  state.bukti.forEach(id => {
+    const li = document.createElement('li');
+    li.textContent = id;
+    elBukti.appendChild(li);
+  });
+}
 
-   KENAPA lewat satu fungsi, bukan menulis textContent di sepuluh tempat:
-   supaya jenis pesan tidak pernah lupa dihapus. Satu pesan error yang
-   warnanya tertinggal membuat pesan sukses berikutnya terlihat seperti error.
+// Menonaktifkan tombol bukti yang sudah diambil
+function gambarTombolAmbil() {
+  elPanggung.querySelectorAll('[data-ambil]').forEach(tombol => {
+    tombol.disabled = state.bukti.includes(
+      tombol.dataset.ambil
+    );
+  });
+}
 
-   CARA CEK: pesan('halo','err') -> baris bawah jadi merah.
-   pesan('halo') -> warnanya kembali abu-abu.
-   ========================================================================== */
+// Menggambar status dialog
+function gambarDialog() {
+  elPanggung.querySelectorAll('[data-dialog]').forEach(tombol => {
+    tombol.disabled = state.dialogDibaca.includes(
+      tombol.dataset.dialog
+    );
+  });
 
+  elPanggung.querySelectorAll('[data-dialog-tanda]').forEach(tanda => {
+    const sudah = state.dialogDibaca.includes(
+      tanda.dataset.dialogTanda
+    );
 
+    tanda.textContent = sudah
+      ? 'sudah dibaca'
+      : 'belum dibaca';
 
-/* ============================================================================
-   3. GAMBAR ULANG DARI STATE
-   ----------------------------------------------------------------------------
-   TULIS TUJUH FUNGSI. Semuanya hanya MEMBACA state, tidak mengubahnya.
+    tanda.classList.toggle('sudah', sudah);
+  });
+}
 
-   gambarBukti()
-     - kosongkan daftar-bukti
-     - kalau state.bukti kosong: satu <li> berisi '(belum ada bukti)'
-       dengan class 'kosong', lalu selesai
-     - selain itu: satu <li> per bukti, isinya id bukti
+// Menggambar waktu permainan
+function gambarWaktu() {
+  const menit = Math.floor(state.waktuDetik / 60);
+  const detik = state.waktuDetik % 60;
 
-   gambarTombolAmbil()
-     - untuk setiap [data-ambil] di dalam panggung:
-         tombol.disabled = state.bukti.includes(tombol.dataset.ambil)
+  elWaktu.textContent =
+    menit + ':' + String(detik).padStart(2, '0');
+}
 
-   gambarDialog()
-     - untuk setiap [data-dialog]: disabled = state.dialogDibaca.includes(id)
-     - untuk setiap [data-dialog-tanda]:
-         sudah = state.dialogDibaca.includes(tanda.dataset.dialogTanda)
-         teks  = sudah ? 'sudah dibaca' : 'belum dibaca'
-         class 'sudah' ditoggle sesuai `sudah`
+// Menggambar posisi pemain
+function gambarPosisi() {
+  elGeser.value = String(state.posisiX);
+  elNilaiPosisi.textContent = String(
+    Math.round(state.posisiX)
+  );
+}
 
-   gambarWaktu()
-     - menit = Math.floor(state.waktuDetik / 60)
-     - detik = state.waktuDetik % 60
-     - tulis menit + ':' + detik yang sudah di-padStart(2, '0')
+// Menggambar bab permainan
+function gambarBab() {
+  elBab.textContent = 'Bab ' + state.bab;
+}
 
-   gambarPosisi()
-     - geser.value = String(state.posisiX)
-     - nilai-posisi.textContent = angka yang sudah dibulatkan
+// Menggambar informasi slot penyimpanan
+function gambarSlot() {
+  elPanel.querySelectorAll('.slot').forEach(el => {
+    const slot = Number(el.dataset.slot);
+    const info = Save.info(slot);
+    const teks = el.querySelector('[data-info]');
 
-   gambarBab()
-     - tulis 'Bab ' + state.bab
+    if (info === null) {
+      teks.textContent = 'kosong';
+      teks.classList.add('kosong');
+      return;
+    }
 
-   gambarSlot()
-     - untuk setiap .slot di dalam panel:
-         slot = Number(el.dataset.slot)
-         info = Save.info(slot)
-         kalau null: tulis 'kosong', tambahkan class 'kosong'
-         selain itu: tulis 'Bab N · scene · M bukti · jam:menit',
-                     hapus class 'kosong'
-       (jam diambil dari new Date(info.disimpanPada) — di sini Date boleh
-       dipakai, karena yang tersimpan angkanya, bukan objeknya)
+    const tanggal = new Date(info.disimpanPada);
 
-   KENAPA arahnya state -> DOM saja: kalau ada fungsi yang membaca DOM lalu
-   menulis balik ke state, kamu punya dua sumber kebenaran dan keduanya akan
-   berbeda cepat atau lambat.
+    const jam = String(tanggal.getHours()).padStart(2, '0');
+    const menit = String(tanggal.getMinutes()).padStart(2, '0');
 
-   KENAPA tombol ambil dinonaktifkan, bukan disembunyikan: tombol mati
-   memberi tahu "barang ini ada tapi sudah kamu ambil". Tombol yang hilang
-   membuat pemain mengira dia salah ruangan.
+    teks.textContent =
+      'Bab ' + info.bab +
+      ' · ' + info.scene +
+      ' · ' + info.bukti + ' bukti' +
+      ' · ' + jam + ':' + menit;
 
-   CARA CEK: setelah ambil satu bukti, tombolnya mati dan daftar bukti
-   menampilkan id tersebut. Tidak ada yang perlu dimuat ulang.
-   ========================================================================== */
-
-
-
-/* ============================================================================
-   4. terapkan(stateBaru)
-   ----------------------------------------------------------------------------
-   TULIS SENDIRI, urutannya:
-
-     - SUSUN ULANG `state` sebagai objek baru, jangan menyalin referensinya:
-         versi: Save.VERSI
-         scene, waktuDetik, bab, posisiX: apa adanya (dengan nilai cadangan)
-         bukti, dialogDibaca: disalin dengan [...x] kalau array, kalau tidak []
-     - Scene.mulai(state.scene)      <- BUKAN Scene.pindah
-     - gambarBukti(); gambarTombolAmbil(); gambarDialog();
-       gambarWaktu(); gambarPosisi(); gambarBab()
-
-   KENAPA memakai `mulai`, bukan `pindah`: saat memuat, pemain baru saja
-   menekan Muat. Tirai hanya menunda. Efek sampingnya juga penting —
-   `pindah` menolak kalau nama scene-nya sama dengan yang aktif, sedangkan
-   saat memuat kita memang ingin semuanya digambar ulang.
-
-   KENAPA array disalin, bukan dipakai langsung: supaya objek hasil
-   Save.muat tidak ikut berubah kalau state diubah. Kalau dipakai langsung,
-   memuat slot yang sama dua kali bisa memberi hasil berbeda.
-
-   KENAPA semua gambar* dipanggil di sini, bukan di pemanggil: dengan begitu
-   tidak ada jalur pemuatan yang bisa lupa menggambar satu bagian. Tampilan
-   selalu lengkap setelah terapkan() selesai.
-
-   CARA CEK: tekan Muat pada slot berisi data — scene, daftar bukti, tanda
-   dialog, posisi, dan bab semuanya menyesuaikan sekaligus.
-   ========================================================================== */
+    teks.classList.remove('kosong');
+  });
+}
 
 
+// ======================================================
+// 4. TERAPKAN STATE
+// ======================================================
 
-/* ============================================================================
-   5. simpanOtomatis() DAN PENJAGA `siapSimpan`
-   ----------------------------------------------------------------------------
-   TULIS SENDIRI:
+function terapkan(stateBaru) {
+  state = {
+    versi: Save.VERSI,
+    scene: stateBaru.scene || 'pasar',
+    posisiX: Number.isFinite(stateBaru.posisiX)
+      ? stateBaru.posisiX : 300,
+    bukti: Array.isArray(stateBaru.bukti)
+      ? [...stateBaru.bukti] : [],
+    dialogDibaca: Array.isArray(stateBaru.dialogDibaca)
+      ? [...stateBaru.dialogDibaca] : [],
+    bab: Number.isFinite(stateBaru.bab) && stateBaru.bab >= 1
+      ? stateBaru.bab : 1,
+    waktuDetik: Number.isFinite(stateBaru.waktuDetik)
+      ? stateBaru.waktuDetik : 0
+  };
 
-     let siapSimpan = false;
+  if (!Scene.daftar.includes(state.scene)) {
+    state.scene = 'pasar';
+  }
 
-     function simpanOtomatis() {
-       if (!siapSimpan) return;
-       const hasil = Save.simpan(0, state);
-       if (!hasil.ok) pesan(hasil.pesan, 'err');
-       gambarSlot();
-       perbaruiLanjut();
-     }
+  Scene.mulai(state.scene);
 
-     function perbaruiLanjut() {
-       const ada = Save.terbaru().ok;
-       elLanjut.disabled = !ada;
-       elLanjut.classList.toggle('ada', ada);
-     }
-
-   INI JEBAKAN PALING BERBAHAYA DI SELURUH LATIHAN, jadi baca pelan-pelan.
-
-   Saat halaman dibuka, app.js memanggil terapkan(stateAwal()) untuk
-   menampilkan sesuatu. terapkan() memanggil Scene.mulai(), yang memanggil
-   callback dari Scene.siapkan(), yang memanggil simpanOtomatis(). Hasilnya:
-   **simpanan otomatis pemain ditimpa keadaan awal, hanya karena dia membuka
-   halaman.** Progresnya hilang sebelum dia sempat menekan apa pun.
-
-   Flag `siapSimpan` menahan semua penyimpanan sampai boot selesai. Baru
-   setelah boot membaca simpanan lama, penyimpanan diizinkan.
-
-   KENAPA tidak cukup memeriksa "apakah state masih kosong": pemain bisa
-   benar-benar baru mulai dan berada di keadaan awal, lalu bukti pertamanya
-   tidak tersimpan karena dianggap belum siap.
-
-   CARA CEK: main sebentar, muat ulang halaman, lalu tekan Lanjutkan —
-   posisi dan bukti harus kembali. Kalau `siapSimpan` dihapus, yang kembali
-   adalah keadaan awal.
-   ========================================================================== */
+  gambarBukti();
+  gambarTombolAmbil();
+  gambarDialog();
+  gambarWaktu();
+  gambarPosisi();
+  gambarBab();
+}
 
 
+// ======================================================
+// 5. SIMPAN OTOMATIS DAN TOMBOL LANJUTKAN
+// ======================================================
 
-/* ============================================================================
-   6. PENYAMBUNG, LANJUTKAN, WAKTU, DAN BOOT
-   ----------------------------------------------------------------------------
-   a. AUTOSAVE SAAT GANTI SCENE
-      Scene.siapkan((nama) => {
-        state.scene = nama;
-        simpanOtomatis();
-      })
+let siapSimpan = false;
 
-   b. TOMBOL PANEL (satu listener di panel-save)
-      - cari tombol dengan `e.target.closest('button[data-aksi]')`,
-        keluar kalau tidak ada
-      - baca slot dan aksi dari dataset
-      - 'simpan': Save.simpan(slot, state) -> pesan sesuai hasil
-      - 'muat'  : Save.muat(slot); gagal -> pesan error;
-                  berhasil -> terapkan(hasil.state) + pesan sukses
-      - 'hapus' : Save.hapus(slot) -> pesan sesuai hasil
-      - SELALU panggil gambarSlot() dan perbaruiLanjut() di akhir
+function simpanOtomatis() {
+  if (!siapSimpan) return;
 
-   c. TOMBOL AMBIL BUKTI DAN DIALOG (satu listener di panggung)
-      - cari [data-ambil]; kalau sudah ada di state.bukti -> pesan, selesai
-        selain itu: push id, gambarBukti(), gambarTombolAmbil(),
-                    simpanOtomatis(), pesan sukses
-      - cari [data-dialog]; sama polanya, tapi ke state.dialogDibaca dan
-        memanggil gambarDialog()
+  const hasil = Save.simpan(0, state);
 
-   d. POSISI
-      - event 'input' : state.posisiX = Number(geser.value); perbarui label
-      - event 'change': simpanOtomatis() + pesan
-      KENAPA dua event: 'input' terjadi di setiap piksel gerakan penggeser.
-      Menyimpan di situ berarti puluhan tulisan localStorage per detik.
-      'change' hanya sekali, saat pemain melepas penggesernya.
+  if (!hasil.ok) {
+    pesan(hasil.pesan, 'err');
+  }
 
-   e. WAKTU
-      setInterval 1000ms:
-        state.waktuDetik += 1
-        gambarWaktu()
+  gambarSlot();
+  perbaruiLanjut();
+}
 
-   f. BOOT
-      - terapkan(stateAwal())
-      - gambarSlot()
-      - siapSimpan = true          <- BARU SEKARANG penyimpanan diizinkan
-      - perbaruiLanjut()
-      - kalau Save.terbaru().ok: pesan 'Ada simpanan. Tekan Lanjutkan...'
-        selain itu: pesan 'Belum ada simpanan. Mulai dari awal.'
+function perbaruiLanjut() {
+  const ada = Save.terbaru().ok;
 
-   KENAPA boot TIDAK langsung memuat simpanan otomatis: pemain mungkin ingin
-   mulai baru. Tombol Lanjutkan membuat pilihan itu milik pemain, bukan
-   keputusan halaman.
+  elLanjut.disabled = !ada;
+  elLanjut.classList.toggle('ada', ada);
+}
 
-   KENAPA listener dipasang di wadah, bukan di tiap tombol: satu listener
-   tetap bekerja untuk tombol yang ditambah belakangan.
 
-   KENAPA `closest`: klik bisa mendarat di elemen di dalam tombol. `closest`
-   menaikinya sampai menemukan tombol yang dimaksud.
+// ======================================================
+// 6. PENYAMBUNG, EVENT, WAKTU, DAN BOOT
+// ======================================================
 
-   CARA CEK:
-     - Ambil bukti, geser posisi, ganti scene, muat ulang halaman ->
-       tekan Lanjutkan, semuanya kembali.
-     - Rusak slot 1 lewat console seperti di README, tekan Muat -> pesan
-       merah, halaman tetap hidup.
-     - Kosongkan semua slot -> tombol Lanjutkan mati lagi.
-   ========================================================================== */
+
+// A. Autosave ketika scene berubah
+Scene.siapkan((nama) => {
+  state.scene = nama;
+  simpanOtomatis();
+});
+
+
+// B. Tombol panel simpan, muat, dan hapus
+elPanel.addEventListener('click', (e) => {
+  const tombol = e.target.closest('button[data-aksi]');
+
+  if (!tombol || !elPanel.contains(tombol)) return;
+
+  const slot = Number(tombol.dataset.slot);
+  const aksi = tombol.dataset.aksi;
+
+  if (aksi === 'simpan') {
+    const hasil = Save.simpan(slot, state);
+
+    if (hasil.ok) {
+      pesan('Permainan berhasil disimpan.', 'ok');
+    } else {
+      pesan(hasil.pesan, 'err');
+    }
+
+  } else if (aksi === 'muat') {
+    const hasil = Save.muat(slot);
+
+    if (!hasil.ok) {
+      pesan(hasil.pesan, 'err');
+    } else {
+      terapkan(hasil.state);
+      pesan('Permainan berhasil dimuat.', 'ok');
+    }
+
+  } else if (aksi === 'hapus') {
+    const hasil = Save.hapus(slot);
+
+    if (hasil.ok) {
+      pesan('Simpanan berhasil dihapus.', 'ok');
+    } else {
+      pesan(hasil.pesan, 'err');
+    }
+  }
+
+  gambarSlot();
+  perbaruiLanjut();
+});
+
+
+// C. Tombol ambil bukti dan baca dialog
+elPanggung.addEventListener('click', (e) => {
+  const tombolAmbil = e.target.closest('[data-ambil]');
+
+  if (tombolAmbil && elPanggung.contains(tombolAmbil)) {
+    const id = tombolAmbil.dataset.ambil;
+
+    if (state.bukti.includes(id)) {
+      pesan('Bukti sudah diambil.', 'info');
+      return;
+    }
+
+    state.bukti.push(id);
+
+    gambarBukti();
+    gambarTombolAmbil();
+    simpanOtomatis();
+
+    pesan('Bukti berhasil diambil: ' + id, 'ok');
+    return;
+  }
+
+  const tombolDialog = e.target.closest('[data-dialog]');
+
+  if (tombolDialog && elPanggung.contains(tombolDialog)) {
+    const id = tombolDialog.dataset.dialog;
+
+    if (state.dialogDibaca.includes(id)) {
+      pesan('Dialog sudah dibaca.', 'info');
+      return;
+    }
+
+    state.dialogDibaca.push(id);
+
+    gambarDialog();
+    simpanOtomatis();
+
+    pesan('Dialog berhasil dibaca: ' + id, 'ok');
+  }
+});
+
+
+// D. Posisi pemain
+elGeser.addEventListener('input', () => {
+  state.posisiX = Number(elGeser.value);
+  elNilaiPosisi.textContent = String(
+    Math.round(state.posisiX)
+  );
+});
+
+elGeser.addEventListener('change', () => {
+  simpanOtomatis();
+  pesan('Posisi berhasil diperbarui.', 'ok');
+});
+
+
+// E. Waktu permainan
+setInterval(() => {
+  state.waktuDetik += 1;
+  gambarWaktu();
+}, 1000);
+
+
+// F. Tombol lanjutkan
+elLanjut.addEventListener('click', () => {
+  const hasil = Save.terbaru();
+
+  if (!hasil.ok) {
+    pesan(hasil.pesan, 'err');
+    return;
+  }
+
+  terapkan(hasil.state);
+  pesan('Permainan dilanjutkan dari simpanan terbaru.', 'ok');
+
+  gambarSlot();
+  perbaruiLanjut();
+});
+
+
+// BOOT — MENJALANKAN APLIKASI
+terapkan(stateAwal());
+
+gambarSlot();
+
+siapSimpan = true;
+
+perbaruiLanjut();
+
+if (Save.terbaru().ok) {
+  pesan('Ada simpanan. Tekan Lanjutkan untuk melanjutkan permainan.', 'info');
+} else {
+  pesan('Belum ada simpanan. Mulai dari awal.', 'info');
+}
