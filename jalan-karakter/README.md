@@ -1,15 +1,4 @@
-# Latihan — Karakter Jalan + Kamera Mengikuti Pemain
-
-Folder ini **hampir tidak berisi kode**. Yang ada hanyalah kerangka, urutan
-pekerjaan, dan penjelasan kenapa setiap bagian perlu ada. Tugasnya: tulis
-sendiri, dari nol, sampai karakter bisa jalan ke kiri/kanan **dan kamera
-menyusulnya**.
-
-Dunianya sengaja lebih lebar dari layar (2400 px vs 960 px). Jadi sejak awal
-kamu belajar hal yang benar: pemain bergerak di dalam **dunia**, dan layar
-hanya jendela yang melihat sebagian dunia itu.
-
----
+# Projek Etprof
 
 ## Isi folder
 
