@@ -1,16 +1,3 @@
-/* ============================================================================
-   serve.js — server lokal untuk menjalankan template
-   ----------------------------------------------------------------------------
-   Kenapa perlu server?
-
-   Browser melarang halaman ber-protokol file:// membaca piksel gambar ke
-   canvas (aturan "tainted canvas"). Karena game ini memuat spritesheet lewat
-   <img> lalu menggambarnya ke canvas, membuka index.html dengan dobel-klik
-   akan gagal.
-
-   Jalankan:  node tools/serve.js
-   Buka:      http://localhost:8123
-   ========================================================================== */
 'use strict';
 
 const http = require('http');

@@ -1,122 +1,134 @@
-/* ============================================================================
-   style.css — KERANGKA KOSONG
-   ----------------------------------------------------------------------------
-   Isinya hanya petunjuk. Tulis sendiri, urut dari 1 sampai 6.
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
 
-   Sebelum diisi, file ini tidak punya satu pun aturan CSS. Akibatnya halaman
-   tampil polos: latar putih, canvas tak terlihat (belum punya background),
-   semua teks HUD menumpuk di kiri atas tanpa gaya. Itu kondisi yang benar
-   untuk langkah ini.
+html,
+body {
+   margin: 0;
+   padding: 0;
+   height: 100%;
+   background-color: #000;
+   overflow: hidden;
+   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+   color: #f3f4f6;
+}
 
-   Prinsipnya cuma satu: LETTERBOX. Canvas game harus SELALU 16:9. Kalau
-   jendela tidak 16:9, sisa ruangnya jadi garis hitam. Kalau canvas dibiarkan
-   mengikuti jendela, gambarnya gepeng.
+#stage {
+   position: fixed;
+   inset: 0;
+   display: grid;
+   place-items: center;
+}
 
-   Struktur yang kamu atur (lihat index.html):
-     #stage   memusatkan #frame
-     #frame   kotak 16:9 — "layar game"
-     #game    canvas di dalamnya
-     #hud     panel kiri atas, ditambah .hud-row, .k
-     .edge    dua penanda tepi (kiri dan kanan)
-     #help    strip bantuan bawah
-   ========================================================================== */
+#frame {
+   position: relative;
+   width: min(100vw, calc(100vh * 16 / 9));
+   height: min(100vh, calc(100vw * 9 / 16));
+   overflow: hidden;
+}
 
+#game {
+   display: block;
+   width: 100%;
+   height: 100%;
+   background-color: #141821;
+   touch-action: none;
+}
 
-/* ---------------------------------------------------------------- LANGKAH 1
-   Universal selector: box-sizing: border-box.
+#hud {
+   position: absolute;
+   top: 12px;
+   left: 12px;
+   padding: 8px 10px;
+   font-size: 12px;
+   line-height: 1.5;
+   background-color: rgba(10, 14, 22, 0.78);
+   border: 1px solid rgba(255, 255, 255, 0.14);
+   border-radius: 6px;
+   min-width: 148px;
+   pointer-events: none;
+   user-select: none;
+}
 
-   Lalu html dan body: margin 0, padding 0, height 100%, background #000,
-   overflow hidden, font monospace, warna teks terang.
+#hud[hidden] {
+   display: none;
+}
 
-   KENAPA overflow hidden: kalau ada yang meluber, scrollbar muncul, dan satu
-   scrollbar saja sudah merusak perhitungan 16:9 (viewport jadi lebih sempit
-   dari yang kamu hitung).
-   ========================================================================== */
+.hud-row {
+   display: flex;
+   justify-content: space-between;
+   gap: 14px;
+}
 
+.hud-row .k {
+   color: #9ca3af;
+}
 
-/* ---------------------------------------------------------------- LANGKAH 2
-   #stage: position fixed, inset 0, display grid, place-items center.
+.hud-row span:last-child {
+   color: #facc15;
+   font-weight: 700;
+}
 
-   Ini yang memusatkan #frame tepat di tengah jendela, apa pun ukurannya.
-   ========================================================================== */
+.hud-row span.off {
+   color: #9ca3af;
+}
 
+.edge {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   font-size: 11px;
+   letter-spacing: 0.12em;
+   color: rgba(255, 255, 255, 0.75);
+   pointer-events: none;
+   user-select: none;
+   opacity: 0;
+   transition: opacity 200ms ease;
+}
 
-/* ---------------------------------------------------------------- LANGKAH 3
-   #frame — bagian terpenting:
+.edge.on {
+   opacity: 1;
+}
 
-     position relative                        (supaya HUD bisa menempel)
-     width  min(100vw, calc(100vh * 16 / 9))
-     height min(100vh, calc(100vw * 9 / 16))
-     overflow hidden
+.edge.l {
+   left: 10px;
+}
 
-   Cara membaca min(): pilih yang LEBIH KECIL antara lebar jendela dan
-   "tinggi jendela yang dikonversi ke lebar 16:9". Hasilnya kotak yang selalu
-   pas 16:9 dan tidak pernah melebihi jendela.
+.edge.r {
+   right: 10px;
+}
 
-   KENAPA height memakai rumus TERBALIK: tinggi juga harus dibatasi oleh lebar
-   jendela. Kalau hanya lebarnya yang dibatasi, jendela tinggi-sempit
-   menghasilkan kotak yang meluber ke bawah.
+#help {
+   position: absolute;
+   bottom: 14px;
+   left: 50%;
+   transform: translateX(-50%);
+   padding: 6px 14px;
+   font-size: 12px;
+   color: #d1d5db;
+   background-color: rgba(10, 14, 22, 0.78);
+   border: 1px solid rgba(255, 255, 255, 0.14);
+   border-radius: 999px;
+   white-space: nowrap;
+   pointer-events: none;
+   user-select: none;
+}
 
-   #game di dalamnya: display block, width 100%, height 100%,
-   background gelap, touch-action none.
+#help b {
+   color: #facc15;
+}
 
-   KENAPA display block: canvas adalah elemen inline secara default, dan
-   elemen inline punya ruang ekstra di bawah (baseline) yang membuat bingkai
-   tidak presisi.
-   KENAPA touch-action none: supaya menyeret di HP tidak menggulir halaman.
-   ========================================================================== */
+@media (max-width: 620px) {
+   #hud {
+      font-size: 11px;
+      min-width: 124px;
+      padding: 6px 8px;
+   }
 
-
-/* ---------------------------------------------------------------- LANGKAH 4
-   #hud: position absolute, top 12px, left 12px, padding, font-size 12px,
-   line-height longgar, latar gelap semi transparan, border, border-radius,
-   min-width, pointer-events none, user-select none.
-
-   Lalu `#hud[hidden] { display: none; }` — WAJIB.
-
-   KENAPA absolute terhadap #frame, bukan body: supaya tetap menempel ke
-   gambar walau ada letterbox.
-   KENAPA pointer-events none: klik dan sentuhan menembus panel ke canvas.
-   KENAPA aturan [hidden] ditulis sendiri: atribut hidden hanya berlaku kalau
-   tidak ada `display` lain yang menimpa. Begitu kamu memberi `display: flex`
-   pada #hud, atribut hidden berhenti bekerja dan tombol F1 tampak rusak.
-
-   .hud-row: display flex, justify-content space-between, gap.
-   .hud-row .k: abu-abu.
-   .hud-row span:last-child: kuning, tebal.
-   .hud-row span.off: abu-abu (dipakai saat kamera DIAM).
-   ========================================================================== */
-
-
-/* ---------------------------------------------------------------- LANGKAH 5
-   .edge — penanda tepi dunia (dua elemen memakai class yang sama):
-
-     position absolute, top 50%, transform translateY(-50%)
-     font-size 11px, letter-spacing lebar, warna redup
-     pointer-events none, user-select none
-     opacity 0, transition opacity 200ms
-
-   Lalu:
-     .edge.on { opacity: 1; }     <- dinyalakan game.js
-     .edge.l { left 10px; }
-     .edge.r { right 10px; }
-
-   KENAPA memakai CLASS, bukan id: ada dua penanda. Dua elemen dengan id yang
-   sama adalah HTML tidak valid, dan querySelector hanya mengembalikan yang
-   pertama — penanda kanan tidak akan pernah menyala.
-
-   KENAPA opacity, bukan display: transisi opacity bisa dianimasikan, display
-   tidak. Efeknya penanda muncul memudar, bukan mengagetkan.
-   ========================================================================== */
-
-
-/* ---------------------------------------------------------------- LANGKAH 6
-   #help: position absolute, bottom 14px, left 50%, transform translateX(-50%),
-   padding, font-size 12px, warna redup, latar gelap, border, border-radius
-   besar (efek pil), white-space nowrap, pointer-events none.
-
-   #help b: kuning, untuk nama tombol.
-
-   Terakhir @media (max-width: 620px): kecilkan font #help dan #hud, dan
-   persempit min-width #hud. Tanpa ini, di HP panel HUD menutupi separuh layar.
-   ========================================================================== */
+   #help {
+      font-size: 11px;
+      padding: 5px 10px;
+   }
+}
