@@ -1,213 +1,236 @@
-/* ============================================================================
-   save.js — KERANGKA KOSONG: simpan game, muat, hapus, pilih terbaru
-   ----------------------------------------------------------------------------
-   File ini TIDAK berisi kode. Isinya petunjuk, urut dari 1 sampai 5.
 
-   Modul ini tidak tahu isi game. Dia menerima objek keadaan, menyimpannya
-   sebagai JSON, dan mengembalikannya utuh. Bentuk objeknya disepakati bersama
-   di README:
-
-     { versi: 2, scene: 'pasar', posisiX: 300, bukti: ['keris'],
-       dialogDibaca: ['pasar-meja'], bab: 1, waktuDetik: 1320 }
-
-   ----------------------------------------------------------------------------
-   EMPAT ATURAN YANG DIPEGANG SELURUH FILE INI
-   ----------------------------------------------------------------------------
-   1. SETIAP operasi mengembalikan { ok, ... } dan TIDAK PERNAH melempar
-      error. Pemanggil jadi tidak perlu try/catch, dan kegagalan selalu punya
-      pesan yang bisa ditampilkan.
-   2. Data yang dibaca SELALU divalidasi. Isi localStorage bisa diubah tangan,
-      bisa terpotong, bisa berasal dari versi lama.
-   3. `versi` disimpan bersama data. Tanpa itu, enam bulan lagi strukturnya
-      berubah dan semua save lama rusak tanpa penjelasan.
-   4. `disimpanPada` ditambahkan OLEH MODUL INI, bukan oleh pemanggil. Itulah
-      satu-satunya cara tombol "Lanjutkan" tahu mana simpanan terbaru.
-
-   Sama seperti transisi.js: bungkus dalam IIFE, simpan hasilnya ke `Save`.
-
-   Satu-satunya baris kode di file ini adalah 'use strict'.
-   ========================================================================== */
 'use strict';
 
+/* SISTEM SAVE GAME */
+const Save = (() => {
+  // LANGKAH 1: KUNCI, VERSI, DAN VALIDASI
+  const AWALAN = 'latihan-scene:save:';
+  const VERSI = 2;
+  const SLOT = [0, 1, 2, 3];
 
+  function kunci(slot) {
+    return AWALAN + slot;
+  }
 
-/* ============================================================================
-   1. KUNCI, VERSI, DAN VALIDASI
-   ----------------------------------------------------------------------------
-   Di dalam IIFE, siapkan:
+  function valid(state) {
+    return (
+      state !== null &&
+      typeof state === 'object' &&
+      !Array.isArray(state) &&
+      typeof state.scene === 'string' &&
+      state.scene.trim() !== ''
+    );
+  }
 
-     AWALAN  'latihan-scene:save:'    awalan semua kunci localStorage
-     VERSI   2                        versi bentuk data saat ini
-     SLOT    [0, 1, 2, 3]             nomor slot yang dikenal
+  function migrasi(state) {
+    if (!Array.isArray(state.bukti)) {
+      state.bukti = [];
+    }
 
-   Lalu tiga fungsi:
+    if (!Array.isArray(state.dialogDibaca)) {
+      state.dialogDibaca = [];
+    }
 
-   kunci(slot)
-     - kembalikan AWALAN + slot
+    if (!Number.isFinite(state.posisiX)) {
+      state.posisiX = 300;
+    }
 
-   valid(state)
-     - false kalau state bukan objek
-     - false kalau state.scene bukan string, atau string kosong
-     - true selain itu
+    if (!Number.isFinite(state.waktuDetik)) {
+      state.waktuDetik = 0;
+    }
 
-   migrasi(state)
-     - kalau state.bukti bukan array        -> state.bukti = []
-     - kalau state.dialogDibaca bukan array -> state.dialogDibaca = []
-     - kalau state.posisiX bukan angka berhingga -> 300
-     - kalau state.waktuDetik bukan angka berhingga -> 0
-     - kalau state.bab bukan angka berhingga, atau < 1 -> 1
-     - state.versi = VERSI
-     - kembalikan state
+    if (!Number.isFinite(state.bab) || state.bab < 1) {
+      state.bab = 1;
+    }
 
-   KENAPA kunci diberi awalan: localStorage dipakai bersama oleh semua
-   halaman di asal yang sama. Tanpa awalan, kunci `1` bisa bentrok dengan
-   halaman lain. Awalan juga memudahkan pembersihan: semua kunci game
-   berawalan sama.
+    state.versi = VERSI;
 
-   KENAPA valid hanya memeriksa scene: itu satu-satunya properti yang tanpa
-   dia seluruh game tidak bisa jalan. Properti lain boleh hilang dan
-   diperbaiki di migrasi(). Validasi yang terlalu ketat membuat save lama
-   ditolak padahal isinya masih bisa diselamatkan.
+    return state;
+  }
 
-   KENAPA migrasi harus mengisi SEMUA properti baru: save versi 1 tidak punya
-   posisiX, dialogDibaca, atau bab. Tanpa baris ini, `state.dialogDibaca
-   .includes(...)` melempar TypeError dan halaman mati saat memuat save lama.
+  function slotValid(slot) {
+    return SLOT.includes(Number(slot));
+  }
 
-   KENAPA `isFinite` ikut diperiksa: `NaN` bertipe number, jadi
-   `typeof x === 'number'` saja tidak cukup. Satu `NaN` di waktuDetik membuat
-   jam tampil "NaN:NaN" selamanya.
+  // LANGKAH 2: SIMPAN
+  function simpan(slot, state) {
+    if (!slotValid(slot) || !valid(state)) {
+      return {
+        ok: false,
+        pesan: 'Data permainan tidak valid'
+      };
+    }
 
-   CARA CEK: `kunci(2)` -> 'latihan-scene:save:2'.
-   valid({}) -> false. valid({scene:'pasar'}) -> true.
-   migrasi({scene:'balai'}) -> semua properti terisi nilai awal.
-   ========================================================================== */
+    const salinan = {
+      ...state,
+      versi: VERSI,
+      disimpanPada: Date.now()
+    };
 
+    let teks;
 
+    try {
+      teks = JSON.stringify(salinan);
+    } catch (e) {
+      return {
+        ok: false,
+        pesan: 'Data tidak bisa dijadikan JSON: ' + e.name
+      };
+    }
 
-/* ============================================================================
-   2. simpan(slot, state)
-   ----------------------------------------------------------------------------
-   TULIS SENDIRI, urutannya:
+    try {
+      localStorage.setItem(kunci(slot), teks);
+      return { ok: true };
+    } catch (e) {
+      return {
+        ok: false,
+        pesan: 'Gagal menyimpan (' + e.name + ')'
+      };
+    }
+  }
 
-     a. BUAT SALINAN dulu, lalu tambahkan dua hal:
-          const salinan = { ...state, versi: VERSI, disimpanPada: Date.now() };
-     b. JSON.stringify(salinan) di dalam try/catch
-          gagal -> { ok:false, pesan:'Data tidak bisa dijadikan JSON: ' + e.name }
-     c. localStorage.setItem(kunci(slot), teks) di dalam try/catch
-          berhasil -> { ok:true }
-          gagal    -> { ok:false, pesan:'Gagal menyimpan (' + e.name + ')' }
+  // LANGKAH 3: MUAT DAN HAPUS
+  function muat(slot) {
+    if (!slotValid(slot)) {
+      return {
+        ok: false,
+        pesan: 'Nomor slot tidak dikenal'
+      };
+    }
 
-   Dua try/catch terpisah, bukan satu. Penyebab gagalnya berbeda dan pesannya
-   harus berbeda: yang pertama soal bentuk data, yang kedua soal penyimpanan
-   (penuh atau diblokir).
+    let teks;
 
-   KENAPA memakai salinan `{ ...state }`: kalau `state` disimpan langsung,
-   properti `disimpanPada` menempel di objek milik pemanggil. State di memori
-   lalu berubah hanya karena sudah pernah disimpan — bug yang sangat sulit
-   dilacak karena tampilannya tidak berubah.
+    try {
+      teks = localStorage.getItem(kunci(slot));
+    } catch (e) {
+      return {
+        ok: false,
+        pesan: 'localStorage tidak bisa diakses'
+      };
+    }
 
-   KENAPA `disimpanPada` diisi di sini, bukan oleh app.js: kalau pemanggil
-   yang mengisi, cepat atau lambat ada satu jalur simpan yang lupa. Slot itu
-   lalu tidak pernah muncul di tombol Lanjutkan, dan pemain mengira progresnya
-   hilang.
+    if (teks === null) {
+      return {
+        ok: false,
+        pesan: 'Slot masih kosong'
+      };
+    }
 
-   CARA CEK:
-     Save.simpan(1, {scene:'pasar', bukti:[], waktuDetik:0}) -> { ok:true }
-     localStorage.getItem('latihan-scene:save:1') -> ada "disimpanPada".
-   ========================================================================== */
+    let data;
 
+    try {
+      data = JSON.parse(teks);
+    } catch (e) {
+      return {
+        ok: false,
+        pesan: 'Isi simpanan rusak, tidak bisa dibaca'
+      };
+    }
 
+    if (!valid(data)) {
+      return {
+        ok: false,
+        pesan: 'Isi simpanan tidak dikenali'
+      };
+    }
 
-/* ============================================================================
-   3. muat(slot) DAN hapus(slot)
-   ----------------------------------------------------------------------------
-   muat(slot)
-     - localStorage.getItem di dalam try/catch
-         gagal -> { ok:false, pesan:'localStorage tidak bisa diakses' }
-     - kalau hasilnya null -> { ok:false, pesan:'Slot masih kosong' }
-       (pakai `=== null`, bukan `!hasil`, supaya string kosong tidak dianggap
-       kosong)
-     - JSON.parse di dalam try/catch
-         gagal -> { ok:false, pesan:'Isi simpanan rusak, tidak bisa dibaca' }
-     - kalau !valid(data) -> { ok:false, pesan:'Isi simpanan tidak dikenali' }
-     - selain itu -> { ok:true, state: migrasi(data) }
+    return {
+      ok: true,
+      state: migrasi(data)
+    };
+  }
 
-   hapus(slot)
-     - localStorage.removeItem di dalam try/catch
-     - { ok:true } atau { ok:false, pesan:'localStorage tidak bisa diakses' }
+  function hapus(slot) {
+    if (!slotValid(slot)) {
+      return {
+        ok: false,
+        pesan: 'Nomor slot tidak dikenal'
+      };
+    }
 
-   KENAPA migrasi dipanggil DI DALAM muat, bukan di app.js: dengan begitu
-   tidak ada satu pun jalur pemuatan yang bisa melewatinya. Kalau app.js yang
-   memanggil, ada tiga tempat (boot, tombol Muat, tombol Lanjutkan) yang harus
-   ingat — dan satu yang lupa sudah cukup untuk mematikan halaman.
+    try {
+      localStorage.removeItem(kunci(slot));
+      return { ok: true };
+    } catch (e) {
+      return {
+        ok: false,
+        pesan: 'localStorage tidak bisa diakses'
+      };
+    }
+  }
 
-   CARA CEK:
-     Save.muat(1).ok      -> true
-     Save.hapus(1)        -> { ok:true }
-     Save.muat(1).pesan   -> 'Slot masih kosong'
-   ========================================================================== */
+  // LANGKAH 4: INFORMASI SLOT DAN DAFTAR
+  function info(slot) {
+    const hasil = muat(slot);
 
+    if (!hasil.ok) {
+      return null;
+    }
 
+    const state = hasil.state;
 
-/* ============================================================================
-   4. info(slot) DAN daftar()
-   ----------------------------------------------------------------------------
-   info(slot)
-     - panggil muat(slot)
-     - kalau gagal -> null
-     - kalau berhasil -> { scene, bukti: state.bukti.length, bab,
-                          waktuDetik, disimpanPada: state.disimpanPada || 0 }
+    return {
+      scene: state.scene,
+      bukti: state.bukti.length,
+      bab: state.bab,
+      waktuDetik: state.waktuDetik,
+      disimpanPada: state.disimpanPada || 0
+    };
+  }
 
-   daftar()
-     - untuk SETIAP nomor di SLOT: { slot, info: info(nama) }
-     - kembalikan array-nya
+  function daftar() {
+    return SLOT.map((slot) => ({
+      slot,
+      info: info(slot)
+    }));
+  }
 
-   KENAPA `null` pada info, bukan objek kosong: pemanggil bisa membedakan
-   "tidak ada simpanan" (null) dari "ada simpanan" (objek) dengan satu
-   perbandingan sederhana.
+  // LANGKAH 5: PILIH SIMPANAN TERBARU
+  function terbaru() {
+    let terpilih = null;
 
-   KENAPA `|| 0` pada disimpanPada: save versi lama tidak punya properti itu.
-   Tanpa nilai cadangan, perbandingan di terbaru() membandingkan undefined.
+    for (const slot of SLOT) {
+      const hasil = muat(slot);
 
-   CARA CEK: Save.info(1).scene -> 'pasar'. Save.info(2) -> null.
-   Save.daftar() -> empat baris.
-   ========================================================================== */
+      if (!hasil.ok) {
+        continue;
+      }
 
+      const waktu = hasil.state.disimpanPada || 0;
 
+      if (
+        terpilih === null ||
+        waktu > terpilih.disimpanPada
+      ) {
+        terpilih = {
+          slot,
+          state: hasil.state,
+          disimpanPada: waktu
+        };
+      }
+    }
 
-/* ============================================================================
-   5. terbaru() DAN YANG DIKEMBALIKAN
-   ----------------------------------------------------------------------------
-   terbaru() — inilah otak tombol "Lanjutkan":
+    if (terpilih === null) {
+      return {
+        ok: false,
+        pesan: 'Belum ada simpanan'
+      };
+    }
 
-     - siapkan `terpilih = null`
-     - untuk SETIAP nomor di SLOT:
-         hasil = muat(slot)
-         kalau gagal -> lanjut ke slot berikutnya
-         waktu = hasil.state.disimpanPada || 0
-         kalau terpilih masih null, ATAU waktu > terpilih.disimpanPada:
-            terpilih = { slot, state: hasil.state, disimpanPada: waktu }
-     - kalau terpilih masih null -> { ok:false, pesan:'Belum ada simpanan' }
-     - selain itu -> { ok:true, ...terpilih }
+    return {
+      ok: true,
+      ...terpilih
+    };
+  }
 
-   KENAPA membandingkan `disimpanPada`, bukan memilih slot pertama yang
-   berisi: pemain bisa menyimpan di slot 1 pagi hari dan slot 3 sore hari.
-   "Lanjutkan" harus membawa dia ke yang paling akhir, bukan ke slot bernomor
-   terkecil.
-
-   KENAPA slot rusak dilewati (`continue`), bukan menggagalkan semuanya: satu
-   save rusak tidak boleh membuat tiga save sehat ikut tidak bisa dimuat.
-
-   Objek yang dikembalikan dari IIFE:
-     - simpan, muat, hapus, info, daftar, terbaru
-     - VERSI dan SLOT (sebagai nilai, bukan getter — keduanya tidak berubah)
-
-   CARA CEK: isi slot 1 lalu slot 3 (beri jeda), `Save.terbaru().slot` -> 3.
-
-   ----------------------------------------------------------------------------
-   BATAS MODUL
-   ----------------------------------------------------------------------------
-   save.js tidak boleh tahu nama scene mana pun, dan tidak boleh menyentuh
-   DOM. Kalau suatu saat penyimpanan diganti ke IndexedDB, hanya file ini yang
-   berubah — app.js tetap.
-   ========================================================================== */
+  return {
+    simpan,
+    muat,
+    hapus,
+    info,
+    daftar,
+    terbaru,
+    VERSI,
+    SLOT
+  };
+})();
