@@ -1,0 +1,392 @@
+[
+	{
+		"title": "Kavi_Intro",
+		"tags": "",
+		"body": "<<Senang>>\nHalo.\nSaya Kavi, Kavi Kawaris.\nSaya punya Cafe di Rambatan, Namanya Kopi Kavi.\n<<Ragu>>\nBukan Cafe yang gimana gimana sih.\n<<Senang>>\nTapi lumayan buat menenangkan pikiran dari dunia yang chaos ini.\nDi Kopi Kavi sendiri kami menyajikan kopi dengan beberapa varian herbal, seperti penggunaan daun mint, jahe atau varian teh herbal, lavender, chamomile.\n[[...Jamu dong?|jamu]]\n[[Bang kamu coffee talk ya.|coffee]]",
+		"position": {
+			"x": 437,
+			"y": 252
+		},
+		"colorID": 0
+	},
+	{
+		"title": "jamu",
+		"tags": "",
+		"body": "Engga dong.\n<<Ragu>>\nKopi ya kopi, jamu ya jamu.\n<<Senang>> \nJamu itu biasanya berbasis ekstraksi air panas dari rempah-rempah spesifik.\nfokusnya ya ke khasiat farmakologis langsung. Itu kenapa dia sering diminum saat sakit atau untuk preventif.\nNah, kopi herbal yang saya racik ini... basisnya tetap kopi.\nTapi saya infuse dengan adaptogen dan nootropic ringan, semacam akar Brahmi, daun Gotu Kola, dan sedikit Ashwagandha. \nFungsinya bukan sekadar 'menyembuhkan', tapi lebih ke mengoptimalkan regulasi kortisol dan menjaga performa kognitif di cuaca ekstrem.\nJadi, pendekatannya bukan ke obat tradisional, tapi lebih ke functional beverage berbasis neurobotani.\nTujuan Kopi Kavi pun biar orang bisa tenang dan take it easy menjalani hari.\nIt's about mental things.\n[[...Kayaknya kafein bukan buat bikin orang tenang deh, dag dig dug yang ada.|tenang]]\n[[...Kenapa kamu ga jadi psikolog aja ketimbang buka Cafe?|Psikolog]]",
+		"position": {
+			"x": 277,
+			"y": 30
+		},
+		"colorID": 0
+	},
+	{
+		"title": "coffee",
+		"tags": "",
+		"body": "<<Senang>>\nAm i?\nTujuan adanya Cafe ya buat itu kan? biar orang orang bisa ngobrol, berinteraksi.\nAtau sekedar eskapis dari dunia yang berisik.\nKamu pun bisa mampir kesini kapanpun kok, semisal mau ngobrolin sesuatu.\nCari saya kalau dunia udah terlalu panas buat kepala kamu.\n[[Jadi kamu percaya yang bikin orang stress itu perubahan iklim?|Iklim]]\n[[Tau ga kalau dunia yang panas ini disebabkan oleh perubahan iklim.|Iklim]]",
+		"position": {
+			"x": 776,
+			"y": 33
+		},
+		"colorID": 0
+	},
+	{
+		"title": "tenang",
+		"tags": "",
+		"body": "<<Senang>> \nYang bikin tenang bukan kopinya sih hahaha.\nKalau kamu mikir dengan minum kopi bisa dapet ketenangan instan, yang ada kamu malah tambah panik.\nKopi itu ya dinikmati perlahan.\nMakanya diminum sambil duduk, bisa sambil ngobrol, bisa sambil bengong.\nBiar dunia yang panas ini ga kerasa panas, hatinya kita dinginin.\n[[Jadi kamu percaya yang bikin orang stress itu perubahan iklim?|Iklim]]\n[[Tau ga kalau dunia yang panas ini disebabkan oleh perubahan iklim.|Iklim]]",
+		"position": {
+			"x": 395,
+			"y": -205
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Psikolog",
+		"tags": "",
+		"body": "Hahaha, Pernah kepikiran tbh.\nDulu sempat suka baca soal psikologi, soal mindfulness, soal bagaimana otak dan perasaan itu kadang suka salah paham.\nTapi saya juga suka meracik minuman.\nAda rasa tenang yang muncul waktu saya racik sesuatu yang pas...\nWaktu aroma dan rasa bisa bantu orang ngerasa dilihat.\nDan Cafe saya... lebih dari tempat minum.\nKadang orang datang bukan buat kopi, tapi buat didengar.\nSaya bukan psikolog, tapi... mungkin saya bisa jadi ruang istirahat kecil di dunia mereka yang panas.\n[[Jadi kamu percaya yang bikin orang stress itu panas dari perubahan iklim?|Iklim]]\n[[Tau ga kalau dunia yang panas ini disebabkan oleh perubahan iklim.|Iklim]]",
+		"position": {
+			"x": 197,
+			"y": -383
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Iklim",
+		"tags": "",
+		"body": "<<Ragu>> \nMmm.... Gimana ya.\nGatau kenapa loncatnya ke perubahan iklim.\n<<Senang>>\nPerubahan iklim itu bagi saya udah kasus yang beda lagi, tapi saya percaya lingkungan mempengaruhi suasana hati.\n...\n...\n<<Ragu>>\n...Saya ga berani ngomong ke ranah saintifik begitu sementara saya gaada ilmunya.\nLagian aneh ga sih masa Barista ngomongin iklim?\n[[Well... Sebenarnya kita ga harus jadi ilmuwan dulu buat menghentikan perubahan iklim.|Persepsi]]\n[[Seenggaknya ngelurusin persepsi aneh aneh di masyarakat dulu bisa kali.|Persepsi]]",
+		"position": {
+			"x": 892,
+			"y": -190
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Persepsi",
+		"tags": "",
+		"body": "<<Ragu>>\n...Gimana ya..\n<<Senang>>\nKita lihat nanti deh, saya sih ga ngerti. \nTapi kalau benar itu bisa memberikan ketenangan batin, dan saya bisa ngebantu dengan apapun itu, ya pasti saya bantu.\n<<Ragu>> \nTapi saya sejujurnya masih agak skeptis.\n<<Senang>>\nBukan berarti kamu ga valid ya!\nSaya hanya ingin tau lebih banyak lagi bagaimana caramu melakukannya.\nJadi jangan sungkan untuk mampir!\n[[ answer: |kavinish]]",
+		"position": {
+			"x": 853,
+			"y": -432
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kavinish",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Kavi Kawaris[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Kavi untuk mengomunikasikan isu terkait [color=#ac0b0b]Kesehatan Mental[/color]!",
+		"position": {
+			"x": 943,
+			"y": -671
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_1",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nSaya sebelum membuka Cafe di pagi hari, biasanya berjalan jalan santai di sekitar sini.\nMeskipun daerah ini lebih sering mendung dan bahkan turun hujan.\nTapi pagi pagi melihat masyarakat lalu lalang dan berinteraksi satu sama lain itu sudah menjadi pemandangan yang indah bagi saya.\n...\nDan bakal lebih indah lagi kalau aja kita punya langit biru dan pagi hari yang cerah.\n[[konfront|konfront]]",
+		"position": {
+			"x": 1256,
+			"y": -51
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Kavi sekarang! Ayo habiskan waktu dengan Kavi, atau konfrontasi dirinya!)[/color][/i]\n<<confront>>\n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1472,
+			"y": -316
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_1",
+		"tags": "",
+		"body": "<<Senang>> \nHalo, Kevin.\nKalau kamu pernah bertemu dengan Sifa, kamu akan tau dia orang yang teguh pendirian.\nDia juga satu dari segelintir orang yang mendukung Kopi Kavi terus lanjut.\nDan somehow dia bisa menghabiskan kopi yang dipesannya tanpa banyak protes.\n...\n<<Ragu>> \n...Apa karena dia pekerja medis jadi dia tidak takut kena penyakit,ya?\nBukan berarti kopiku menyebabkan penyakit juga sih.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 1470,
+			"y": -55
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_1",
+		"tags": "",
+		"body": "<<Senang>> \nSore, Kevin.\nBeberapa hari yang lalu sekumpulan anak MAN mampir ke sini, katanya mereka habis ulangan harian.\n<<Ragu>> \nTerus mengeluh tentang banyak hal.\n<<Senang>> \nSeru melihat anak muda masih bisa berekspresi seleluasa itu.\nDan saya lumayan bahagia mengetahui mereka tidak berlarut larut dalam frustasi menghadapi ulangan. \nKarena berhenti dan istirahat sejenak juga bagian dari proses.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1685,
+			"y": -59
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_1",
+		"tags": "",
+		"body": "Ah, Selamat malam, Kevin!\nCafe sudah tutup, kalau kamu pengen mampir, mungkin di siang hari, karena saya ada disana pada saat itu.\nKita bisa berbincang dengan santai.\nNamun kalau di malam hari, saya harus istirahat.\nKarena kualitas tidur memengaruhi produktivitas.\nJadi sampai besok, ya!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1900,
+			"y": -59
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_2",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nDaun sirih di kebun belakang mulai membuka lebar, biasanya pertanda hari akan cukup lembab dan hangat.\nKamu sempat minum air sebelum matahari naik? Itu waktu paling baik buat netralin dalam tubuh.\nSelamat menjalani hari.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1252,
+			"y": 159
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_3",
+		"tags": "",
+		"body": "<<Senang>>\nDisti telah menjadi pelanggan tetap Kopi Kavi sejak awal cafe ini dibuka.\nDan dari raut wajahnya saya menilai, dia benci kopi saya, Hahahaha.\nTapi dia selalu membeli kopi yang dia benci itu berkali kali.\n<<Ragu>> \nSampai disaat seharusnya ia mulai terbiasa dengan rasa kopi itu, Dia memesan kopi yang lain.\nLagi lagi, dia juga benci kopi selanjutnya.\n<<Senang>> \nAku gatau karirnya selancar apa, tapi sepertinya dia senang menyiksa dirinya sendiri.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1249,
+			"y": 377
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_4",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat pagi.\nTadi saya duduk sebentar di bawah pohon.\nAda suara burung yang jarang sekali saya dengar.\nKadang pagi itu bukan soal waktu, tapi soal menebak suara apa yang pertama kali kita dengar hari ini.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1251,
+			"y": 590
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_5",
+		"tags": "",
+		"body": "<<Senang>>\nGa banyak yang suka menu di Kopi Kavi.\nPadahal semuanya secara keilmuwan memiliki khasiat yang luar biasa.\nTapi orang orang tetap datang kesini untuk sekedar bercerita.\n<<Ragu>> \nJujur, Profitnya gaada, karena mereka seringnya beli air putih, lalu duduk disini selama 3 jam.\n<<Senang>> \nTapi saya bisa menjamin setelah berinteraksi disini, mereka pulang dengan wajah gembira.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1249,
+			"y": 803
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_6",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nBiji untuk Kopi Kavi saya pasok dari kebun pak Tani Mochtar.\nKamu mungkin tidak bisa menemukannya, tapi dia dan biji kopinya sangatlah berkualitas.\nAdapun rempah rempah dan bahan herbal yang saya gunakan, saya petik sendiri dari dalam hutan.\nForaging sendiri itu punya keseruan tersendiri.\nKita pun bisa bebas mengeksplorasi tanpa terbatas hanya untuk mencari satu herbal.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1250,
+			"y": 1019
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_1_7",
+		"tags": "",
+		"body": "<<Kaget>>\n...\nApa yang terjadi?\n...\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1249,
+			"y": 1229
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_2",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nJaga tubuh tetap terhidrasi, ya.\nJangan kamu kira karena daerah kita ini lembab, kita ga butuh minum.\nJustru tubuh akan mengalami dehidrasi lebih cepat karena harus menghangatkan tubuh kamu yang dingin.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1468,
+			"y": 156
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_3",
+		"tags": "",
+		"body": "<<Senang>>\nDi Kopi Kavi, cuman saya sendiri pegawainya.\nBisnis ini ga terlalu besar, pembelinya juga ga terlalu ramai.\nMasih bisa saya handle sendiri.\n...\n<<Ragu>>\nSaya juga bingung kenapa gaada yang ngelamar disini.\nSebenarnya kalau ada yang masukin lamaran, bakal saya terima.\nTapi kalau saya bikin open recruitment, malah terlihat saya butuh pegawai.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1469,
+			"y": 374
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_4",
+		"tags": "",
+		"body": "<<Senang>> \nSiang, Kevin.\nAvan pernah menawarkan untuk distribusi kopi Kavi ke luar Batusangkar.\nSaat itu, saya mengiyakan.\nKarena kenapa tidak?\nLalu, dia mencoba sampel Kopi Kavi yang saya berikan. Kalau tidak salah waktu itu varian kulit jeruk.\n<<Ragu>> \n...\n<<Senang>> \nDia ga suka. \nDan ga ada info lanjutan terkait distribusi ini.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1472,
+			"y": 590
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_5",
+		"tags": "",
+		"body": "<<Senang>>\nKetika berbasa basi dengan pelanggan, saya senantiasa menitipkan pesan agar selalu menjaga lingkungan.\nTerlebih di daerah Batusangkar yang daerah hijaunya masih cenderung utuh.\nMereka mungkin mengira saya sebagai orang yang peduli lingkungan.\nPadahal aslinya saya cuman bingung mau mencari herbal dimana lagi kalau tumbuh tumbuhan hutan dibabat habis.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1466,
+			"y": 803
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_6",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nKamu sudah makan siang?\nMeski terdengar merepotkan, makan siang menjadi salah satu sumber energi buat melanjutkan hari.\nTapi sepertinya saya belum pernah melihat orang yang merasa repot untuk makan siang.\nSecara alamiah, di jam segini, tentu orang orang sudah mulai lapar.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1459,
+			"y": 1015
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_2_7",
+		"tags": "",
+		"body": "<<Kaget>>\n...\nSiang... Kevin...\n...\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1462,
+			"y": 1228
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_2",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nMampir dulu lah, kamu capek banget kelihatannya.\nMau secangkir kopi kayu manis?\n[[Aku tau benda itu pasti tidak ada manis manisnya.|manis]]\n[[Really? Orang capek dikasih kopi DAN KAYU MANIS?|serius]]",
+		"position": {
+			"x": 1686,
+			"y": 153
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_3",
+		"tags": "",
+		"body": "<<Senang>>\nDi Pariangan ini ada varian kopi namanya Kopi Kawa Daun. \nInspirasi awal saya bikin Kopi Kavi ya karena inovasi menakjubkan dari produk kopi ini.\nMereka bahkan ga makai biji kopi sama sekali, dan kopinya tidak terlihat seperti kopi.\nSaya pun terkesima, karena sejatinya kopi itu tidak terhalang secara definitif oleh wujud.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1683,
+			"y": 373
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_4",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nSaya baru saja menikmati kawa daun sekali lagi.\nMemang varian kopi itu ga berhenti bikin saya takjub. \nRasa dan wujudnya jelas jelas mengkhianati definisi kopi.\nTapi sensasi yang dihasilkan sangat mirip. Bahkan hampir serupa.\nKamu kalau trauma minum Kopi Kavi, seenggaknya kamu harus nyoba Kawa Daun, Kevin!\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1684,
+			"y": 596
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_5",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nHari ini terasa panjang.\nTapi dengan berbicara dan berinteraksi bersama konsumer, membuat saya lega.\nAda kepuasan tersendiri ketika mendengar keluh kesah pembeli.\n...\n<<Ragu>> \nMeski sebenarnya mereka lebih sering mengeluh tentang rasa Kopi Kavi, sih.\n<<Senang>> \nTapi buat saya, itu menjadi hiburan tersendiri.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1685,
+			"y": 807
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_6",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nKamu kesini buat ngelihat sunset juga kah?\nAtau kamu secara khusus mencari saya?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1676,
+			"y": 1019
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_3_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\n...\nSore, Kevin...\nCuaca hari ini...\nAgak berat.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1677,
+			"y": 1231
+		},
+		"colorID": 0
+	},
+	{
+		"title": "manis",
+		"tags": "",
+		"body": "<<Marah>>\nAda, Lah!\nNamanya aja kayu MANIS!\n<<Senang>> \nKamu jangan ngejudge gitu sebelum nyoba.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1702,
+			"y": -286
+		},
+		"colorID": 0
+	},
+	{
+		"title": "serius",
+		"tags": "",
+		"body": "<<Senang>>\nWell...\nKopinya sih yang bikin melek.\nKayu manis itu buat ngestabilin blood level yang dibikin tinggi sama kopi. \nIni ga semenakutkan kedengarannya kok.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1921,
+			"y": -284
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_2",
+		"tags": "",
+		"body": "Ah, selamat malam.\nKalau kamu butuh ngobrol, mungkin bisa besok pagi saja.\nSaya sudah matikan lampu dan badan juga mulai berat. \nSaatnya bergegas pulang.\nTidur yang cukup bagian dari menjaga diri juga, kan?\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1899,
+			"y": 156
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_3",
+		"tags": "",
+		"body": "<<Senang>> \nMalam, Kevin.\nSaya tahu kamu mungkin ingin berbicara, tapi malam bukan waktu yang pas buat saya.\nTubuh dan pikiran saya butuh istirahat.\nKalau kamu tidak keberatan, kita kembali berinteraksi besok pagi.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1897,
+			"y": 364
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_4",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat malam, Kevin.\nSaya sudah tutup semua aktivitas sejak magrib.\nKafe juga sudah sepi, tinggal suara jangkrik.\nBesok kalau kamu datang lebih pagi, kita bisa duduk dan berbicara lebih lama.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1904,
+			"y": 595
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_5",
+		"tags": "",
+		"body": "<<Senang>> \nAh, Kevin... \nMalam ini saya tidak bisa menemani kamu.\nBadan saya sudah menuntut untuk istirahat. \nWaktunya kembali pulang.\nMungkin kamu bisa kembali lagi besok hari!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1902,
+			"y": 805
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_6",
+		"tags": "",
+		"body": "<<Ragu>> \nSelamat malam, Kevin\nCafe sudah tutup, kalau kamu hendak singgah, mungkin di siang hari, karena saya ada disana pada saat itu.\nJadi sampai besok, ya!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1904,
+			"y": 1021
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kavi_4_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nSesuatu akan terjadi...\n...\n...",
+		"position": {
+			"x": 1900,
+			"y": 1236
+		},
+		"colorID": 0
+	}
+]

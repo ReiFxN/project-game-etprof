@@ -1,0 +1,572 @@
+[
+	{
+		"title": "Galih_1_1",
+		"tags": "",
+		"body": "<<Senang>> \nYo, Kevin!\nKemana nih pagi pagi udah keluyuran aja??\n[[ Siapa yang nyuruh nanya begitu? |Respon1]]\n[[ Cahaya matahari pagi bagus tau|Respon2]]",
+		"position": {
+			"x": -300,
+			"y": -630
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_1",
+		"tags": "",
+		"body": "<<Ragu>> \nGaaaahhh....\nPanas banget ya....\nSaya sih percaya percaya aja es di kutub mencair, orang panasnya aja sepanas ini...\nKalau disini, jangankan mencair...\nKena matahari dikit aja kayaknya langsung menguap deh.\n<<Senang>> \nTapi tapi.\nKamu tahu nggak? \nSaya ada ide bisnis.\n[[Aw hell nah|1]]\n[[Buat jaga jaga saya rekam yak|2]]\n[[...Aneh aneh saya pergi|3]]",
+		"position": {
+			"x": -42,
+			"y": -612
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Respon1",
+		"tags": "",
+		"body": "<<Ragu>> \nWeh, Santai. \nChill.\nKalemin.\nGa baik pagi pagi udah marah marah.\n[[Yaudah sih bang |Node]]",
+		"position": {
+			"x": -1095,
+			"y": -918
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Respon2",
+		"tags": "",
+		"body": "Betull...\nEnak ya jadi anak muda, masih bisa keluyuran pagi pagi.\n<<Ragu>> \nLah saya, pagi pagi udah harus buka toko.\nKadang males sih mau buka toko.\nTapi kalau ga buka, nanti duitnya dari mana...\n<<Senang>> \nYe, ga?\n[[Yaudah sih bang |Node]]",
+		"position": {
+			"x": -716,
+			"y": -876
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Node",
+		"tags": "",
+		"body": "<<Senang>> \nOmong-omong, kamu mau fotokopi kah?\nAtau ada maksud tertentu (nyari saya misalnya)\n(kepedean)\n[[Ga sih, Bang. Gabut aja mau keliling.|opsi4]]\n[[Ya nyari abang sih, kalongga ngapain repot repot kesini|Ba]]\n[[Lewat doang, sekalian nyapa.|yeets]]",
+		"position": {
+			"x": -791,
+			"y": -906
+		},
+		"colorID": 0
+	},
+	{
+		"title": "opsi4",
+		"tags": "",
+		"body": "<<Ragu>> \nYeee...\nGabut mah kerja, gabut kok mondar mandir.\nYaudah, kamu lanjutin deh mondar mandirnya!\nKamu beneran gaada keperluan nih?\nKalau gaada, saya mau kerja.\n[[ answer: |konfront]]",
+		"position": {
+			"x": -1279,
+			"y": -916
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Ba",
+		"tags": "",
+		"body": "<<Senang>> \nSusah ya emang jadi orang penting. Dicariin terus.\nAda apa nih, btw?\n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Galih pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]\n<<confront>> \n[i][color=#666666](Sepertinya kamu bisa mengonfrontasi Galih pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": -977,
+			"y": -923
+		},
+		"colorID": 0
+	},
+	{
+		"title": "yeets",
+		"tags": "",
+		"body": "<<Senang>> \nEmang ya anak yang ramah dan baik hati.\nTapi minimal nyapa sambil fotokopi dong biar saya pagi pagi bisa ngopi!\nMasa gaada gitu yang mau di fotokopi??\n[[ answer: |konfront]]",
+		"position": {
+			"x": -655,
+			"y": -911
+		},
+		"colorID": 0
+	},
+	{
+		"title": "1",
+		"tags": "",
+		"body": "<<Marah>> \nDengerin dulu, Pinter!\n<<Senang>> \nSaya jamin, ramah lingkungan!\nJadi, kan...\nEs di kutub meleleh.\nKita bekuin.\nNanti ekspor ke antartika?\nHmmm... decision! decision!\n[[Answer:Confront_Siang|konfront]]",
+		"position": {
+			"x": -404,
+			"y": -900
+		},
+		"colorID": 0
+	},
+	{
+		"title": "2",
+		"tags": "",
+		"body": "<<Ragu>> \nJangan dong!\nGimana kalau nanti ide kita dicuri orang!???\nSaya juga ga yakin sih bakal ada yang mau nyuri.\n<<Senang>> \nYaudah kapan kapan aja deh ya!\n[[Answer:Confront_Siang|konfront]]",
+		"position": {
+			"x": -181,
+			"y": -905
+		},
+		"colorID": 0
+	},
+	{
+		"title": "3",
+		"tags": "",
+		"body": "<<Ragu>> \nSeenggaknya dengerin dulu!??\n<<Senang>> \nSaya jamin, ramah lingkungan!\nJadi, kan...\nEs di kutub meleleh.\nKita bekuin.\nNanti ekspor ke antartika?\nHmmm... decision! decision!\n[[Answer:Confront_Siang|konfront]]",
+		"position": {
+			"x": 31,
+			"y": -907
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Galih sekarang! Ayo habiskan waktu dengan Galih, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Galih siang ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": -233,
+			"y": -1253
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_Intro",
+		"tags": "",
+		"body": "<<Ragu>> \nHmm???\nMau motokopi?\n[[Mau kenalan.|kenalan]]\n[[Mau konfrontasi.|konfrontasi]]\n[[Mau ngobrol.|ngobrol]]",
+		"position": {
+			"x": -3728,
+			"y": -882
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ngobrol",
+		"tags": "",
+		"body": "<<Ragu>> \nNgobrol?\nDi situasi ekonomi seperti sekarang?\n<<Biasa>> \nKerja bos.\nwkwkwkwkw\nbercanda, bercanda. \n<<Ragu>> \nTapi ngobrol apa dulu, nih? \nSaya ga sesenggang itu buat sembarangan ngobrol, apalagi sama cowo.\n<<Biasa>> \nPilih kasih? nope, itu prinsip.\nJadi, mau ngobrol apa?\n[[Iklim.|kenalan]]\n[[Dipikir pikir lagi, Abangnya siapa deh?|kenalan]]\n[[Iklim. Dipikir pikir lagi, iklim sih.|kenalan]]",
+		"position": {
+			"x": -4138,
+			"y": -1179
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfrontasi",
+		"tags": "",
+		"body": "<<Marah>> \nKalem dong, Bomberman.\nDikit dikit konfrontasi, dikit dikit konfrontasi.\nSaya disini cuman tukang fotokopi.\nMau konfrontasi apa kamu dari tukang fotokopi? cetakan miring? \nKamu aja ga ngeprint!\n[[Yaudah ngeprint.|ngeprint]]\n[[Becanda bang, Abangnya dong yang kalem.|Kalem]]",
+		"position": {
+			"x": -3746,
+			"y": -1197
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Wallahu",
+		"tags": "",
+		"body": "<<Ragu>> \nYaa.... gimana ya...\nBukan berat yang gimana gimana banget sih.\nTapi saya kan cuman tukang fotokopi, cari audiens yang bagusan dikit napa.\nYakan?\nSetiap bidang ilmu tuh pasti ada target komunikasi yang lebih ideal, yang dengan pengetahuan barunya itu dia bisa kembangin jadi lebih baik.\nTukang fotokopi kembanginnya gimana? makalah salah cetak kalian dibikin kembang?\n[[...Tapi peluang bisnis gasi...|Peluang]]\n[[Kacau abangnya meremehkan diri sendiri, nih.|kacau]]\n[[Justru target buat hal hal semacam itu ya grassroot bang, biar rata ke akar akar|justru]]",
+		"position": {
+			"x": -3378,
+			"y": -1476
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Actually",
+		"tags": "",
+		"body": "<<Ragu>> \nSaya kabur nih kalau kamu bahas ADHD lagi ke saya.\nUdah 3 orang minggu ini soalnya.\n...\n<<Senang>> \nPerubahan iklim okelah, masih agak merakyat dikit.\n<<Ragu>> \nTapi saya kabur juga kalau kamu ngasih grafik.\nGa ngerti saya bacanya.\n[[Ga ngerti apa gamau ngerti?|Gangerti]]\n[[Makanya dikomunikasiin gasih biar ngerti?|komu]]",
+		"position": {
+			"x": -3148,
+			"y": -1466
+		},
+		"colorID": 0
+	},
+	{
+		"title": "propaganda",
+		"tags": "",
+		"body": "<<Senang>> \nIya juga.\nPadahal selama ini saya ngeprintin selebaran selebaran propaganda buat mahasiswa.\nJadi saya udah jadi bagian dari pergerakan, nih? Hahaha\n...\nKayaknya terlibat dalam pergerakan itu lumayan menarik juga.\nmeskipun cuman bagian cetak mencetak.\nNanti kita obrolin lagi, deh.\nKamu kalau mau dateng ngobrol, dateng aja.\nKalau saya senggang, saya ladenin.\nKalau engga?\nMikir lah wkwkwkwwk.\nOh iya, saya gatau nama kamu siapa.\nKevin? \nSaya Galih, Galih Arsaka.\n5 tahun di industri perfotokopian.\nnanti kita ngobrol ngobrol lagi!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -3148,
+			"y": -1242
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Peluang",
+		"tags": "",
+		"body": "<<Senang>> \nAkh!\nCatat catat!\nItu dia, itu dia.\nJualan kembang dari skripsi yang disuruh dikembangin.\n...\nTujuan kamu bukan itu?\nYaudah sih. wkwkwkwkwkwkw\nApapun tujuan kamu,kenalin dulu, Saya Galih.\nGalih Arsaka, 5 tahun di industri fotokopian.\n...\nKamu Kevin?\nBiasa aja sih namanya, tapi kamu punya ide hebat kok, Kevin.\nNanti kita bicarakan tentang peluang bisnis kita hari ini.\nSekarang, Saya harus lanjut kerja. \nBiar bisa financial freedom sambil jualan kembang!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -3624,
+			"y": -1741
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kacau",
+		"tags": "",
+		"body": "<<Senang>> \nHey, bung. \nSingkat saja,\ntidak ada yang bisa meremehkan kita, kalau kita meremehkan diri sendiri!\n...\n<<Ragu>> \nSalah banget sih.\n<<Senang>> \nTapi kamu kalau mau dateng ngobrol, dateng aja.\nKalau saya senggang, saya ladenin.\nKalau engga?\nMikir lah wkwkwkwwk.\nOh iya, saya gatau kamu siapa.\nKevin? \nSaya Galih, Galih Arsaka.\n5 tahun di industri perfotokopian.\nnanti kita ngobrol ngobrol lagi!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -3407,
+			"y": -1810
+		},
+		"colorID": 0
+	},
+	{
+		"title": "justru",
+		"tags": "",
+		"body": "<<Ragu>> \nAda benarnya, sih.\nTapi grassroot mungkin ga sesiap itu buat dihantam data tiba tiba.\nMahasiswa menurut saya harus kurang kurangin menyampaikan data mentah.\nSampaikan dengan bahasa yang kita mengerti dong.\nkamu ngerti kan? anu?\nsiapa nama kamu?\nKevin? Saya Galih. \n<<Senang>> \nNama kita kayak kembaran, ya!\nKevin, Insight kamu bagus banget, sering sering ya mampir kesini.\nNanti kita ngobrol ngobrol kalau saya senggang.\nSekarang kebetulan lagi ga senggang, \njadi kita ngobrolnya nantian ya!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -3182,
+			"y": -1891
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Gangerti",
+		"tags": "",
+		"body": "<<Marah>> \nOrang ga ngerti ya pengen ngerti, lah!\nAneh kamu.\n<<Ragu>> \ntapi kalau orang yang jelasinnya cuman secara umum, gimana bakal ngerti?\nMahasiswa menurut saya harus kurang kurangin menyampaikan data mentah.\nSampaikan dengan bahasa yang kita mengerti dong.\nkamu ngerti kan? anu?\nsiapa nama kamu?\nKevin? Saya Galih. \n<<Senang>> \nNama kita kayak kembaran, ya!\nKevin, Insight kamu bagus banget, sering sering ya mampir kesini.\nNanti kita ngobrol ngobrol kalau saya senggang.\nSekarang kebetulan lagi ga senggang, \njadi kita ngobrolnya nantian ya!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -2933,
+			"y": -1723
+		},
+		"colorID": 0
+	},
+	{
+		"title": "komu",
+		"tags": "",
+		"body": "<<Ragu>> \nYa tergantung komunikasinya gimana dulu gasih?\nJujur, saya ga kebayang bakal kayak gimana komunikasi perubahan iklim yang efektif itu.\n<<Biasa>> \nKalau kamu bisa nunjukkin ke saya, saya apresiasi sih.\nJadi, nanti semisal senggang, kita bisa ngobrol lebih banyak.\nSiapa tadi kamu namanya?\nKevin? Saya Galih.\nGalih Arsaka, operator fotokopian jalan 5 tahun.\nEngga, fotokopiannya ga jalan, mana ada fotokopi keliling!\nYaudah, nanti kita ngobrol lagi.\nSekarang saya mau kerja biar bisa jalan jalan.\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -2713,
+			"y": -1669
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ngeprint",
+		"tags": "",
+		"body": "<<Marah>> \nGabisa gitu dong.\n<<Ragu>> \n...\n<<Senang>> \nEh bisa sih.\nMau ngeprint apa?\n[[Gaada sih, asbun aja.|Yee]]\n[[Printkitiw~|Prikitiw]]",
+		"position": {
+			"x": -4055,
+			"y": -1485
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kalem",
+		"tags": "",
+		"body": "<<Marah>> \nKalem saya!\n[[Engga tuh kayaknya.|Kalem2]]\n[[Abangnya Kalem?.|Kalem2]]",
+		"position": {
+			"x": -3781,
+			"y": -1491
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kalem2",
+		"tags": "",
+		"body": "<<Ragu>> \n...Engga sih.\n<<Senang>> \nSaya Galih, Galih Arsaka.\nOperator fotokopian jalan 5 tahun.\nEngga! Fotokopiannya ga jalan! Mana ada fotokopi keliling!\nKamu?\nKevin?\nBagusan nama saya, tapi okelah gapapa, jangan berkecil hati.\nOkedeh Kevin, kalau kamu ada perlu, bilang saya aja oke?\nKalau saya senggang, saya ladenin.\nKalau engga? Wallahu alam.\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -3870,
+			"y": -1807
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Yee",
+		"tags": "",
+		"body": "<<Marah>> \nYee, tabok nih.\n<<Senang>> \nYaudah, kalau kamu ada perlu, bilang saya aja oke?\n<<Ragu>> \nTapi serius! kamu kebanyakan becanda orang takkan percaya lho\n<<Senang>> \nKalau saya senggang, saya ladenin.\nSiapa nama kamu?\nKevin? Saya Galih. Galih Arsaka.\nOperator fotokopian jalan 5 tahun.\nKalau kamu tadi ngambil opsi yang satunya, bakal ada punchline \"fotokopi kok jalan\"\nTapi kalau opsinya ini gaada wkwkwwkwkwk\nYaudah deh Kevin, saya mau kerja dulu!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -4229,
+			"y": -1840
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Prikitiw",
+		"tags": "",
+		"body": "<<Ragu>> \nJelek banget punchlinenya sumpah.\n<<Senang>> \nYaudah, kalau kamu ada perlu, bilang saya aja oke?\nTapi serius! kamu kebanyakan becanda orang takkan percaya lho\nKalau saya senggang, saya ladenin.\nSiapa nama kamu?\nKevin? Saya Galih. Galih Arsaka.\nOperator fotokopian jalan 5 tahun.\nKalau kamu tadi ngambil opsi yang satunya, bakal ada punchline \"fotokopi kok jalan\"\nTapi kalau opsinya ini gaada wkwkwwkwkwk\nYaudah deh Kevin, saya mau kerja dulu!\n[[Answer:Galih|Galih]]",
+		"position": {
+			"x": -4367,
+			"y": -1620
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kenalan",
+		"tags": "",
+		"body": "Agak aneh ngajak kenalan cowo.\n<<Ragu>> \nTapi lebih aneh orang yang baru kenal terus ngomongin hal hal berat kayak kesehatan mental atau perubahan iklim.\nSoalnya, beberapa waktu lalu ada sekelompok mahasiswa yang katanya menyebarkan pengetahuan, tapi malah ngasih data data sulit.\nSaya aja yang tiap hari ngeliat data di makalah orang orang, cukup risih kalau dipaksa makan data mentah begitu.\nTentu kamu bukan orang orang kayak gitu, kan?\n[[Entahlah, emang perubahan iklim se berat itu??|Wallahu]]\n[[Umm... Actually...|Actually]]\n[[Padahal fotokopian itu tempat penciptaan propaganda terbaik.|propaganda]]",
+		"position": {
+			"x": -3499,
+			"y": -1180
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Galih Arsaka[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Galih untuk mengomunikasikan isu terkait [color=#ac0b0b]Komunikasi Perubahan Iklim[/color]!",
+		"position": {
+			"x": -3707,
+			"y": -2236
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_1",
+		"tags": "",
+		"body": "<<Senang>> \nSore sore emang paling asik liat sunset kan ya?\nMeski saya ngarepnya liat sunset sama cewe sih ketimbang sama kamu.\nNo Offense, Prinsip!\n...\n<<Ragu>> \nApa?\nMau ngobrol? \n<<Marah>> \nMana ada orang liat sunset sambil ngobrol, kamu fokus nikmati suasana aja lah.\n<<Senang>> \nMomen sunset saya gabisa diganggu nih, maaf banget ya.\nTapi kalau kamu mau disini dulu ya gapapa kok.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 200,
+			"y": -616
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_1",
+		"tags": "",
+		"body": "<<Senang>> \nKevin!\nMau ngapain?\nUdah kemaleman sih kalau mau fotokopi.\nSaya belom tutup sih, tapi ngapain fotokopi malem malem, kayak gaada siang aja.\n<<Ragu>> \nAtau sebenernya kamu gamau fotokopi?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 446,
+			"y": -609
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Confront_Malam",
+		"tags": "",
+		"body": "[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2038,
+			"y": -1142
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_1_2",
+		"tags": "",
+		"body": "<<Senang>> \nYo, Kevin.\nNganggur banget nih keliatannya, mondar mandir doang.\nMampir kek fotokopi apa gitu.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -298,
+			"y": -411
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_1_3",
+		"tags": "",
+		"body": "<<Ragu>>\nPerasaan tuh baru kemarin kertas di mesin printnya saya isi ulang, tapi udah abis aja.\nApalagi kemarin ada anak teknik lingkungan, ngeprintnya setebel apa itu.\nMereka ga sadar kah kertas asalnya dari pohon pohon yang ditebangi?\n...\n<<Senang>>\nGa komplain juga sih selagi pemasukan lancar.\nKamu mau ngeprint juga?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -301,
+			"y": -185
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_1_4",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nSetiap mahasiswa motokopi, saya selalu pura pura ga liat tulisan di makalah atau jurnal mereka.\nSaya ga pernah mempertanyakan hal hal yang mereka fotokopi walaupun sebagian memang patut dipertanyakan.\nAda yang fotokopi ktp tapi fotonya ditimpa pakai muka Reza Rahadian.\nAda yang ngajuin judul, judulnya studi komparasi analisis keberadaan teman kos ketika miskin dan ketika punya pacar.\nSeberani itu apa sih makannya?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -302,
+			"y": 49
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_1_5",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nYang paling ngerepotin ketika jadi tukang fotokopi adalah pas mahasiswa gatau cara ngeprint.\nTapi biasanya kalau udah diajarin mereka langsung bisa sendiri.\nDari situ saya bisa ngebedain mana mahasiswa baru mana mahasiswa yang ga wisuda wisuda.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -311,
+			"y": 300
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_1_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\nAgak... Gimana ya cuacanya pagi ini?\n...\nKamu ngerasa ga?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -312,
+			"y": 778
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_2",
+		"tags": "",
+		"body": "<<Senang>>\nPak Hussain sering mampir ke toko kalau ngeprint bahan ajar.\nSekali dua kali saya pernah ngintip apa aja yang dia ajarin.\nBeh, Pusing.\nFull angka, full grafik, kok ada orang yang bisa paham begituan.\nSalut sih buat pak Hussain sama mahasiswa mahasiswanya.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -48,
+			"y": -378
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_3",
+		"tags": "",
+		"body": "<<Ragu>> \nKenapa deh semua brosur atau pamflet peduli lingkungan yang dicetak disini tuh bunyinya sama semua.\n\"Peduli alam demi masa depan manusia, jaga alam dan masa depan manusia.\"\nKita aja bahkan gabisa ngejamin bakal hidup selama apa untuk ngelihat masa depan yang kita jaga itu.\nKenapa ngomongnya jauh terus, emangnya gaada keuntungan yang bisa kita rasain sekarang?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -29,
+			"y": -159
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_4",
+		"tags": "",
+		"body": "<<Senang>> \nKalau kamu ke Batusangkar kayaknya kamu bakal ketemu sama cewe yang suka mondar mandir gaje nyari berita.\nNamanya Disti, dia sempat beberapa kali ke Padang dan ngelakuin hal yang sama.\nAvan juga bilang kalau di Batusangkar dia juga begitu, Sibuk nyari berita, tapi gapernah ada yang dimuat.\n<<Ragu>> \nPadahal pas saya baca baca, tulisan Disti sangat proper dan layak kok buat masuk redaksi.\n<<Senang>> \nGatau deh ya redaksinya nyari yang kayak apa.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -53,
+			"y": 42
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_5",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nPernah satu kali terjadi pemadaman total, karena kesalahan orang distribusi energi.\nTerus Jeffri keliling minta minta maaf, dia bertanggung jawab banget sama kerjaannya, meskipun saya yakin itu bukan salah dia pribadi.\n...\n<<Ragu>> \nKadang dia terlalu keras sama diri dia sendiri.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -53,
+			"y": 303
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\nKenapa sih ini...\n...\n...\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -81,
+			"y": 777
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_2",
+		"tags": "",
+		"body": "<<Senang>> \nSore, Kevin.\nSore itu waktu paling rawan untuk mikir.\nSebagian orang pengen cepet cepet pergi, sebagian yang lain cuman pengen nyantai.\nSaya pilih yang kedua. jadi saya saranin kamu lakuin yang pertama.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 197,
+			"y": -393
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_3",
+		"tags": "",
+		"body": "<<Ragu>>\nSigh...\nJujur, ya.\nSaya sih tadi ngarepnya bakal ada cewe yang dateng nyamperin.\n...\nBukan klepon.\n<<Senang>>\nBecanda, becanda!\nAyo sini nyantai, tapi kalau kamu ngomong iklim langsung saya kacangin ya.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 188,
+			"y": -175
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_4",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\n<<Ragu>> \n...Laper banget, jujur.\nKamu ada bawa makanan ga? apa gitu, kerupuk kuah.\nBeli gih, mending makan kita.\nKamu ga laper apa ngomongin iklim terus?\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 182,
+			"y": 51
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_5",
+		"tags": "",
+		"body": "<<Ragu>>\nKalau mau ngobrol serius cari saya pagi atau siang.\nSore sore ya nyantai bro.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 185,
+			"y": 299
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_6",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nKamu nyari saya kah?\nSaya ga nyari kamu tapi.\nKalau mau ngobrol pagian sih kata saya, udah sore gini mah males banget.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 174,
+			"y": 519
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_1_6",
+		"tags": "",
+		"body": "<<Senang>> \nKevin!\n<<Ragu>>\nSaya heran kenapa sama bos gapernah dikasih AC.\nPanasnya itu kurang ajar banget.\nDia cuman ngasih kipas angin yang sejujurnya ga membantu apapun.\nMalah bikin kertas suka terbang terbang.\n<<Marah>> \nKatanya sih peduli lingkungan, tapi saya tau di lubuk hati yang terdalam ada kekikiran yang mendarah daging.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -322,
+			"y": 528
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_2_6",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nKamu gaada kepikiran mau jadi tukang fotokopi?\nKamu bisa ngintipin informasi apa aja loh.\nDan dengan ingatan yang sedikit agak kuat, kamu bisa dapet banyak keuntungan.\n...\nMeski kayaknya kamu bakal muak duluan ngurusin kertas.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": -74,
+			"y": 530
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_3_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\n...\n...",
+		"position": {
+			"x": 163,
+			"y": 775
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_2",
+		"tags": "",
+		"body": "<<Senang>> \nMalam. Kevin.\nUdah kemaleman sih kalau mau fotokopi.\nSaya belom tutup sih, tapi ngapain fotokopi malem malem, kayak gaada siang aja.\n<<Ragu>> \nAtau sebenernya kamu gamau fotokopi?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 448,
+			"y": -389
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_3",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nKamu ga capek apa keliling keliling terus?\nUdah kemana mana aja nih seharian?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 436,
+			"y": -178
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_4",
+		"tags": "",
+		"body": "<<Senang>> \nBanyak hal yang sebenernya jawabannya cuma \"yaudah sih, suka-suka mereka\"\nJadi kita lebih iklas mengakhiri hari tanpa mikir macem macem.\nMindset, bro. Mindset!\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 436,
+			"y": 46
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_5",
+		"tags": "",
+		"body": "<<Senang>> \nMalam, Kevin.\nKamu nyari saya sampai malem banget nih?\nSepenting itukah?\n<<Ragu>> \nTapi kamu gapernah fotokopi di tempat saya.\nMinimal invest dulu kek.\n<<Senang>>\nTapi gapapa, saya dengerin.\nKalau kamu kira saya bakal cepat setuju karena saya cuman seorang tukang fotokopian, kamu salah besar.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 434,
+			"y": 300
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_6",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nSaya baru tau kalau Avan itu sepupu kamu.\nDia keren abis, pulang balik Padang Batusangkar bawa mobil tiap hari.\nHumble juga, beberapa kali dia pernah mampir di toko.\n<<Ragu>> \nKayak, ngapain supir travel nongkrongnya di tempat fotokopi.\n<<Senang>> \nTernyata itu bawaan keluarga ya, soalnya kamu juga tiap hari mondar mandir saya liat.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 421,
+			"y": 537
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Galih_4_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\nKayaknya bakal terjadi sesuatu nih...\n...\n...\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 416,
+			"y": 771
+		},
+		"colorID": 0
+	}
+]

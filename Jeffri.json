@@ -1,0 +1,372 @@
+[
+	{
+		"title": "Jeffri_Intro",
+		"tags": "",
+		"body": "<<Biasa>> \n...\n...\n...\nApa deh? Saya mau pergi kerja.\n[[Prengat prengut aje kea banyak utang.|utang]]\n[[Kerja dimana, bos?|kerjadmn]]\n[[Kerja terus, makmur engga.|makmur]]",
+		"position": {
+			"x": -543,
+			"y": 102
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_1",
+		"tags": "",
+		"body": "<<Biasa>> \n...\nKamu gabisa liat saya istirahat bentar aja apa? \nBaru istirahat siang udah diajak ngobrol.\nYa... gapapa sih.\nOkelah, 5 menit, kalau ga penting penting banget mending gausah.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 617,
+			"y": -64
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_1",
+		"tags": "",
+		"body": "Akhirnya pulang juga.\nKamu tau, dulu saya sangat mengimpikan kerja di perkantoran.\nTerdengar elit, terdengar mapan.\n...\nTerkabul sih, tapi jangankan elit, mapan saja tidak.\nHati panas, otak panas.\nKendati di dalam gedung itu AC nya sangat dingin. \n<<Marah>> \nTapi, dengan mereka membuang buang energi seperti itu malah membuat saya gerah.\n...\n<<Biasa>>\nKamu sendiri, apa yang kamu lakukan sampai sore sore begini malah nyari saya?\n[[Answer:Jeffri_sore|konfront]]",
+		"position": {
+			"x": 865,
+			"y": -61
+		},
+		"colorID": 0
+	},
+	{
+		"title": "utang",
+		"tags": "",
+		"body": "<<Marah>>\nKamu kurang ajar, ya?\n<<Biasa>> \nUgh, Udahlah.\nSaya udah stress, kamu nambah bikin stress.\nJadi mau kamu apa sebenernya?\n[[Mau kerja.|kerja]]\n[[Mau wisuda.|wisuda]]\n[[Mau melengserkan pemimpin yang zalim.|zalim]]",
+		"position": {
+			"x": -851,
+			"y": -243
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kerjadmn",
+		"tags": "",
+		"body": "<<Biasa>> \nSaya? Saya dari Unit Operasional Distribusi Energi, Regional Padang.\nEngga, saya bukan PLN, lebih ke unit yang mastiin energi yang disalurkan itu dalam batas wajar dan terkendali.\nListrik yang kamu pake buat ngecas hp itu, kerjaan PLN sama kantor saya biar bisa sampai ke kamu.\nMeski kerjaan saya sebenernya lebih ke monitoring, bikin laporan, paperworks, presentasi, terus lembur.\nKamu heran kenapa lembur masuk ke list kerjaan? \nKayaknya kamu harus nyoba masuk kerjaan saya biar tau.\n...\n<<Marah>> \nPercayalah, kantor yang katanya memprioritaskan efisiensi energi itu, nyatanya penggunaan energinya boros banget.\nBahkan sampai energi pekerjanya juga dikuras habis.\n<<Biasa>> \n...\nAstaga saya oversharing.\nAnyway.\n[[Answer:siapa|siapa]]",
+		"position": {
+			"x": -692,
+			"y": -529
+		},
+		"colorID": 0
+	},
+	{
+		"title": "makmur",
+		"tags": "",
+		"body": "<<Marah>>\nSaya kerja aja ga makmur, apalagi saya ga kerja!\nditambah kamu gangguin saya yang mau pergi kerja!\nCari kerjaan lain sana!\n[[Andai segampang itu nyarinya...|gampang]]\n[[Saya lagi kerja tau.|lagikerja]]",
+		"position": {
+			"x": -334,
+			"y": -129
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gampang",
+		"tags": "",
+		"body": "<<Biasa>> \nUdah tau nyari kerjaan susah, kamu malah gangguin orang kerja.\n...\nhuft...\n[[Emangnya masnya kerja dimana?|kerjadmn]]\n[[Masnya siapa btw?|siapa]]",
+		"position": {
+			"x": -344,
+			"y": -368
+		},
+		"colorID": 0
+	},
+	{
+		"title": "lagikerja",
+		"tags": "",
+		"body": "<<Biasa>> \nKalau kerjaan kamu gangguin orang kerja, mending gausah kerja sekalian.\n...\n[[Emangnya masnya kerja dimana?|kerjadmn]]\n[[Masnya siapa btw?|siapa]]",
+		"position": {
+			"x": -89,
+			"y": -378
+		},
+		"colorID": 0
+	},
+	{
+		"title": "siapa",
+		"tags": "",
+		"body": "<<Senang>> \nKenalin, Saya Jeffri.\nJeffri Nirdaya.\n<<Biasa>> \nLupakan aja semua yang saya omongin tadi dan biarin saya pergi kerja dengan tenang.\n[[k|jeffterbujuk]]",
+		"position": {
+			"x": -388,
+			"y": -648
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kerja",
+		"tags": "",
+		"body": "<<Marah>> \nKamu gaakan bisa dapet kerja, kalau kerjaan kamu ngehalangin orang yang mau pergi kerja!\n[[Lah, masnya nyumpahin orang ga dapet kerja.|sump]]\n[[Emangnya masnya kerja dimana? Bisa kali.|kerjadmn]]",
+		"position": {
+			"x": -975,
+			"y": -799
+		},
+		"colorID": 0
+	},
+	{
+		"title": "wisuda",
+		"tags": "",
+		"body": "<<Biasa>> \nKenapa kamu harus mengeluh seperti itu disetiap kesempatan?\nTinggal bikin tugas akhir kamu cepat cepat, bimbingan, acc?\nTidak sesusah itu!\nTidak harus menghalangi orang yang mau pergi kerja juga!\nCepat lulus, cari namamu, cari kerjamu. \n[[Emang masnya namanya siapa?|siapa]]\n[[Emangnya masnya kerja dimana?|kerjadmn]]",
+		"position": {
+			"x": -1135,
+			"y": -576
+		},
+		"colorID": 0
+	},
+	{
+		"title": "zalim",
+		"tags": "",
+		"body": "<<Biasa>> \nBos saya juga zalim, kayaknya kita punya kesamaan.\n...\n<<Marah>> \nA-Apa? maksud kamu pres--\nHey! Saya gamau kena masalah cuman gara gara game iklim, ya!\nSaya masih ada nama baik dan kerjaan yang harus dijaga!\n[[Emangnya masnya kerja dimana?|kerjadmn]]\n[[Masnya siapa btw?|siapa]]",
+		"position": {
+			"x": -1147,
+			"y": -290
+		},
+		"colorID": 0
+	},
+	{
+		"title": "sump",
+		"tags": "",
+		"body": "<<Kaget>> \nLah iya.\n<<Biasa>> \nLupain aja deh. \nUdahlah, kalau kamu mau ngobrol, nantian kalau saya udah selesai kerja.\n[[Answer:siapa|siapa]]",
+		"position": {
+			"x": -692,
+			"y": -841
+		},
+		"colorID": 0
+	},
+	{
+		"title": "jeffterbujuk",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Jeffri Nirdaya[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Jeffri untuk mengomunikasikan isu terkait [color=#ac0b0b]Penggunaan Energi Berlebih[/color]!",
+		"position": {
+			"x": -269,
+			"y": -865
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_siang",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Jeffri siang ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Jeffri siang ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1055,
+			"y": -400
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Jeffri sekarang! Ayo habiskan waktu dengan Jeffri, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Jeffri sore ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 761,
+			"y": -332
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_1",
+		"tags": "",
+		"body": "<<Marah>> \nHey, minggir minggir.\nSaya lagi buru buru ini!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 362,
+			"y": -67
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_2",
+		"tags": "",
+		"body": "<<Marah>>\nStop menghalangi langkah saya!\nMinggir minggir!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 357,
+			"y": 154
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_3",
+		"tags": "",
+		"body": "<<Marah>>\n...\nSigh...\nMinggir.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 358,
+			"y": 377
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_4",
+		"tags": "",
+		"body": "<<Marah>>\n...\nGa.\nMinggir.\n...\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 350,
+			"y": 604
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_5",
+		"tags": "",
+		"body": "<<Marah>>\nIni udah hari ke lima loh, Saya bilang jangan cari saya pagi pagi, ya jangan cari pagi pagi!\nSigh...\nMinggir minggir!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 357,
+			"y": 828
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_6",
+		"tags": "",
+		"body": "<<Marah>> \n...\n[[Iya iya ini minggir.|mingg]]\n[[Kemon lah, 5 menit doang.|kemon]]",
+		"position": {
+			"x": 353,
+			"y": 1058
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_1_7",
+		"tags": "",
+		"body": "<<Biasa>> \n...\n...\nUdah terlambat.\nKamu ga lihat ini sekitar?\n...\nDunia mau kiamat.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 364,
+			"y": 1300
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_2",
+		"tags": "",
+		"body": "<<Biasa>> \nKamu ya... saya baru duduk, udah muncul.\nEmang gak ada waktu lain buat nongol, ya?\n...Udah, udah,\nMau ngapain sih?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 622,
+			"y": 161
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_3",
+		"tags": "",
+		"body": "<<Biasa>> \n...Saya lagi makan, loh.\nTerserah kamu deh mau ngobrol atau ngapain.\nSatu-satunya energi yang saya punya sekarang cuma buat ngunyah.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 625,
+			"y": 382
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_4",
+		"tags": "",
+		"body": "<<Marah>>\nKamu sebenernya hapal jam istirahat saya, ya?\nTiap saya duduk sendiri, tiba-tiba kamu dateng ngajak bicara.\nKamu pikir kantor saya ini basecamp, apa gimana?\n<<Biasa>> \n...Ya udah, ngomong aja.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 612,
+			"y": 595
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_5",
+		"tags": "",
+		"body": "<<Biasa>>\nSaya beneran mikir siang ini bakal tenang.\n...\nYa... Harusnya saya ngerti sih kalau berharap sama ekspektasi itu hal yang buruk.\nMau ngobrol? Make it fast. Sebelum saya berubah pikiran.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 614,
+			"y": 822
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_6",
+		"tags": "",
+		"body": "<<Kaget>> \n...\nSeriously?\n<<Marah>> \nKamu masih dateng kesini?\nUgh, Bakal sampai kapan sih!?\nKamu sama nyebelinnya kayak kantor saya!\n [[Answer:konfront|konfront]]",
+		"position": {
+			"x": 605,
+			"y": 1045
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_2_7",
+		"tags": "",
+		"body": "...\nUdahlah, nyerah aja...\nKamu ga liat ini cuaca?\nBesok paling juga kiamat.\n...\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 608,
+			"y": 1296
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_2",
+		"tags": "",
+		"body": "<<Biasa>>\n....\n<<Biasa>> \n...Sore. \nKamu tau dari mana saya keluar kerja jam segini?\nSatu satunya orang yang tau jam saya keluar cuman Arum.\nSoalnya saya setiap pulang kantor kadang mampir disana, dan dia udah siap dengan lauk yang dipanasin.\n...\n...\nKalau sore, Ampera Arum lumayan sepi.\nKalau kamu mau makan dengan tenang kamu bisa mampir kesana sore sore.\n<<Marah>> \nAsal jangan nyari saya mulu!\n [[Answer:konfront|konfront]]",
+		"position": {
+			"x": 867,
+			"y": 166
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_3",
+		"tags": "",
+		"body": "<<Biasa>>\n...Sore.\nSaya sebenernya muak sama wujud wujud aktivis kayak kamu.\nKenapa orang orang kayak kalian hobinya maksa? \nInstead menyampaikan pesan dengan cara yang disenangi, kalian malah ngejar orang kesana kesini.\nTanpa konteks itu akan terdengar mengerikan loh.\nLagipula apa yang bisa saya lakukan? saya cuman pegawai kantor biasa.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 861,
+			"y": 385
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_5",
+		"tags": "",
+		"body": "<<Biasa>>\nKampus kamu tuh mengonsumsi daya yang lumayan besar, loh.\nGrafiknya memperlihatkan penggunaan yang hampir 24 jam.\n<<Marah>> \nKalian ngapain aja sih? kuliah biasanya cuman sampe sore, kan?\nMalem kalian ngapain di kampus? \nUji nyali?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 856,
+			"y": 818
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_4",
+		"tags": "",
+		"body": "<<Biasa>>\nSore...\nSeandainya dunia berakhir besok, Saya gatau harus ngapain.\nSelama ini hidup saya diatur atur sama manager terus.\nDatang harus jam segini, progress perhari harus sebanyak ini.\nSemisal dunia berakhir, apa yang harus saya lakukan?\nGaada briefing lagi dari Manager, kayaknya itu wujud neraka ga sih?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 848,
+			"y": 595
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_6",
+		"tags": "",
+		"body": "<<Biasa>>\n...Sore.\nKamu ada info loker lain ga, saya udah jenuh banget disini.\nAtau opsi kerjaan apa gitu.\nKalau kamu kira istilah korupsi listrik itu konyol, kamu harus ngelihat dan ngerasain sendiri orang orang yang makai listrik secara semena mena.\nMemang, ini kantor mereka, dan penggunaan listrik di kantor ini jadi hak mereka.\n<<Marah>> \nTapi ga ngecas semua elektronik di kantor juga ga sih?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 850,
+			"y": 1039
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jeffri_3_7",
+		"tags": "",
+		"body": "...\n...\nAkhirnya kiamat datang juga.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 851,
+			"y": 1288
+		},
+		"colorID": 0
+	},
+	{
+		"title": "mingg",
+		"tags": "",
+		"body": "...\nAwas aja kamu.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 39,
+			"y": 1082
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kemon",
+		"tags": "",
+		"body": "<<Marah>>\nYaudah yaudah!\n5 menit, make it fast!\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 82,
+			"y": 824
+		},
+		"colorID": 0
+	}
+]

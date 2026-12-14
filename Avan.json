@@ -1,0 +1,752 @@
+[
+	{
+		"title": "Avan_Intro",
+		"tags": "",
+		"body": "<<Kaget>> \nKevin!\nGa pulkam kamu?\nAbang baru dari kampung tadi!\n[[Ga pulang dulu bang. Lagi banyak kerjaan.|Kerja]]\n[[Mau pulkam sih bang...|balik]]\n[[Kevin lagi nyari orang bang disini, penting...|Orang]]",
+		"position": {
+			"x": 437,
+			"y": 252
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kerja",
+		"tags": "",
+		"body": "<<Kaget>> \nKerja apa kamu emangnya?\n<<Ragu>> \nKalau gaada kegiatan mending pulkam lah, bisa sama Abang pulkam.\nKasihan Ummi nanya nanya terus tiap abang dari Batusangkar.\n[[Ceritakan tentang Galagak dan tugas dari Pak Hussain.|cerita]]\n[[[b]Ceritakan tentang Galagak dan tugas dari Pak Hussain tapi bold.[/b]|cerita]]",
+		"position": {
+			"x": 180,
+			"y": -42
+		},
+		"colorID": 0
+	},
+	{
+		"title": "balik",
+		"tags": "",
+		"body": "<<Kaget>> \nYa pulkam lah! Apa lagi?\nKasihan ummi kamu udah nanyain terus, Kevin kapan pulang.\nMemangnya apa yang menghalangi kamu buat pulang?\n[[Ceritakan tentang Galagak dan tugas dari Pak Hussain.|cerita]]\n[[[b]Ceritakan tentang Galagak dan tugas dari Pak Hussain tapi bold.[/b]|cerita]]",
+		"position": {
+			"x": 474,
+			"y": -83
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Orang",
+		"tags": "",
+		"body": "Orang apa yang Kevin cari?\n<<Senang>> \nPulang lah sebentar, Ummi udah nanya nanya ke abang. abang gatau kos kamu dimana.\nKalau ga ketemu disini, siapa tau ketemu di Batusangkar.\n[[Bang Avan mau bantu Kevin ga?|Bantu]]\n[[Beda lokasi beda kondisi ga sih bang...|lokasi]]",
+		"position": {
+			"x": 783,
+			"y": -83
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bantu",
+		"tags": "",
+		"body": "<<Senyum>> \nKalau bisa Abang bantu ya abang bantu lah.\nKamu butuh apa? tumpangan kemana?\n[[Ceritakan tentang Galagak dan tugas dari Pak Hussain.|cerita]]\n[[[b]Ceritakan tentang Galagak dan tugas dari Pak Hussain tapi bold.[/b]|cerita]]",
+		"position": {
+			"x": 856,
+			"y": -328
+		},
+		"colorID": 0
+	},
+	{
+		"title": "lokasi",
+		"tags": "",
+		"body": "<<Kaget>> \nEmangnya kamu nyari orang buat apa?\n[[Ceritakan tentang Galagak dan tugas dari Pak Hussain.|cerita]]\n[[[i]Ceritakan tentang Galagak dan tugas dari Pak Hussain tapi italic.[/i]|cerita]]",
+		"position": {
+			"x": 1124,
+			"y": -300
+		},
+		"colorID": 0
+	},
+	{
+		"title": "cerita",
+		"tags": "",
+		"body": "<<Kaget>>\n...\n...\n<<Ragu>>\n...\n...Kamu serius bakal ada bencana sebesar itu?\n...\nDi media ga diberitakan loh.\nTakutnya kamu dianggap bikin gaduh aja.\nHati hati sekarang banyak informasi palsu.\nKabar burung itu bahaya.\n[[Harusnya tadi we help and we don't judge.|judge]]\n[[Jadi bantuin ga nih?|bantu]]",
+		"position": {
+			"x": 1245,
+			"y": -519
+		},
+		"colorID": 0
+	},
+	{
+		"title": "judge",
+		"tags": "",
+		"body": "Itu bukan ngejudge, Kevin.\nAbang khawatir kamu kenapa napa. \nApalagi topik yang kamu bawa itu berat banget. Perubahan iklim.\nPolusi udara, Kendaraan bermotor.\nUntung aja kamu cerita itu ke Abang.\nkalau kamu cerita ke driver lain, bisa habis kamu dikatain matiin rezeki.\n[[Ya makanya bantuin biar driver lain nerima juga kayak Abang.|driver]]\n[[Tapi jujur aja polusi itu bahaya kan bang? |Bahaya]]",
+		"position": {
+			"x": 1212,
+			"y": -779
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bantu",
+		"tags": "",
+		"body": "<<Marah>> \nAbang bisa bantuin kamu buat apapun itu selain bikin kerusuhan!\n<<Ragu>>\n...\n...\nUntung aja kamu cerita itu ke Abang.\nkalau kamu cerita ke driver lain, bisa habis kamu dikatain matiin rezeki.\n[[Ya makanya bantuin biar driver lain nerima juga kayak Abang.|driver]]\n[[Tapi jujur aja polusi itu bahaya kan bang? |Bahaya]]",
+		"position": {
+			"x": 1585,
+			"y": -739
+		},
+		"colorID": 0
+	},
+	{
+		"title": "driver",
+		"tags": "",
+		"body": "<<Marah>>\nKata siapa abang nerima?\nKamu justru harus bikin abang nerima dulu soal ramalan ramalan kamu itu.\n...\n<<Ragu>> \nKevin, mundur sebelum terlambat.\nTapi kalau kamu memang ngotot, lakukan sampai berhasil.\n<<Senang>> \nMeskipun abang ga setuju sama kamu, kamu tetap bisa ngomong ke abang kalau pengen pulang atau perlu apapun.\n[[Answer:Avan_finish|Avan_finish]]",
+		"position": {
+			"x": 1482,
+			"y": -963
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bahaya",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nKalau kamu bilangnya kayak gitu, ya tentu aja bahaya.\n...\nTapi kamu harus paham juga kondisi abang, abang nyari duit dari sana loh.\n...\nKevin, mundur sebelum terlambat.\nTapi kalau kamu memang ngotot, lakukan sampai berhasil.\n<<Senang>> \nMeskipun abang ga setuju sama kamu, kamu tetap bisa ngomong ke abang kalau pengen pulang atau perlu apapun.\n[[Answer:Avan_finish|Avan_finish]]",
+		"position": {
+			"x": 1703,
+			"y": -963
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_finish",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Avan Chaniago[/color] kembali menjadi kenalan!\nTerus berinteraksi dengan Avan untuk mengomunikasikan isu terkait [color=#ac0b0b]Polusi dan Kendaraan Bermotor[/color]!\nSebagian dari 13 orang yang dapat dikonfrontasi berada di daerah Batusangkar. \nSekarang kamu bisa berpindah daerah dari Padang ke Batusangkar, maupun Batusangkar ke Padang dengan cara berbicara kepada Avan. \nPindah daerah melewati satu phase, jadi jika kamu pulkam di pagi hari, kamu akan sampai siang hari. jadi perhitungkan dengan bijak kapan kamu harus pulang kampung atau pergi ke Padang.",
+		"position": {
+			"x": 1509,
+			"y": -1181
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_1",
+		"tags": "",
+		"body": "<<Senang>>\nKevin!\nPagi pagi udah keluyuran, sibuk banget nih kayaknya?\nMau pulkam?\nAtau mau ngobrol ngobrol?\nMumpung masih pagi, mesin mesin baru dihidupin, masih segar!\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1545,
+			"y": -401
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_1",
+		"tags": "",
+		"body": "<<Senang>> \nAbang baru aja balik dari nganterin penumpang.\n<<Ragu>> \nKebanyakan kendala di usaha travel itu berasal dari penumpangnya sih.\n...\nJangan bilang siapa siapa, tapi semua penumpang punya tujuan yang beda beda, dan minta diprioritasin semua.\nBikin susah.\n<<Senang>> \nTapi buat abang itu jadi bagian dari pengalaman aja sih.\nKamu gimana? mau pulkam?\nAtau ada yang mau diobrolin?\n[[Pulang Kampung|puklam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1766,
+			"y": -401
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Avan sekarang! Ayo habiskan waktu dengan Avan, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 2408,
+			"y": -658
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pulkam",
+		"tags": "",
+		"body": "Naik, Bujang!\n<<Pulkam>> \nLesssgooo!",
+		"position": {
+			"x": 2139,
+			"y": -766
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_1",
+		"tags": "",
+		"body": "<<Senang>> \nKevin!\nBiasanya, Abang nganterin sewa dari pagi sampai sore, nonstop. \nTapi kadang bisa senggang, tergantung. soalnya kan driver bukan abang sendiri.\n<<Ragu>> \nYa sebenarnya sama aja sih, Pagi sampai sore atau cuman sampai siang, tetap bikin pegel.\n...\nJadi sore ini kamu mau ngapain?\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1981,
+			"y": -402
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_1",
+		"tags": "",
+		"body": "<<Senang>> \nMalam, Kevin.\nJujur, Abang capek banget habis nyupir seharian.\nMalam inilah momen bisa nyantai. \nMenghirup udara segar tanpa hingar bingar lalu lintas.\n<<Ragu>> \n...\nKamu ga mikir \"kan yang bikin udara ga segar itu mobilnya bang Avan\" kan?\n...\n<<Senang>> \nYa ga salah sih. \nTapi jangan pasif agresif gitu dong.\nHahahaha.\nKamu mau ngapain btw?\nKalau mau pulkam, jangan malam malam, besok pagi aja. \nkalau mau konfrontasi, jangan sekarang juga, capekk.\nTapi kalau mau nyantai bareng, silakan.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2190,
+			"y": -396
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_1",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nBanyak yang memilih berpergian pagi pagi karena udaranya masih segar. \nMakanya Abang sebagai driver tuh pagi pagi udah sibuk hahahaha.\nKamu mau ke Padang? Masih ada kosong ini yang di mobil abang!\nKalau gas, kita berangkat bentar lagi. \n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2666,
+			"y": -452
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_1",
+		"tags": "",
+		"body": "<<Senang>>\nSiang di kampung beda ya ketimbang siang di Padang.\nKemana pun kamu pergi di Batusangkar, pasti selalu ada pepohonan di latar belakang.\nBukan berarti di Padang gaada pohon sih, kamu jangan ngetwist omongan orang dong.\n[[Pede banget, siapa yang ngetwist?|twist]]\n[[Cih.|Cih]]",
+		"position": {
+			"x": 2878,
+			"y": -452
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfrontnya_sibuk",
+		"tags": "",
+		"body": "<<Ragu>> \nUhh...\nSekarang kayaknya ga bisa deh, Kevin.\nAbang gaada waktu, mau nganterin penumpang ini.\n<<Senang>> \nNantian bisa, siang atau sore.\nMaaf ya!",
+		"position": {
+			"x": 2707,
+			"y": -708
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_2",
+		"tags": "",
+		"body": "<<Senang>> \nWalaupun kantor travel agak kesanaan, tapi abang lebih suka mangkal di depan UIN ini.\nMeskipun kedengerannya agak aneh, ngapain juga anak UIN ke Padang naik travel.\nTapi yang namanya rezeki ya harus dijemput, bener ga?\n...\nAbang aslinya cuman males nunggu di agen aja, nanti disuruh suruh wkwkwkwk.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2662,
+			"y": -227
+		},
+		"colorID": 0
+	},
+	{
+		"title": "twist",
+		"tags": "",
+		"body": "Gaada sih, emang hobi berburuk sangka aja.\nJadi, kamu mau ngapain ketemu abang siang ini?\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 2961,
+			"y": -745
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Cih",
+		"tags": "",
+		"body": "<<Marah>>\nTuhkan tuhkan.\nKetebak tau aura aura orang yang suka memutar balikan fakta.\n<<Senang>> \nYaudah, Jadi kamu sekarang mau ngapain?\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 3174,
+			"y": -738
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_1",
+		"tags": "",
+		"body": "<<Senang>> \nDisini ada tempat ngopi yang enak, Kevin. \nYang punya tukang jamu. dia sih bilangnya herbalist, tapi lebih cocok disebut tukang jamu modern.\n<<Ragu>> \nSoalnya kopinya itu agak rumit, dibilang kopi, tapi ada rasa rasa herbalnya.\nDibilang jamu, nanti yang bikin marah. \n<<Senang>> \nTapi jujur enak banget, sekali sekali kamu harus nyoba mampir kesana.\nSekarang, kamu mau ngapain?\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 3099,
+			"y": -447
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_1",
+		"tags": "",
+		"body": "<<Senang>> \nKevin!\nKamu keluar malam malam ga dimarahin?\nTapi disini emang enak sih keluar malam, adem, agak dingin juga.\nAgak hati hati aja biar ga masuk angin.\n...\nKamu mau ngobrol?\n[[Ke Padang.|ga pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3325,
+			"y": -452
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ga pulkam",
+		"tags": "",
+		"body": "<<Ragu>> \nUdah jam berapa ini mau ke Padang kamu malam malam???\nBesok pagi aja lah, ya?\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 3394,
+			"y": -714
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_2",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nTadi pagi, Jalanan disini masih basah karena embun.\n<<Ragu>> \nTapi belum ada 1 jam, udah kering lagi.\nBayangkan seberapa panasnya kota ini.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1544,
+			"y": -191
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_3",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nKamu mau pulkam kah pagi ini?\nKabarnya Kopi Kavi bikin inovasi rasa baru lagi.\nSiapa tau kamu mau nyoba.\n...\n<<Ragu>>\nDia emang payah sih bikin kopi.\n<<Senang>>\nTapi kita sebagai temannya cuman bisa mendoakan yang terbaik... buat pelanggannya.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1540,
+			"y": 27
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_4",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nDalam satu hari biasanya abang bisa 2 - 3 kali ngisi bensin.\n<<Ragu>> \nApalagi kalau di Batusangkar itu kadang rumah penumpang jauh satu sama lain.\nBolak balik lumayan nguras bensin juga.\n<<Senang>> \nMakanya kadang ditengah jalan, beberapa penumpang ada yang abang oper ke driver lain.\nBiar penggunaan bahan bakarnya lebih efisien.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1530,
+			"y": 225
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_5",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nOngkos travel ke Batusangkar biasanya berkisar 60 - 75 ribu.\n<<Ragu>> \nTergantung juga sih, kalau bahan bakar mahal, ongkos juga naik.\nMakanya sebenarnya kebijakan sumber daya dan energi itu berpengaruh banget ke sektor transportasi.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1535,
+			"y": 460
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_6",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nKamu mau pulkam hari ini?\nKemarin abang nganterin Disti ke Padang.\nDia disuruh redaksinya ngeliput berita, tapi gatau berhasil atau engga.\n...\n<<Ragu>> \nAbang belum pernah sekalipun ngeliat beritanya Disti di koran lokal.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1534,
+			"y": 681
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_1_7",
+		"tags": "",
+		"body": "...\n<<Ragu>>\nAda yang ga beres sama cuaca pagi ini...\n...\nSebaiknya kita pulkam aja, Kevin.\n[[Pulang Kampung|puklam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1528,
+			"y": 904
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_2",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nSetelah mengantar penumpang, Abang sering singgah untuk sekedar merokok atau makan siang.\nIstirahat terlama abang itu sampai 1 jam, karena dendeng yang abang makan kelewat alot.\nKamu sekali sekali perlu mencoba makan di rumah makan khusus driver.\nPorsinya oke, harganya juga murah. meski untung untungan kadang dapet yang anget kadang udah abis sama sekali.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1764,
+			"y": -189
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_3",
+		"tags": "",
+		"body": "<<Ragu>>\nBeberapa ruas jalan sepanjang Kayu Tanam sampai Padang Panjang ada yang rusaknya mengerikan.\nDi Batusangkar sendiri, kalau penumpang tinggal di daerah yang agak jauh, jalannya bakal parah banget.\nPemerintah emang sangat ga peduli perkara infrastruktur.\nNanti kalau ada kecelakaan nyalahinnya supir ceroboh lagi, supir ceroboh lagi.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1768,
+			"y": 31
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_4",
+		"tags": "",
+		"body": "<<Senang>> \nSiang, Kevin.\nSelama karir abang jadi Driver, abang udah ngeliat beragam jenis penumpang.\nAda yang anaknya rese, ada yang bawaannya banyak tapi cuman mesan 1 bangku.\nAda juga yang tiba tiba ngajak ngobrol perkara iklim.\nJadi kamu mau pulkam sekarang? siapa tau ketemu penumpang yang lebih aneh dari kamu.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1760,
+			"y": 244
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_5",
+		"tags": "",
+		"body": "<<Senang>>\nKalau berangkat dari Air Tawar, abang biasanya ngisi bensinnya di Lubuk Buaya.\nTapi biasanya antrian disitu panjang, dan jarang banget berangkat dengan bensin pas pasan.\nPalingan nanti isi bensin lagi kalau sudah sampai di Padang Panjang.\nItu check point terbaik, karena beberapa penumpang ada yang ingin turun juga buat buang air besar ataupun muntah.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1762,
+			"y": 460
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_6",
+		"tags": "",
+		"body": "<<Senang>>\nDulu tuh, sepanjang jalan di Padang Panjang kamu bakal ngelihat deretan pemukiman warga dengan sawah seluas mata memandang.\nSekarang sudah agak berkurang sejak pembangunan kotanya mulai bagus.\nTapi jujur tata kota Padang Panjang itu bagus banget, seenggaknya sepanjang jalan yang abang lalui.\nKeliatan rapih dan bersih.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1763,
+			"y": 690
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_2_7",
+		"tags": "",
+		"body": "<<Ragu>> \n....\n...\nDengan cuaca kayak begini, abang ragu bisa mengemudi atau engga...\n...\n[[Pulang Kampung|puklam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1758,
+			"y": 897
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_2",
+		"tags": "",
+		"body": "<<Senang>> \nSore, Kevin.\nKalau berangkat jam segini dari Padang, sudah dipastikan akan sampai kampung malam.\nItupun kalau lancar, bisa jadi lebih larut kalau lokasi turun penumpang jauh jauh.\n<<Ragu>> \nAbang pribadi menghindari berkendara malam malam.\nSelain karena ngantuk, malam hari juga gampang hilang fokus karena sudah lelah.\nJadi lebih baik cari aman.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1982,
+			"y": -190
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_3",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nTumbuhan liar lebih gampang hidup di jalanan ketimbang manusia.\nSebagian manusia mungkin ada yang hidup dari jalanan, tapi ga semua manusia kuat hidup di jalan.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1984,
+			"y": 27
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_4",
+		"tags": "",
+		"body": "<<Senang>>\nSetiap melalui Lembah Anai, biasanya sinyal seluler mulai melemah.\nSepanjang Sitinjau juga begitu jika kamu mengambil jalan memutar.\nSebuah komparasi yang menarik dimana manusia lebih takut kehilangan sinyal ketimbang kehilangan arah.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1981,
+			"y": 241
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_5",
+		"tags": "",
+		"body": "<<Senang>>\nDulu, teman teman abang yang senior sering memberi tahu perbedaan aroma hujan di Padang dan Batusangkar.\n<<Ragu>> \nTapi akhir akhir ini, hujan pun sudah jarang turun di Padang.\nSehingga abang sendiri sudah lupa seperti apa perbedaannya.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1985,
+			"y": 460
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_6",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nBeberapa travel senang menyetel lagu lagu minang sepanjang perjalanan.\nPadahal lagu lagu minang didominasi dengan kemuraman dan duka cita.\nAbang pun heran kenapa mereka suka jenis jenis lagu suram seperti itu.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1981,
+			"y": 686
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_3_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\n...\n[[Pulang Kampung|puklam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 1987,
+			"y": 909
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_2",
+		"tags": "",
+		"body": "<<Kaget>> \nHmm??\nMalam malam begini?\n<<Ragu>> \nMobil abang udah masuk garasi, gabisa kamu pulkam malam ini.\nLagian malam hari itu waktunya istirahat.\n<<Senang>> \nKalau kamu mau pulkam atau mau ngobrol, besok pagi aja.\nMalam ini abang mau nyantai dulu.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2198,
+			"y": -188
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_3",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nKamu mau pulkam malam ini?\nTerus kapan kita nyampenya? subuh?\nNope. Abang gamau.\nAbang masih sayang umur.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2198,
+			"y": 31
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_4",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nKalau kamu ga lekas tidur, abang kaduin ke Ummi semisal nanti pulang kampung.\nLebih baik jangan keluyuran terlalu jauh!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2192,
+			"y": 244
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_5",
+		"tags": "",
+		"body": "<<Ragu>>\nBegadang itu ga baik buat driver.\nSebenarnya bukan buat driver doang, sih.\nTapi karena kita dituntut untuk punya fokus yang kuat, kita dianjurkan jangan begadang.\nTidur cukup adalah bentuk dedikasi demi keselamatan dalam mengemudi.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2201,
+			"y": 462
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_6",
+		"tags": "",
+		"body": "<<Ragu>>\nYang bener aja kamu malem malem ngajak pulang kampung.\nBesok pagi aja deh ya!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2202,
+			"y": 686
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Padang_4_7",
+		"tags": "",
+		"body": "<<Ragu>>\n... \n...\n...",
+		"position": {
+			"x": 2205,
+			"y": 910
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_3",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nJika kamu lumayan memperhatikan, Sifa dan Kavi adalah teman sejak kecil. \nAbang juga sekolah di SMA yang sama dengan mereka, dan jujur, mereka pintar mampus.\nMereka punya minat yang sama di dunia sains, tapi untuk beberapa alasan, Sifa lebih memilih mengabdi untuk kemanusiaan, sementara Kavi meracik ramuan pembunuh naga.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2653,
+			"y": -12
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_4",
+		"tags": "",
+		"body": "<<Ragu>>\nPagi, Kevin.\n...\nYap, ini terlalu pagi untuk ngobrol.\nTapi abang harus tetap pergi narik.\nKamu sendiri mau ke Padang?\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2651,
+			"y": 205
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_5",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nOngkos travel ke Padang biasanya berkisar 60 - 75 ribu.\n<<Ragu>> \nTergantung juga sih, kalau bahan bakar mahal, ongkos juga naik.\nMakanya sebenarnya kebijakan sumber daya dan energi itu berpengaruh banget ke sektor transportasi.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2649,
+			"y": 433
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_6",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nKamu mau ke Padang pagi ini?\nKamu ga kangen makan di tempatnya Arum? Ayodeh nanti abang traktir.\nMumpung pagi ini abang juga mau berangkat ke Padang.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2643,
+			"y": 660
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_1_7",
+		"tags": "",
+		"body": "...\n<<Ragu>>\nAda yang ga beres sama cuaca pagi ini...\n...\nKamu yakin mau ke Padang sekarang?\n[[Ke Padang.|puklam]]\n[[Kalau sibuk gausah dulu bang.|konfrontnya_sibuk]]",
+		"position": {
+			"x": 2638,
+			"y": 889
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_2",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nNgapain nih siang siang.\nKamu mau pergi ke Padang?\nKamu masih kuliah kan? Keliatannya kayak orang nganggur aja keliling keliling.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 2879,
+			"y": -226
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_3",
+		"tags": "",
+		"body": "<<Senang>>\nKebanyakan travel bakal ngebut buat beristirahat lebih cepat sesampainya di Padang.\n<<Ragu>> \nTapi menurut abang itu bahaya.\nMemang keadaan di jalan sering bikin penat dan frustasi, tapi lebih baik take it slow aja ga sih?\nBiar lambat asal selamat.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 2877,
+			"y": -2
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_4",
+		"tags": "",
+		"body": "<<Senang>>\nSiang, Kevin.\nSelama karir abang jadi Driver, abang udah ngeliat beragam jenis penumpang.\nAda yang anaknya rese, ada yang bawaannya banyak tapi cuman mesan 1 bangku.\nAda juga yang tiba tiba ngajak ngobrol perkara iklim.\nJadi kamu mau ke Padang sekarang? siapa tau ketemu penumpang yang lebih aneh dari kamu.\n[[Ke Padang.|pulkam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 2875,
+			"y": 212
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_5",
+		"tags": "",
+		"body": "<<Senang>> \nKalau berangkat dari Lima Kaum, abang biasanya ngisi bensinnya di Cubadak.\nTapi biasanya antrian disitu panjang, dan jarang banget berangkat dengan bensin pas pasan.\nPalingan nanti isi bensin lagi kalau sudah sampai di Padang Panjang.\nItu check point terbaik, karena beberapa penumpang ada yang ingin turun juga buat buang air besar ataupun muntah.\n[[Ke Padang|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 2875,
+			"y": 429
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_6",
+		"tags": "",
+		"body": "<<Senang>>\nDulu tuh, sepanjang jalan di Padang Panjang kamu bakal ngelihat deretan pemukiman warga dengan sawah seluas mata memandang.\nSekarang sudah agak berkurang sejak pembangunan kotanya mulai bagus.\nTapi jujur tata kota Padang Panjang itu bagus banget, seenggaknya sepanjang jalan yang abang lalui.\nKeliatan rapih dan bersih.\n[[Ke Padang|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 2876,
+			"y": 662
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_2_7",
+		"tags": "",
+		"body": "<<Ragu>> \n....\n...\nDengan cuaca kayak begini, abang ragu bisa mengemudi atau engga...\n...\n[[Ke Padang.|puklam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 2876,
+			"y": 882
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_2",
+		"tags": "",
+		"body": "<<Senang>> \nSore, Kevin.\nKalau berangkat jam segini dari Padang, sudah dipastikan akan sampai kampung malam.\nItupun kalau lancar, bisa jadi lebih larut kalau lokasi turun penumpang jauh jauh.\n<<Ragu>> \nAbang pribadi menghindari berkendara malam malam.\nSelain karena ngantuk, malam hari juga gampang hilang fokus karena sudah lelah.\nJadi lebih baik cari aman.\n[[Ke Padang|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3101,
+			"y": -230
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_3",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nTumbuhan liar lebih gampang hidup di jalanan ketimbang manusia.\nSebagian manusia mungkin ada yang hidup dari jalanan, tapi ga semua manusia kuat hidup di jalan.\n[[Ke Padang|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3099,
+			"y": -6
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_4",
+		"tags": "",
+		"body": "<<Senang>>\nSetiap melalui Lembah Anai, biasanya sinyal seluler mulai melemah.\nSepanjang Sitinjau juga begitu jika kamu mengambil jalan memutar.\nSebuah komparasi yang menarik dimana manusia lebih takut kehilangan sinyal ketimbang kehilangan arah.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3097,
+			"y": 210
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_5",
+		"tags": "",
+		"body": "<<Senang>>\nDulu, teman teman abang yang senior sering memberi tahu perbedaan aroma hujan di Padang dan Batusangkar.\n<<Ragu>> \nTapi akhir akhir ini, di Batusangkar hujan berkepanjangan.\nSehingga abang sendiri bingung seperti apa bau Batusangkar ketika tidak hujan.\n[[Ke Padang|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3093,
+			"y": 426
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_6",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nBeberapa driver senang menyetel lagu lagu minang sepanjang perjalanan.\nPadahal lagu lagu minang didominasi dengan kemuraman dan duka cita.\nAbang pun heran kenapa mereka suka jenis jenis lagu suram seperti itu.\n[[Pulang Kampung|pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3094,
+			"y": 659
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_3_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\n...\n[[Ke Padang.|puklam]]\n[[Konfrontasi.|Konfront]]",
+		"position": {
+			"x": 3095,
+			"y": 881
+		},
+		"colorID": 0
+	},
+	{
+		"title": "puklam",
+		"tags": "",
+		"body": "...\n<<Pulkam>>\n...Ayo.",
+		"position": {
+			"x": 2385,
+			"y": 1206
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_2",
+		"tags": "",
+		"body": "<<Kaget>> \nHmm??\nMalam malam begini?\n<<Ragu>> \nMobil abang udah masuk garasi, gabisa kamu pulkam malam ini.\nLagian malam hari itu waktunya istirahat.\n<<Senang>> \nKalau kamu mau pulkam atau mau ngobrol, besok pagi aja.\nMalam ini abang mau nyantai dulu.\n[[Ke Padang.|ga pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3323,
+			"y": -236
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_3",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nKamu mau pulkam malam ini?\nTerus kapan kita nyampenya? subuh?\nNope. Abang gamau.\nAbang masih sayang umur.\n[[Ke Padang.|ga pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3317,
+			"y": -6
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_4",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nKamu nanti dicariin ummi loh malem malem gini keluyuran.\nLebih baik jangan keluyuran terlalu jauh!\n[[Ke Padang.|ga pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3316,
+			"y": 216
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_6",
+		"tags": "",
+		"body": "<<Ragu>>\nYang bener aja kamu malem malem ngajak pulang kampung.\nBesok pagi aja deh ya!\n[[Ke Padang.|ga pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3307,
+			"y": 656
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_5",
+		"tags": "",
+		"body": "<<Senang>> \nBegadang itu ga baik buat driver.\nSebenarnya bukan buat driver doang, sih.\nTapi karena kita dituntut untuk punya fokus yang kuat, kita dianjurkan jangan begadang.\nTidur cukup adalah bentuk dedikasi demi keselamatan dalam mengemudi.\n[[Ke Padang.|ga pulkam]]\n[[Konfrontasi|Konfront]]",
+		"position": {
+			"x": 3313,
+			"y": 429
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Avan_Batusangkar_4_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\n...",
+		"position": {
+			"x": 3313,
+			"y": 885
+		},
+		"colorID": 0
+	}
+]

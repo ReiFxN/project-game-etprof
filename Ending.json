@@ -1,0 +1,22 @@
+[
+	{
+		"title": "Good",
+		"tags": "",
+		"body": "<<Start>> \r\nPagi itu.\r\nGalagak benar benar terjadi.\r\n<<Hujan>> \r\nHujan deras yang melanda sejak kemarin tidak kunjung reda.\r\nHingga puncaknya pada dini hari tadi.\r\n<<Alarm>> \r\nAlarm evakuasi bersahutan seiring dengan gemuruh air yang terdengar dari jauh.\r\nOrang orang berlarian.\r\n<<Galari>> \r\nKevin keluar turut menyelamatkan diri ke gedung evakuasi.\r\n<<Bergumam>> \r\nSesampainya disana ia merenung dalam keputusasaan.\r\n<<Terjadi>> \r\n“Mengapa ini tetap terjadi…”\r\n<<Hussain>> \r\nNamun disaat itu Hussain datang dan menenangkannya.\r\n<<Berkata>> \r\nHussain berkata:\r\n“Kita tidak bisa meniadakan resiko perubahan iklim begitu saja hanya dengan berkomunikasi”\r\n“Kita tentu butuh regulasi dan aksi.”\r\n<<Gagala>> \r\n“Namun, dengan kamu berhasil membicarakan tentang bahaya ini ke setiap orang dengan tepat.\"\"\r\n\"Kita bisa mengurangi kerugian yang jauh lebih besar.”\r\n<<Berkata>> \r\n“Bagaimanapun, Komunikasi adalah fondasi utama dari dari munculnya solusi”\r\n“Tanpa Komunikasi, Regulasi dan Aksi tidak akan berjalan dengan baik.”\r\n<<Gagala>> \r\nMaka terima kasih atas komunikasimu yang luar biasa.\r\nNyatanya, kamu tidak gagal.\r\n<<Semua>> \r\nSemua orang pun setuju, kamu telah berperan penting dalam kesempatan kali ini.\r\n<<Praend>> \r\nNamun, Jangan berhenti disini, sampaikanlah lebih jauh lagi, lebih luas lagi.\r\nKepada temanmu, kepada keluargamu, kepada orang orang yang berada disekitarmu.\r\nSampaikan, sebarkan, bicarakan.\r\nKarena kesadaran bukan hanya milik satu orang.\r\n<<End>>\r\nEnd",
+		"position": {
+			"x": 320,
+			"y": 242
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bad",
+		"tags": "",
+		"body": "<<Start>> \r\nPagi itu.\r\nGalagak benar benar terjadi.\r\n<<Hujan>> \r\nHujan deras yang melanda sejak kemarin tidak kunjung reda.\r\nHingga puncaknya pada dini hari tadi.\r\n<<Alarm>> \r\nAlarm evakuasi bersahutan seiring dengan gemuruh air yang terdengar dari jauh.\r\nOrang orang berlarian.\r\n<<Galari>> \r\nKevin keluar turut menyelamatkan diri ke gedung evakuasi.\r\n<<Kenal>> \r\nDalam perjalanan, Kevin bertemu wajah wajah yang ia kenal.\r\n<<Wajah>> \r\nDan dalam kesempatan terakhir, terbayang wajah mereka yang tidak berhasil Kevin komunikasikan.\r\n<<Penyesalan>> \r\nPenyesalan datang di akhir. \r\n<<Saatnya>> \r\ntapi tentu ini bukanlah saatnya untuk menyesal.\r\n<<Bah>> \r\nTidak lama berselang.\r\nAir bah melanda kota.\r\n<<Bergumam>> \r\nSemua luluh lantak, dan Kevin hanya bisa termenung sembari bergumam.:\r\n<<Terjadi>> \r\n“Ini benar benar terjadi”\r\nIa terlambat, ia belum berhasil memberi tahu lebih banyak orang, menyelamatkan lebih banyak nyawa.\r\nMereka yang panik, tidak sempat terselamatkan. \r\nHal ini disebabkan oleh ketidaktahuan, dan ketidakmauan untuk memberitahu.\r\n<<Praend>> \r\nKendati Komunikasi bukanlah solusi tunggal dari perubahan iklim.\r\nNamun komunikasi adalah fondasi terkuat agar Galagak ini. \r\nDan Galagak galagak lainnya tidak menimbulkan kerusakan secara masif.\r\nSampaikan, sebarkan, bicarakan.\r\nKarena kesadaran bukan hanya milik satu orang.\r\n<<End>>\r\nEnd",
+		"position": {
+			"x": 594,
+			"y": 240
+		},
+		"colorID": 0
+	}
+]

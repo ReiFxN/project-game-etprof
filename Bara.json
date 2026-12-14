@@ -1,0 +1,422 @@
+[
+	{
+		"title": "Bara_Intro",
+		"tags": "",
+		"body": "<<Senang>>\nHalo. Ada yang bisa saya bantu?\n[[Keren banget baru kenal langsung pengen membantu.|bantu]]\n[[Pak, Saya pengen wisuda.|wisuda]]\n[[Emang standar pelayanan damkar selalu siap membantu kah, pak?|standar]]",
+		"position": {
+			"x": 437,
+			"y": 252
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bantu",
+		"tags": "",
+		"body": "<<Senang>>\nHahahaha.\nSaya juga senang kok kalau ada yang butuh bantuan.\nBerarti mereka menghargai Damkar dan percaya kepada Damkar.\nKalau udah begitu, satu satunya yang bisa kita lakukan ya membantu masyarakat sepenuh hati.\nBenar kan?\n[[Kelas king.|Kelas]]\n[[Damkar sendiri tujuannya buat apa?|damkar]]",
+		"position": {
+			"x": 109,
+			"y": -269
+		},
+		"colorID": 0
+	},
+	{
+		"title": "wisuda",
+		"tags": "",
+		"body": "<<Kaget>>\nEehh... Kamu...\nBelum wisuda?\n<<Ragu>> \nKan kemarin di univ kamu ada wisuda...\n...kamu ga ikut?\n[[dhlh ckptw.|kelas]]\n[[oh gt.|kelas]]\n[[y sy stuju.|kelas]]",
+		"position": {
+			"x": 454,
+			"y": -36
+		},
+		"colorID": 0
+	},
+	{
+		"title": "standar",
+		"tags": "",
+		"body": "<<Ragu>> \nLoh, bukannya semua lembaga pemerintah itu tujuannya buat mengayomi dan membantu masyarakat ya?\n[[Ada tuh yang engga.|engga]]\n[[Tujuannya sih iya, tapi sebagian ada yang kerjaannya malak doang.|malak]]",
+		"position": {
+			"x": 821,
+			"y": 122
+		},
+		"colorID": 0
+	},
+	{
+		"title": "engga",
+		"tags": "",
+		"body": "<<Ragu>>\nY-Ya... Semoga mereka sadar sih ya.\nSoalnya kan yang bayar mereka juga dari duit rakyat.\nApalagi tujuan kita kalau bukan buat mengabdi buat masyarakat?\n<<Senang>>\nTapi yakinlah, semua lembaga tujuannya baik kok.\nPengamalannya mungkin yang sesuai kepercayaan masing masing.\n[[Kelas sir.|Kelas]]\n[[Damkar sendiri tujuannya buat apa?|damkar]]",
+		"position": {
+			"x": 689,
+			"y": -169
+		},
+		"colorID": 0
+	},
+	{
+		"title": "malak",
+		"tags": "",
+		"body": "<<Kaget>>\nUh-Oh...\nM-Maksud kamu \"Majak\" kan?\n<<Senang>> \nTentu ada lembaga Pajak juga, tapi itu udah topik yang beda lagi.\nSeharusnya kamu ga ngomong ini bareng saya sih.\n<<Ragu>>\nKamu jangan bikin sentimen aneh aneh dong, Nanti game ini kena pajak juga gimana?\n[[Kelas sir.|Kelas]]\n[[Damkar sendiri tujuannya buat apa?|damkar]]",
+		"position": {
+			"x": 1211,
+			"y": -67
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Kelas",
+		"tags": "",
+		"body": "<<Ragu>> \nSaya gatau respon buat pilihan ini apa...\n...Kamu asbun doang ya?\n<<Senang>>\nHahahaha. Aneh aneh aja.\nTapi gapapa, Kita semua butuh hiburan kok.\nWalaupun saya sendiri gatau bagian mana yang menghibur dari ucapan \"Kelas sir\" itu.\n[[Tujuan Damkar sebenernya apa sih? nanggepin asbun juga?|damkar]]\n[[Kenapa malah jadi sesi moral support.|moral]]",
+		"position": {
+			"x": 663,
+			"y": -555
+		},
+		"colorID": 0
+	},
+	{
+		"title": "damkar",
+		"tags": "",
+		"body": "<<Senang>>\nDamkar sendiri sesuai namanya, tugasnya memadamkan kebakaran.\nTapi kita juga terbuka untuk kegiatan sosial kemasyarakatan.\nJuga ketika terjadi bencana, kita juga bersedia membantu untuk mengevakuasi masyarakat terdampak.\n<<Ragu>>\nApalagi akhir akhir ini intensitas bencana makin sering, kan?\n[[Pak, Bapak tau ga bencana itu disebabkan oleh perubahan iklim?|iklim]]\n[[Semisal bencana bisa dikurangi, bapak bersedia membantu ga?|kurang]]",
+		"position": {
+			"x": 994,
+			"y": -371
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kelas",
+		"tags": "",
+		"body": "<<Senang>>\nBecanda, Becanda!\nHahahaha.\nSemangat deh kamu, yang penting fokus aja.\nJalani semampu kamu, jangan terbebani secara berlebihan.\nIngat kembali tujuan kamu kuliah buat apa.\n[[Tujuan Damkar sebenernya apa?|damkar]]\n[[Kenapa malah jadi sesi moral support.|moral]]",
+		"position": {
+			"x": 336,
+			"y": -627
+		},
+		"colorID": 0
+	},
+	{
+		"title": "iklim",
+		"tags": "",
+		"body": "<<Kaget>>\nOh, Ya?\nhmmmmm...\n<<Senang>>\nDipikir pikir lagi, masuk akal juga.\nSemua bencana yang pernah saya temui kebanyakan akibat cuaca.\nPohon runtuh yang disebabkan oleh badai.\nBanjir dan tanah longsor yang disebabkan oleh hujan deras.\nKebakaran sekalipun juga disebabkan oleh angin kering dan kemarau panjang.\nMasuk akal, sih!\n[[Semisal bencana bisa dikurangi, bapak bersedia membantu ga?|kurang]]\n[[Saya punya ide biar semua bencana itu bisa dikurangi, pak!|kurang]]",
+		"position": {
+			"x": 1054,
+			"y": -656
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kurang",
+		"tags": "",
+		"body": "<<Kaget>>\nDikurangi?\nBisa?\n<<Senang>>\nApapun selama masyarakat bisa hidup tentram, saya bersedia membantu.\nTapi dengan cara apa yang kamu maksud?\n...\n<<Kaget>> \n...\n<<Ragu>>\n...\nMaksud kamu, dengan mengomunikasikan perubahan iklim bisa mengurangi bencana?\n...Terlalu utopis gasih?\nTakutnya ketika kita sibuk berkomunikasi, bencananya sudah datang terlebih dahulu.\n...\n<<Senang>>\nVisi kamu bagus kok.\nTapi saya belum bisa terhubung dengan baik dengan visi kamu.\n<<Ragu>> \nMungkin karena pola pikir saya yang selalu mendahulukan tindakan.\n<<Senang>> \nTapi, Gapapa.\nKita bisa membicarakan ini, karena saya sebenarnya tertarik.\nSaya Ignatius Bara.\nKamu bisa mencari saya ketika senggang, kita bicarakan lagi tentang komunikasi perubahan iklim ini.\n[[Answer:Bara_finish|Bara_finish]]",
+		"position": {
+			"x": 1359,
+			"y": -324
+		},
+		"colorID": 0
+	},
+	{
+		"title": "moral",
+		"tags": "",
+		"body": "<<Senang>>\nKarena Damkar siap membantu kamu apapun kendalanya.\nKalau cuman ngasih semangat sih hal yang gampang!\nIntinya kalau kamu merasa kesulitan, kamu bisa minta bantu damkar kapanpun.\nSoalnya kita dilatih untuk tanggap menghadapi bencana.\nContohnya aja ketika terjadi kebakaran, atau mengevakuasi korban banjir.\nAtau menyelamatkan orang orang dari reruntuhan puing puing bangunan ketika terjadi gempa atau badai.\n[[Pak, Bapak tau ga bencana itu disebabkan oleh perubahan iklim?|iklim]]\n[[Semisal bencana bisa dikurangi, bapak bersedia membantu ga?|kurang]]",
+		"position": {
+			"x": 606,
+			"y": -847
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_finish",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Ignatius Bara[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Bara untuk mengomunikasikan isu terkait [color=#ac0b0b]Evakuasi Bencana[/color]!",
+		"position": {
+			"x": 1651,
+			"y": -268
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Bara sekarang! Ayo habiskan waktu dengan Bara, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1974,
+			"y": -271
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_1",
+		"tags": "",
+		"body": "<<Senang>>\nSelamat pagi. Udara masih agak dingin ya, Agak mendung juga.\nSalut kamu bisa beranjak dari tempat tidur, disaat ini adalah momen paling nyaman untuk tidur.\nSaya udah biasa bangun pagi, Meskipun ga melakukan hal hal yang berat, membiasakan diri bangun di pagi hari sangat bermanfaat, loh.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1784,
+			"y": 24
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_2",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin. kamu kelihatan masih ngantuk ya.\nTidurnya kurang nyenyak, atau memang begadang?\nSaya biasanya minum air anget dulu biar badan lebih siap bertugas.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1775,
+			"y": 241
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_3",
+		"tags": "",
+		"body": "<<Senang>> \nHalo, selamat pagi. \nKamu sempat liat berita kebakaran di Lintau tadi malam?\n<<Ragu>> \nKabarnya korsleting, untung cepat ditangani, api juga tidak sempat membesar.\nTapi saya bersama tim tetap menuju lokasi untuk melakukan pengecekan untuk memastikan kondisi benar benar aman.\nTerkadang hal kecil bisa jadi besar kalau terlupakan.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1767,
+			"y": 454
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_4",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat pagi, Kevin.\nAngin dari gunung ini enak ya, sejuk.\nBiasanya pertanda cuaca bakal bagus seharian.\nKalau kamu ada rencana ke luar, jangan lupa bawa minum. \nKendati keadaan cuaca lembab dan basah, tubuh tetap harus terhidrasi dari dalam!\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1778,
+			"y": 675
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_5",
+		"tags": "",
+		"body": "<<Senang>> \nPagi. Jalan tanjakan tadi agak licin, habis kena embun semalaman.\nSaya sempat bantu warga turunin karung pupuk yang nyangkut di motor.\nKalau kamu mau berpergian, hati-hati aja ya, apalagi di jalan batu.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1780,
+			"y": 892
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_6",
+		"tags": "",
+		"body": "<<Senang>>\nSelamat pagi, Kevin.\nTadi subuh saya sempat dengar suara pohon tumbang dari arah bukit.\nSaya langsung cek, ternyata cuma dahan besar, nggak kena rumah siapa-siapa.\nTapi tetap, harus waspada. \nTanah kita lembap, akar bisa gampang tercerabut.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1775,
+			"y": 1120
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_1_7",
+		"tags": "",
+		"body": "<<Senang>> \n...\n...Pagi, Kevin...\n<<Ragu>>\n...\n...Ada yang salah sepertinya dengan cuaca hari ini.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1786,
+			"y": 1345
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_1",
+		"tags": "",
+		"body": "<<Senang>>\nMaaf ya, saya lagi jaga pos siang ini.\nKalau ada keperluan mendesak, boleh lapor ke saya.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2004,
+			"y": 23
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_2",
+		"tags": "",
+		"body": "Saya nggak bisa lama-lama jawab sekarang.\nLagi ada pemantauan rutin, dan saya harus fokus.\nKalau nggak terlalu penting, tolong ditunda dulu ya.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2001,
+			"y": 250
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_3",
+		"tags": "",
+		"body": "<<Ragu>> \nMaaf, Kevin. Saya lagi nggak bisa banyak bicara sekarang.\nSaya lagi pantau laporan dari dua arah, salah satunya dari daerah rawan longsor.\nJadi harus tetap fokus nunggu laporan masuk.\n<<Senang>> \nmungkin kita bisa ngobrol nanti sore, atau nanti malam.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 2000,
+			"y": 464
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_4",
+		"tags": "",
+		"body": "<<Senang>> \nLagi ada pemantauan cuaca lokal dari BPBD, dan saya diminta siaga.\nKondisi kayak gini sering berubah mendadak.\n<<Ragu>> \nMaaf, ya. Saya lagi ga bisa ngobrol.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1993,
+			"y": 678
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_5",
+		"tags": "",
+		"body": "<<Biasa>> \nSaya lagi shift siang sekarang.\nDan ini salah satu jam paling krusial.\n<<Ragu>> \nBanyak warga pikir siang itu aman, padahal justru banyak kejadian pas jam dengan pemantauan minim seperti sekarang.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1991,
+			"y": 893
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_6",
+		"tags": "",
+		"body": "<<Ragu>> \nWah... Saya kayaknya gabisa ngobrol dulu deh sekarang.\nNanti ya, Kevin.\nMungkin sorean atau malam.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1990,
+			"y": 1119
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_2_7",
+		"tags": "",
+		"body": "<<Kaget>>\n...\n...\n...Kenapa ini",
+		"position": {
+			"x": 2002,
+			"y": 1344
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_1",
+		"tags": "",
+		"body": "<<Senang>>\nSore. Langitnya lumayan tenang ya hari ini.\nSaya suka momen kayak gini... waktu segalanya agak melambat.\nTapi ya, sepatu saya tetap harus diikat kencang sih. \nNamanya juga kerja di lapangan.\nPanggilan selalu datang di saat yang tidak terduga.\nKamu mau ngobrol?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2227,
+			"y": 19
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_2",
+		"tags": "",
+		"body": "Hai, Kevin. kamu masih di sekitar sini?\nSaya lagi beresin selang dan peralatan, nih. \nAda yang bisa saya bantu? Kalau cuma pengen duduk bareng sebentar juga boleh.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2240,
+			"y": 248
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_4",
+		"tags": "",
+		"body": "<<Senang>> \nSore, Kevin.\nKamu sendirian?\nAyo sini duduk, ngobrol. \nMumpung lagi dikasih kesempatan untuk istirahat.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2237,
+			"y": 704
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_5",
+		"tags": "",
+		"body": "<<Senang>>\nBeberapa kali saya berpapasan dengan Disti disini.\nSepertinya tempat tinggal Disti disekitar sini.\nDia selalu tergesa gesa mencari berita.\nHahaha, namanya juga jiwa muda.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2234,
+			"y": 917
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_6",
+		"tags": "",
+		"body": "<<Senang>>\nSore, Kevin.\nSaya baru nyelesaiin pengecekan pompa dan peralatan cadangan.\nBiasanya sore-sore begini banyak orang mulai lengah dan lelah.\nBeberapa inspeksi kadang terlewatkan, itu bisa berakibat fatal.\nTapi saya berusaha untuk menyelesaikan itu secepat mungkin.\nKamu mau ngobrol?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2233,
+			"y": 1134
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nJaga diri kamu Kevin, sesuatu yang besar akan datang.\n...\n...",
+		"position": {
+			"x": 2236,
+			"y": 1356
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_3_3",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat sore. \n<<Ragu>> \nKamu tahu nggak, sore kayak gini sering bikin saya mikir...\nBerapa banyak rumah yang masih belum punya jalur evakuasi jelas.\nWilayah wilayah rawan itu yang sejalur dengan gunung Marapi, terlebih kondisi gunung yang masih aktif juga memberi resiko bencana yang besar.\nSeharusnya dengan jalur evakuasi yang jelas, Warga tetap bisa menyelamatkan diri meski dalam keadaan panik sekalipun.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2245,
+			"y": 475
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_1",
+		"tags": "",
+		"body": "<<Senang>>\nSelamat malam, Kevin.\nKalau hari sudah beranjak malam, saya biasanya menenangkan pikiran di pemandian air panas.\nJadi meskipun di cuaca yang dingin, saya bisa bertahan lebih lama.\nBagaimanapun saya harus selalu siap siaga di setiap keadaan.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2455,
+			"y": 17
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_2",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nZia dibesarkan di lingkungan pramuka. dia tidak memiliki orang tua.\nDulu saya masih SMP ketika bayi Zia dibawa oleh orang orang damkar dan diserahkan ke gugus Pariangan.\nItu pertama kalinya saya melihat mobil pemadam kebakaran.\nSaya ngiranya keren banget, makanya saya sejak saat itu saya bermimpi untuk menjadi Pemadam Kebakaran.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2471,
+			"y": 245
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_3",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nSaya pernah beberapa kali berinteraksi dengan penyalur sumber daya energi di Padang.\nDan ada satu orang yang saya hormati sekali saking berdedikasinya dia menjalani pekerjaan.\nNamanya Jeffri, Mungkin nanti di Padang kamu akan bertemu dengan dia.\nDia terlihat seperti orang yang mencintai pekerjaannya.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2468,
+			"y": 473
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_4",
+		"tags": "",
+		"body": "<<Senang>>\nHalo, selamat malam, Kevin.\nZia dan teman temannya tadi sore berkunjung kesini mengantarkan undangan koordinasi dari gugus.\nBiasanya tim evakuasi Damkar juga sering bekerja sama dengan kesatuan gugus untuk melakukan latihan tanggap bencana.\nZia terlihat antusias sekali.\nAku senang anak itu tumbuh menjadi pribadi yang peduli.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2466,
+			"y": 708
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_5",
+		"tags": "",
+		"body": "Malam, Kevin.\nAku senang jika kamu membahas bencana.\nBukan berarti aku suka terjadi bencana.\nTapi dengan mendengarkan sudut pandang berbeda tentang bencana, kami jadi lebih tau apa yang akan kami hadapi kedepannya.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2472,
+			"y": 928
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_6",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nKamu mau berbincang sebentar?\nSebelum kita semua beristirahat.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2465,
+			"y": 1146
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Bara_4_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2464,
+			"y": 1362
+		},
+		"colorID": 0
+	}
+]

@@ -1,0 +1,72 @@
+[
+	{
+		"title": "Start",
+		"tags": "",
+		"body": "ini yang baru, karena segampang apapun lu gaakan bisa menggantikan yang lama meski dengan yang baru, anjayyy\n[[ngomong ap bgsd|satu]]\n[[Anjir ini aja udah dua|dua]]\n[[jadiin tiga|tiga]]",
+		"position": {
+			"x": 436,
+			"y": 252
+		},
+		"colorID": 0
+	},
+	{
+		"title": "satu",
+		"tags": "",
+		"body": "cihuy asemelekete\n[[a|a]]\n[[b][/b] |b]]\n[[habis uwang|c]]",
+		"position": {
+			"x": 556,
+			"y": 32
+		},
+		"colorID": 0
+	},
+	{
+		"title": "dua",
+		"tags": "",
+		"body": "inituh memang jawabannya cuman satu\n[[habis uwang|c]]",
+		"position": {
+			"x": 776,
+			"y": 31
+		},
+		"colorID": 0
+	},
+	{
+		"title": "a",
+		"tags": "",
+		"body": "kita lesgokan",
+		"position": {
+			"x": 676,
+			"y": -188
+		},
+		"colorID": 0
+	},
+	{
+		"title": "b",
+		"tags": "",
+		"body": "lesgo kitakan",
+		"position": {
+			"x": 896,
+			"y": -188
+		},
+		"colorID": 0
+	},
+	{
+		"title": "c",
+		"tags": "",
+		"body": "kitakan lesgokan",
+		"position": {
+			"x": 1116,
+			"y": -188
+		},
+		"colorID": 0
+	},
+	{
+		"title": "tiga",
+		"tags": "",
+		"body": "inituh memang jawabannya cuman satu\n[[habis uwang|c]]",
+		"position": {
+			"x": 996,
+			"y": 32
+		},
+		"colorID": 0
+	}
+]

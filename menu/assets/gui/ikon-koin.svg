@@ -1,0 +1,9 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Koin JEJAK">
+<circle cx="28" cy="31" r="21" fill="#161C29"/>
+<circle cx="28" cy="27" r="21" fill="#FFD267" stroke="#161C29" stroke-width="4"/>
+<circle cx="28" cy="27" r="12" fill="#F2AE3C" stroke="#161C29" stroke-width="3"/>
+<path id="Daun" d="M23.5 31.5C23.5 25.8 27.9 22 34 22C34 28.4 29.4 32.2 23.5 31.5Z" fill="#161C29"/>
+<path d="M24.6 30.6L31.4 24.4" stroke="#FFD267" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+</svg>

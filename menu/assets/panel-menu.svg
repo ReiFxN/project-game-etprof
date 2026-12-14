@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1020" height="850" viewBox="0 0 1020 850" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bidang diagonal &#194;&#183; Panel menu" clip-path="url(#clip0_0_13)">
+<path id="Vector" d="M0 0H1018L770 850H0V0Z" fill="url(#paint0_linear_0_13)"/>
+<g id="Vector_2">
+<path d="M1018 0L770 850Z" fill="black"/>
+<path d="M1018 0L770 850" stroke-width="2" stroke="#A1E6E4" stroke-opacity="0.58"/>
+</g>
+<g id="Vector_3">
+<path d="M1008 0L760 850Z" fill="black"/>
+<path d="M1008 0L760 850" stroke-width="2" stroke="#437E87" stroke-opacity="0.48"/>
+</g>
+<path id="Vector_4" opacity="0.32" d="M0 0H233L0 236V0Z" fill="#286070"/>
+<path id="Vector_5" opacity="0.48" d="M0 111L111 0H127L0 129V111Z" fill="#65BFC5"/>
+<path id="Vector_6" opacity="0.37" d="M0 148L148 0H153L0 153V148Z" fill="#A0E7E6"/>
+<path id="Vector_7" opacity="0.06" d="M704 850L802 514L738 850H704Z" fill="#69B1B7"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_13" x1="0" y1="850" x2="836.36" y2="-151.664" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0B1829"/>
+<stop offset="1" stop-color="#1D3E51"/>
+</linearGradient>
+<clipPath id="clip0_0_13">
+<rect width="1020" height="850" fill="white"/>
+</clipPath>
+</defs>
+</svg>

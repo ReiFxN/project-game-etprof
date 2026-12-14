@@ -1,0 +1,182 @@
+[
+	{
+		"title": "1",
+		"tags": "",
+		"body": "....\nJadi kamu ini ceritanya ngapain?\n[[Saya yang ngajak orang orang biar komunikasi iklim|komunikasi]]\n[[Saya pengen konfrontasi masnya|konfrontasi]]\n[[Ga ngapa ngapain, jangan baper gitu dong|baper]]",
+		"position": {
+			"x": 437,
+			"y": 252
+		},
+		"colorID": 0
+	},
+	{
+		"title": "komunikasi",
+		"tags": "",
+		"body": "...\nTerus kamu mau ngajakinnya saya?\nDiantara banyaknya orang yang punya waktu luang dan bisa ngobrol dengan leluasa kamu milihnya saya?\nSaya yang kerepotan setiap harinya ini?\nKamu mikir apa sih sebenarnya??\n[[Lah katanya kerja di bidang energi, ya cocok lah!|energi]]\n[[Pertanda km spesial uwu|uwu]]",
+		"position": {
+			"x": 131,
+			"y": 10
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfrontasi",
+		"tags": "",
+		"body": "Berani ya kamu sama saya?\nKamu pikir iklim iklim kamu itu bisa selesai cuman lewat ngomong doang?\nKamu pikir masalah masalah yang saya hadapi tiap hari ini bisa selesai cuman lewat konfrontasi?\nSehebat apa sih omongan kamu itu?\n[[Nanti sy nyombong masnya marah.|marah]]\n[[Kalau ga hebat kita ngobrolnya ga sepanjang ini.|hebat]]",
+		"position": {
+			"x": 428,
+			"y": -11
+		},
+		"colorID": 0
+	},
+	{
+		"title": "baper",
+		"tags": "",
+		"body": "<<Nonkonservator1>>\n[color=#ff0000]-1 Poin Konservator, +1 Poin Petaka[/color]\nKalau ga ngapa-ngapain ya jangan ganggu saya!\nSaya kira kamu punya maksud tertentu makanya pengen ngobrol sama saya!\nSaya gaada waktu buat anak kecil yang gatau tujuannya sendiri!\nSana sana!",
+		"position": {
+			"x": 721,
+			"y": 5
+		},
+		"colorID": 0
+	},
+	{
+		"title": "energi",
+		"tags": "",
+		"body": "<<Konservator1>>\n[color=#ffbc00]+1 Poin Konservator[/color]\nMemang benar saya kerjanya satu jalur dengan iklim ikliman kamu itu.\nTapi ini bukan soal cocok atau engganya!\nKamu tau saya kerja, terus kamu masih berani ganggu waktu saya!?\nSama kerjaan saya aja saya agak ga peduli, kenapa saya harus peduli sama iklim ikliman kamu?\n[[ answer: |hebat]]",
+		"position": {
+			"x": 69,
+			"y": -254
+		},
+		"colorID": 0
+	},
+	{
+		"title": "uwu",
+		"tags": "",
+		"body": "<<Nonkonservator1>>\n[color=#ff0000]-1 Poin Konservator, +1 Poin Petaka[/color]\n...\nDemi apapun mending kamu sekarang pergi.\nSaya benci sekali menghadapi orang seperti kamu.\nSebelum kamu saya usir secara tidak manusiawi, sebaiknya kamu pergi.",
+		"position": {
+			"x": 315,
+			"y": -249
+		},
+		"colorID": 0
+	},
+	{
+		"title": "marah",
+		"tags": "",
+		"body": "Jelas lah!?\nKamu bayangin sendiri lah orang yang ga kamu kenal, terus nyombong ke kamu?\nKesel ga? Marah ga? Ya itu!\n[[ answer: |hebat]]",
+		"position": {
+			"x": 548,
+			"y": -230
+		},
+		"colorID": 0
+	},
+	{
+		"title": "hebat",
+		"tags": "",
+		"body": "...\nJujur, Saya benar benar ga nyaman dengan cara kamu.\nPertama, kamu tau saya orang sibuk, kedua, kamu masih sudi mengganggu waktu saya.\nSaya ga peduli yang mau kamu sampaikan itu baik buruk penting atau tidak penting.\nSaya pun yakin kamu kayaknya cuman mau menceramahi saya soal iklim ikliman.\nTapi saya saat ini measa tidak nyaman, dan sebaiknya kamu pergi.\nPerbaiki cara kamu bicara terlebih dahulu sebelum memulai percakapan dengan orang lain.\n...\nKita ngobrol lagi di lain waktu.\n<<Heartup>>\n[color=#0000ff]Keakraban kamu dengan Jeffri meningkat![/color]\nTerus berkomunikasi dengan Jeffri untuk meningkatkan keakrabannya setinggi mungkin!\n<<End>>\nTerus berkomunikasi dengan Jeffri untuk meningkatkan keakrabannya setinggi mungkin!",
+		"position": {
+			"x": 780,
+			"y": -380
+		},
+		"colorID": 0
+	},
+	{
+		"title": "2",
+		"tags": "",
+		"body": "Ugh... Akhirnya bisa break sejenak...\nKalau saya telat 5 menit aja istirahat, kayaknya saya bisa mati membusuk di dalam sana....\n[[Sebusuk apasih kerjaannya sampai segitunya banget|apa]]\n[[Alay, syukur dong punya kerja|kerja]]\n[[Break? Break apa? Ayo ngobrol gaada break break-an|break]]",
+		"position": {
+			"x": 1543,
+			"y": 231
+		},
+		"colorID": 0
+	},
+	{
+		"title": "apa",
+		"tags": "",
+		"body": "<<Konservator1>>\n[color=#ffbc00]+1 Poin Konservator[/color]\nUgh kamu gaperlu tau.\nBayangkan saja hal paling buruk di dunia ini, pekerjaan saya lebih buruk dari itu.\nDan bayangkan saya harus menghadapi hal yang serupa setiap harinya, setiap minggunya...\n[[ answer: |biasa]]",
+		"position": {
+			"x": 1353,
+			"y": -30
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kerja",
+		"tags": "",
+		"body": "<<Nonkonservator1>>\n[color=#ff0000]-1 Poin Konservator, +1 Poin Petaka[/color]\nSaya gamau diceramahin sama anak kecil yang bahkan belum bisa hidup dengan uang mereka sendiri.\nKamu tau kenapa gaada indikator uang di game ini?\nItu karena Developernya ga percaya sama kemampuan anak kecil seperti kamu dalam mengelola keuangan!\nJadi jangan sotoy soal syukur persyukuran. \n[[ answer: |biasa]]",
+		"position": {
+			"x": 1631,
+			"y": -25
+		},
+		"colorID": 0
+	},
+	{
+		"title": "break",
+		"tags": "",
+		"body": "Di momen ini saya gatau lagi kamu sebenernya kesepian atau emang brengsek aja.\nKamu ga ngasih saya nafas gini, kalau saya mati kehabisan nafas gimana?\n....\nWait, agak terdengar aneh.\n[[ answer: |biasa]]",
+		"position": {
+			"x": 1927,
+			"y": -25
+		},
+		"colorID": 0
+	},
+	{
+		"title": "biasa",
+		"tags": "",
+		"body": "Tapi intinya mending kamu diam.\nGenerasi kamu aja takut ke surat lamaran kerja! jadi agak hormat dikit sama orang yang kerja sampai berdarah darah begini!\n[[Ni orang dramatis banget|allaaay]]\n[[Lah generasi masnya dipenjara dalam ruangan bentuk persegi|dalam]]\n[[Hormat nih?|hormat]]",
+		"position": {
+			"x": 1632,
+			"y": -271
+		},
+		"colorID": 0
+	},
+	{
+		"title": "allaaay",
+		"tags": "",
+		"body": "Oh? Sekarang saya ini dramatis istilahnya???\nPadahal selama ini kamu yang ngejar ngejar, teriak teriak iklim???\nKamu yang menyebarkan kecemasan di masyarakat, ngomong bencana segala macam. \nyang gaada bukti gaada pegangan, dan yang jelas jelas belum terjadi.\nDan sekarang saya yang dramatis???\n[[Ikut oscar deh oscar, jago banget ini aktingnya|oskar]]\n[[Buset reza rahadian lewat inimah |reza]]",
+		"position": {
+			"x": 1418,
+			"y": -511
+		},
+		"colorID": 0
+	},
+	{
+		"title": "dalam",
+		"tags": "",
+		"body": "Saya benci kamu.\nKamu mainnya personal,\nSaya gaada bawa bawa latar belakang kamu loh.\nSaya bisa aja ngungkit kalau kamu mahasiswa tapi kerjaannya bukannya skripsian malah keliling jadi misionaris iklim.\nHati saya terluka loh, saya dilindungi undang undang ketenagakerjaan loh.\n[[Anjir drama banget|reza]]\n[[Tepuk tangan nih saya aktingnya bagus banget|oskar]]",
+		"position": {
+			"x": 1632,
+			"y": -509
+		},
+		"colorID": 0
+	},
+	{
+		"title": "hormat",
+		"tags": "",
+		"body": "<<Nonkonservator1>>\n[color=#ff0000]-1 Poin Konservator, +1 Poin Petaka[/color]\n...\nGausah udah gaasik lagi.\nKamu bikin energi saya habis.\nPergi sana.",
+		"position": {
+			"x": 1860,
+			"y": -515
+		},
+		"colorID": 0
+	},
+	{
+		"title": "oskar",
+		"tags": "",
+		"body": "Ga, ini bukan akting.\nKamu kira saya mau ngobrol sama kamu cuman karena saya gaada teman atau gabut?\nSaya ini orang sibuk, kita bisa ngobrol ginipun karena saya ngasih kamu waktu!\nHarusnya kamu manfaatkan sebaik mungkin kesempatan ini!\nSaya semata mata mau ngeladenin kamu ya karena kamu bawa topik yang juga menjadi concern saya!\nSaya tau betul kamu pengen ngomongin soal energi dan perubahan iklim kan?\nTapi kamu ga straightforward! kamu malah buang buang waktu saya!\nSudahlah, kita ngobrol lagi di lain waktu!\nPerbaiki cara ngobrol kamu!\n<<Heartup>>\n[color=#0000ff]Keakraban kamu dengan Jeffri meningkat![/color]\nTerus berkomunikasi dengan Jeffri untuk meningkatkan keakrabannya setinggi mungkin!\n<<End>>\nTerus berkomunikasi dengan Jeffri untuk meningkatkan keakrabannya setinggi mungkin!",
+		"position": {
+			"x": 1281,
+			"y": -760
+		},
+		"colorID": 0
+	},
+	{
+		"title": "reza",
+		"tags": "",
+		"body": "Kamu kira ini cuman akal akalan saya agar ga ngobrol sama kamu?\nSaya semata mata mau ngeladenin kamu ya karena kamu bawa topik yang juga menjadi concern saya!\nSaya tau betul kamu pengen ngomongin soal energi dan perubahan iklim kan?\nTapi kamu ga straightforward! kamu malah buang buang waktu saya!\nSudahlah, kita ngobrol lagi di lain waktu!\nPerbaiki cara ngobrol kamu!\n<<Heartup>>\n[color=#0000ff]Keakraban kamu dengan Jeffri meningkat![/color]\nTerus berkomunikasi dengan Jeffri untuk meningkatkan keakrabannya setinggi mungkin!\n<<End>>\nTerus berkomunikasi dengan Jeffri untuk meningkatkan keakrabannya setinggi mungkin!",
+		"position": {
+			"x": 1785,
+			"y": -768
+		},
+		"colorID": 0
+	}
+]

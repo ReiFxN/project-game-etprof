@@ -1,0 +1,432 @@
+[
+	{
+		"title": "Hussain_Intro",
+		"tags": "",
+		"body": "<<Biasa>> \n...\nApa? \nKamu udah ketemu masing masing target konfrontasi terkait 13 masalah iklim itu?\n[[Ini di depan saya satu.|Huuu]]\n[[Buru buru amat mas.|buru]]",
+		"position": {
+			"x": 435,
+			"y": 251
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Huzzain",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Hussain Alkar[/color] kembali menjadi kenalan!\nTerus berinteraksi dengan Hussain untuk mengomunikasikan isu terkait [color=#ac0b0b]Pengetahuan Iklim[/color]!",
+		"position": {
+			"x": 230,
+			"y": -236
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Huuu",
+		"tags": "",
+		"body": "<<Ragu>> \n...\n<<Biasa>> \nKamu mau jadiin saya target konfrontasi juga?\nAgak aneh sih.\nTapi gapapa deh.\n<<Ragu>> \n...\n<<Marah>>\nTapi saya yang nyuruh kamu loh, kok saya jadi target juga?\n[[K|Huzzain]]",
+		"position": {
+			"x": 113,
+			"y": 25
+		},
+		"colorID": 0
+	},
+	{
+		"title": "buru",
+		"tags": "",
+		"body": "<<Marah>> \nDibilang waktu kita ga banyak!\n<<Ragu>>\nUgh...\n<<Biasa>>\nKamu sebenernya niat ga sih?\nKamu yang sebelumnya ngotot ngotot sekarang malah nyantai?\n[[Enak aje ngotot.|ngotot]]\n[[Enak aje nyantai.|nyantai]]",
+		"position": {
+			"x": 588,
+			"y": -22
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ngotot",
+		"tags": "",
+		"body": "<<Ragu>> \nSaya taruhan 100% kalau di opening tadi kamu yang paling ngotot!\n...\n<<Biasa>> \nTerserahlah.\nTapi saya menganjurkan kamu untuk menyegerakan untuk mengonfrontasi isu isu tersebut.\nKarena itu bukan hal yang mudah loh.\nPengetahuan iklim memang harus disampaikan secepat mungkin, setepat mungkin.\n[[Cakep, Bisa nih bapak jadi target saya satu.|Huuu]]\n[[Lah iya pengetahuan iklim, yaudah bapak aja satu ya.|Huuu]]",
+		"position": {
+			"x": 529,
+			"y": -299
+		},
+		"colorID": 0
+	},
+	{
+		"title": "nyantai",
+		"tags": "",
+		"body": "<<Marah>> \nApa ini istilahnya kalau bukan nyantai?\n...\n<<Biasa>> \nTerserahlah.\nTapi saya menganjurkan kamu untuk menyegerakan untuk mengonfrontasi isu isu tersebut.\nKarena itu bukan hal yang mudah loh.\nPengetahuan iklim memang harus disampaikan secepat mungkin, setepat mungkin.\n[[Cakep, Bisa nih bapak jadi target saya satu.|Huuu]]\n[[Lah iya pengetahuan iklim, yaudah bapak aja satu ya.|Huuu]]",
+		"position": {
+			"x": 832,
+			"y": -275
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_1",
+		"tags": "",
+		"body": "<<Biasa>> \nKalau kamu mau konfrontasi saya jangan sekarang.\nMasih pagi, otak saya harus diisi sama sesuatu yang segar.\n...\n<<Ragu>> \nEngga juga sih, saya cuman belum ngopi aja.\n<<Biasa>> \nKalau mau ngobrol mungkin siangan.\nBiarin saya sendiri dulu lah, saya butuh ketenangan!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1390,
+			"y": -258
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_1",
+		"tags": "",
+		"body": "<<Biasa>> \nSaya udah bisa nebak kamu mau ngapain.\nMeskipun saya gatau apa poinnya mengonfrontasi saya lagi.\n<<Ragu>> \nSaya sudah percaya perubahan iklim loh.\n[[Percaya doang tapi gaada tindakan mah zonk juga kali pak.|zonk]]\n[[Ah yang bener.|bener]]",
+		"position": {
+			"x": 1647,
+			"y": -263
+		},
+		"colorID": 0
+	},
+	{
+		"title": "zonk",
+		"tags": "",
+		"body": "<<Biasa>> \nYa kenapa harus saya yang bertindak sementara ada kamu yang bisa menyampaikan perubahan iklim lebih baik?\n...\nOkelah, mari kita lihat.\n[[Hussain|Konfront]]",
+		"position": {
+			"x": 1511,
+			"y": -537
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bener",
+		"tags": "",
+		"body": "<<Ragu>> \nKalau kamu nyampainnya begitu siapa yang mau percaya.\nIntinya, buat saya percaya deh, kenapa saya harus ikutan bergerak sementara ada kamu yang lebih vokal.\n[[Hussain|Konfront]]",
+		"position": {
+			"x": 1778,
+			"y": -537
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Hussain sekarang! Ayo habiskan waktu dengan Hussain, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1631,
+			"y": -757
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_1",
+		"tags": "",
+		"body": "<<Biasa>> \nHei, Kevin.\nGa nyangka kita ketemu disini.\n...\n<<Marah>> \nKamu buntutin saya ya?\n...\n<<Ragu>> \nSaya tinggal disini sama adik saya.\n<<Biasa>> \nDia seumuran kamu, tapi ga tengil kayak kamu.\nGatau dia di mana sekarang, kita ketemu di rumah palingan pas pagi doang.\nSaya gapernah nanya nanya juga.\n...\n<<Marah>> \nSaya ga kesepian, ya!\n[[Answer:Hussain_Sore|Konfront]]",
+		"position": {
+			"x": 1912,
+			"y": -277
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_1",
+		"tags": "",
+		"body": "<<Biasa>> \n...\nKamu masih disini?\nDaerah Pondok memang paling asik buat ngadem malem malem.\nAngin muara datangnya dari laut, meskipun cuman sepoi sepoi doang.\nSuasananya juga lumayan sendu, enak buat nyantai.\n<<Kaget>>\n...\n<<Marah>> \nKayaknya kamu kebanyakan nyantai deh? \nNgapain kamu disini malem malem?\n[[Answer:Hussain_Malam|Konfront]]",
+		"position": {
+			"x": 2161,
+			"y": -275
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_2",
+		"tags": "",
+		"body": "<<Biasa>>\n...\n<<Ragu>>\nApa yang saya bilang soal terlalu pagi?\n...\nNanti siangan kita ngobrol.\nHuuufft...\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1383,
+			"y": -33
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_2",
+		"tags": "",
+		"body": "<<Biasa>>\nHei, Kevin.\nSatu hal yang saya perhatikan dari seminar iklim, mereka ga peduli tentang kebaruan.\n3 tahun saya ikut, data yang dipakai masih grafik yang sama.\n<<Ragu>>\nSee?\nIklim dianggap ga sepenting itu.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1923,
+			"y": -45
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_3",
+		"tags": "",
+		"body": "<<Ragu>>\nKevin...\n...\nIni terlalu pagi untuk apa pun yang kamu pikir layak dibicarakan.\nSaya bahkan belum menyapa diri saya sendiri.\n<<Biasa>>\nTemui saya lagi nanti di siang hari.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1377,
+			"y": 188
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_4",
+		"tags": "",
+		"body": "<<Biasa>> \nKalau kamu mau konfrontasi saya jangan sekarang.\nMasih pagi, otak saya harus diisi sama sesuatu yang segar.\n...\n<<Ragu>> \nEngga juga sih, saya cuman belum ngopi aja.\n<<Biasa>> \nKalau mau ngobrol mungkin siangan.\nBiarin saya sendiri dulu lah, saya butuh ketenangan!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1380,
+			"y": 418
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_5",
+		"tags": "",
+		"body": "<<Biasa>>\n...\n<<Ragu>>\nApa yang saya bilang soal terlalu pagi?\n...\nNanti siangan kita ngobrol.\nHuuufft...\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1373,
+			"y": 656
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_6",
+		"tags": "",
+		"body": "<<Biasa>>\n...\n<<Ragu>>\nApa yang saya bilang soal terlalu pagi?\n...\nNanti siangan kita ngobrol.\nHuuufft...\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1374,
+			"y": 897
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_1_7",
+		"tags": "",
+		"body": "<<Marah>> \n...\n...Sial\nIni benar benar terjadi...\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1372,
+			"y": 1142
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_2",
+		"tags": "",
+		"body": "<<Ragu>>\nUgh...\nApa beneran perlu konfrontasi ini?\n...\n<<Biasa>>\nJust let you know, Saya sudah percaya iklim!\nSekarang ya giliran kamu!\n[[Lha lepas tangan si ganteng.|lps]]\n[[Justru karena itu bapak harus dikonfrontasi biar mau bagi ilmunya ga ke saya doang!|jus]]",
+		"position": {
+			"x": 1641,
+			"y": -35
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_3",
+		"tags": "",
+		"body": "<<Biasa>>\n...\nSiang.\nIni sudah hari ketiga loh, kamu sudah berhasil mengonfrontasi berapa orang?\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1633,
+			"y": 194
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_4",
+		"tags": "",
+		"body": "<<Biasa>>\n...\n<<Ragu>>\nSaya takjub di hari keempat ini kamu masih nyari saya.\nKamu ngotot banget, ya?\n<<Biasa>> \nSaya jadi keinget satu mahasiswa dulu, dia anak ilmu komunikasi.\nDia nyamperin saya buat wawancara, buat bulletin kampus.\n<<Ragu>> \n...Skill wawancaranya ampas banget.\nGatau dia sekarang jadi apa, tapi semoga dia ga jadi jurnalis, soalnya kemampuan menulisnya jelek.\nDia kritis tapi terkesan kayak terlalu nyari nyari hal yang ga penting.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1632,
+			"y": 423
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_5",
+		"tags": "",
+		"body": "<<Biasa>>\n...\n<<Ragu>>\nSerius?\n2 hari lagi tersisa dan kamu malah nyari saya?\n[[Bapak se-gamau itu dicari, kah?|segamau]]\n[[hehe.|iyni]]",
+		"position": {
+			"x": 1634,
+			"y": 656
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_6",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nSudah sejauh mana, Kevin?\n<<Biasa>>\nKamu lebih semangat lagi dong.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1629,
+			"y": 899
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_2_7",
+		"tags": "",
+		"body": "<<Marah>>\n...\nSudah sesiap apa kita, Kevin?\n...\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1626,
+			"y": 1141
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_3",
+		"tags": "",
+		"body": "<<Biasa>>\nHei, Kevin.\n...\n<<Ragu>>\n...Saya habis dipaksa makan nasi porsi jumbo di warung bu Arum.\nUgh...\n[[Bu Arum ga jual porsi jumbo, pak.|buarum]]\n[[Booo, Picky eater!!.|pick]]",
+		"position": {
+			"x": 1916,
+			"y": 187
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_4",
+		"tags": "",
+		"body": "<<Biasa>> \nSore, Kevin.\nSaya sudah tau tujuan kamu mendekat ke saya mau ngapain.\n...\n...\n<<Ragu>>\nKamu bikin saya terlihat kayak orang yang kontra, sementara saya engga, loh!\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1914,
+			"y": 423
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_5",
+		"tags": "",
+		"body": "<<Biasa>>\nSore, Kevin.\nIni sudah hari ke lima kalau tidak salah...\n...\nWaktu terus berjalan.\nDan sejujurnya saya agak gugup tentang apa yang akan terjadi.\n<<Ragu>> \nOrang orang mungkin akan sangat marah jika kita sudah membuat kepanikan seperti ini, tau tau tidak terjadi apa apa.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1912,
+			"y": 660
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_6",
+		"tags": "",
+		"body": "<<Ragu>> \nSore...\n...\nSaya ngerasa gaenak banget.\nSepertinya akan ada sesuatu yang terjadi dalam waktu dekat.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1914,
+			"y": 895
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_3_7",
+		"tags": "",
+		"body": "<<Marah>>\n...\nBencana itu akan terjadi...\nDan benar benar terjadi dalam waktu dekat...\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1913,
+			"y": 1129
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_2",
+		"tags": "",
+		"body": "<<Biasa>> \nMalam, Kevin.\nDi tempat ini biasanya saya bertemu Avan.\nDia punya insight yang lumayan bagus karena dia sudah melihat dunia lebih luas ketimbang saya.\n...\nKamu bilang kamu sepupunya Avan?\n<<Ragu>>\nMmmm...\nKamu butuh istirahat, sih.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2163,
+			"y": -47
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_3",
+		"tags": "",
+		"body": "<<Biasa>> \nSelamat malam, Kevin.\nSaya sering ngeprint modul di tempat Galih.\nDia anak muda yang lumayan cerdas, dan menakutkan.\n<<Ragu>>\nMaksud saya, dari sebanyak itu informasi yang harus dia kopi sebagai perantara, pasti ada satu dua informasi yang berhasil dia masukkan kedalam otaknya.\nDan saya yakin orang seperti Galih tidak hanya akan memasukkan satu dua informasi.\n...\n<<Biasa>>\nOrang yang tau terlalu banyak bisa berbahaya, loh.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2158,
+			"y": 193
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_4",
+		"tags": "",
+		"body": "....\n<<Biasa>>\nMalam, Kevin.\nDi Jam segini biasanya Adel pergi keluar, mencari udara segar.\n...\nWalaupun saya yakin gaada lagi udara segar di kota ini.\nKamu semisal berpapasan dengan Adel, tolong berbaik hati, ya.\nMeski dia sekilas terlihat aneh, tapi sejatinya dia anak yang berhati lembut.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2156,
+			"y": 423
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_5",
+		"tags": "",
+		"body": "<<Biasa>> \nMalam, Kevin.\nKamu senggang malam ini?\nSaya kebetulan baru balik dari kampus juga.\nAyo ngobrol, saya dengerin kamu mau bicara apa.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2155,
+			"y": 659
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_6",
+		"tags": "",
+		"body": "<<Ragu>> \n...\nKayaknya Galagak akan benar benar terjadi, Kevin.\n...\n<<Kaget>>\nSudah sejauh apa persiapan kita?\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2158,
+			"y": 892
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_4_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n<<Senang>>\n...\nSemoga kamu berhasil, Kevin.",
+		"position": {
+			"x": 2164,
+			"y": 1130
+		},
+		"colorID": 0
+	},
+	{
+		"title": "lps",
+		"tags": "",
+		"body": "<<Ragu>>\nGa lepas tangan.\nSaya ngeliatnya kayak buang buang waktu aja.\nKamu bisa mengonfrontasi yang lain loh.\nYang benar benar belum percaya iklim...\n...\n...\n<<Biasa>>\nBenar juga...\nYasudah, Mari kita dengar apa yang mau kamu sampaikan.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1083,
+			"y": -657
+		},
+		"colorID": 0
+	},
+	{
+		"title": "jus",
+		"tags": "",
+		"body": "<<Ragu>> \nAhh...\n...\n<<Biasa>> \nYasudah, Saya kasih kamu kesempatan.\nMari lihat apa yang mau kamu sampaikan itu.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1304,
+			"y": -814
+		},
+		"colorID": 0
+	},
+	{
+		"title": "segamau",
+		"tags": "",
+		"body": "<<Biasa>> \nJujur, iya.\n<<Ragu>> \nTapi lebih jujur lagi, saya bisa ngurus diri saya sendiri tanpa harus kamu konfrontasi!\n...\n...\n<<Biasa>>\n...Belum pernah saya coba sih.\nTapi sepertinya bisa.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1025,
+			"y": -403
+		},
+		"colorID": 0
+	},
+	{
+		"title": "iyni",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nKamu yang bener makanya ngekonfrontasi orang biar cepet kelarnya.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 1242,
+			"y": -471
+		},
+		"colorID": 0
+	},
+	{
+		"title": "buarum",
+		"tags": "",
+		"body": "<<Marah>>\nTerus kamu mendefinisikan nasi semangkok itu sebagai apa?\n...\nPorsi karbohidrat yang dianjurkan itu cuman 125 ml, lebih dari itu kelebihan karbohidrat, ga baik buat gula darah.\n...\n...\n<<Ragu>>\n...\n...Dia ngancem kalau nasinya ga diabisin bisa jadi limbah, berkontribusi buat pemanasan global.\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2006,
+			"y": -625
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pick",
+		"tags": "",
+		"body": "<<Marah>>\nHey, Membatasi pola makan itu bukan picky eater, ya!\nPerbaiki perbendaharaan definisi kamu!\n[[ answer: |Konfront]]",
+		"position": {
+			"x": 2223,
+			"y": -628
+		},
+		"colorID": 0
+	}
+]

@@ -1,0 +1,476 @@
+/* ============================================================================
+   game-hud.css — GUI gameplay JEJAK di atas canvas GDevelop.
+
+   Menggantikan HUD bawaan scene "Ingame Eksplor" dengan desain Figma
+   "JEJAK · GUI gameplay" (node 27:2, 1920 x 1080), lengkap dengan:
+
+     Indikator hari   (27:25)  plakat diagonal merah-krem + "DAY" + nomor hari
+     Quest            (27:34)  plakat bersudut krem, ikon tanda seru
+     Aksi latihan     (27:49)  plakat bersudut biru, ikon balon debat, panah
+
+   Semua ukuran di bawah memakai piksel desain 1920 x 1080, sama dengan kanvas
+   game. Skala ke ukuran layar diatur oleh game-hud.js lewat transform.
+
+   Catatan: file ini hanya menyentuh HUD kota. Elemen HUD asli di dalam kanvas
+   disembunyikan oleh game-hud.js, bukan dihapus dari proyek GDevelop, supaya
+   scene lain (nongkrong, tutorial, konfrontasi) tetap utuh.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'JEJAK Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/gui/anton-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JEJAK Inter Tegak';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/gui/inter-600.woff2') format('woff2');
+}
+
+#jejak-hud {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147482000;
+  display: none;
+  pointer-events: none;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-hud.jh-tampil {
+  display: block;
+}
+
+/* Panggung 1920 x 1080; posisi dan skala diatur dari JS agar pas di kanvas. */
+#jejak-hud .jh-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+#jejak-hud img {
+  display: block;
+}
+
+/* ------------------------------------------------------- indikator hari */
+
+#jejak-hud .jh-hari {
+  position: absolute;
+  left: 827px;
+  top: 39px;
+  width: 266px;
+  height: 91px;
+}
+
+#jejak-hud .jh-hari-pelat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#jejak-hud .jh-hari-label {
+  position: absolute;
+  left: 54px;
+  top: 22px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 33px;
+  line-height: 39px;
+  letter-spacing: 2px;
+  color: #fffcf2;
+}
+
+#jejak-hud .jh-hari-angka {
+  position: absolute;
+  left: 163px;
+  top: 11.5px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 51px;
+  line-height: 60px;
+  letter-spacing: 1.9px;
+  color: #d9243c;
+}
+
+/* Waktu hari (PAGI/SIANG/MALAM) tidak ada di desain Figma, jadi secara default
+   tidak ditampilkan. Kalau TAMPILKAN_FASE di game-hud.js diubah ke true, teksnya
+   muncul kecil di bawah plakat hari, di luar area desain. */
+#jejak-hud .jh-fase {
+  position: absolute;
+  left: 827px;
+  top: 134px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 3px;
+  color: #fffcf2;
+  text-shadow: 0 2px 0 rgba(22, 28, 41, 0.55);
+}
+
+/* ---------------------------------------------------------------- koin */
+
+/* Kantung koin di samping plakat hari. Bukan bagian frame Figma 27:2: ini
+   tambahan untuk fitur Papan Kota (menu/kota-papan.js). Diletakkan sejajar
+   plakat hari supaya tidak menutupi quest maupun tombol aksi. */
+#jejak-hud .jh-koin {
+  position: absolute;
+  left: 1113px;
+  top: 45px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 78px;
+  padding: 0 22px 0 12px;
+  box-sizing: border-box;
+  background: #161c29;
+  border: 4px solid #fffcf2;
+  border-radius: 12px;
+  box-shadow: 0 5px 0 rgba(22, 28, 41, 0.35);
+  pointer-events: none;
+}
+
+#jejak-hud .jh-koin-ikon {
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+
+#jejak-hud .jh-koin-angka {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #ffd267;
+}
+
+#jejak-hud .jh-koin-label {
+  margin-left: 2px;
+  padding-top: 6px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 2.4px;
+  color: #92aeff;
+}
+
+/* --------------------------------------------------------------- quest */
+
+#jejak-hud .jh-quest {
+  position: absolute;
+  left: 47px;
+  top: 118px;
+  width: 398px;
+  height: 98px;
+  /* Plakat quest bisa diklik untuk membuka panel detail. Kliknya ditangani
+     menu/game-hud.js, dan game tetap menerima klik di luar plakat. */
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#jejak-hud .jh-quest:hover .jh-quest-pelat {
+  filter: brightness(1.04);
+}
+
+#jejak-hud .jh-quest-pelat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#jejak-hud .jh-quest-ikon {
+  position: absolute;
+  left: 20px;
+  top: 19px;
+  width: 53px;
+  height: 53px;
+}
+
+#jejak-hud .jh-quest-judul {
+  position: absolute;
+  left: 90px;
+  top: 16.5px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 27px;
+  line-height: 32px;
+  letter-spacing: 1.8px;
+  color: #161c29;
+  white-space: nowrap;
+}
+
+#jejak-hud .jh-quest-ket {
+  position: absolute;
+  left: 90px;
+  top: 49.5px;
+  width: 288px;
+  /* Judul quest sekarang kalimat panjang ("Cari tahu bagaimana sampah bisa
+     mencemari sungai"), jadi teks boleh turun ke baris kedua. Dua baris masih
+     muat di pelat setinggi 98 px. */
+  font-size: 17px;
+  line-height: 21px;
+  color: #454858;
+  white-space: normal;
+  overflow: hidden;
+  max-height: 42px;
+}
+
+/* Penghitung objektif ("0/3") di pojok kanan atas pelat quest. */
+#jejak-hud .jh-quest-hitung {
+  position: absolute;
+  right: 22px;
+  top: 17px;
+  min-width: 66px;
+  padding: 3px 12px 5px;
+  box-sizing: border-box;
+  background: #161C29;
+  border-radius: 999px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 19px;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: #FFD267;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+#jejak-hud .jh-quest-hitung.jh-tampil {
+  opacity: 1;
+}
+
+/* ------------------------------------------- panel detail quest */
+
+/* Panel ini terbuka dari plakat quest. Posisinya di bawah plakat, di atas
+   papan aksi, dan lebarnya sama supaya terlihat satu kolom dengan HUD lain. */
+#jejak-hud .jh-quest-detail {
+  position: absolute;
+  left: 47px;
+  top: 340px;
+  width: 398px;
+  padding: 16px 20px 18px;
+  box-sizing: border-box;
+  background: rgba(17, 22, 33, 0.94);
+  border: 2px solid rgba(255, 210, 103, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+  z-index: 3;
+}
+
+#jejak-hud .jh-quest-detail.jh-qd-tampil {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+#jejak-hud .jh-qd-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#jejak-hud .jh-qd-label {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 2.2px;
+  color: #ffd267;
+}
+
+#jejak-hud .jh-qd-tutup {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4edff;
+  font-size: 18px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#jejak-hud .jh-qd-tutup:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#jejak-hud .jh-qd-nama {
+  margin-bottom: 6px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #fffcf2;
+}
+
+#jejak-hud .jh-qd-objek {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 20px;
+  color: #b9c6e2;
+}
+
+#jejak-hud .jh-qd-daftar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#jejak-hud .jh-qd-orang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 15px;
+  line-height: 20px;
+  color: #e4edff;
+}
+
+#jejak-hud .jh-qd-orang-status {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b96ad;
+}
+
+#jejak-hud .jh-qd-beres .jh-qd-orang-status {
+  color: #7ddba0;
+}
+
+#jejak-hud .jh-qd-gagal .jh-qd-orang-status {
+  color: #ff9a8b;
+}
+
+#jejak-hud .jh-qd-kaki {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #92aeff;
+}
+
+/* ------------------------------------------------ aksi latihan debat */
+
+#jejak-hud .jh-aksi {
+  position: absolute;
+  left: 47px;
+  top: 231px;
+  width: 398px;
+  height: 98px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 90px 49px;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+#jejak-hud .jh-aksi-pelat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#jejak-hud .jh-aksi-ikon {
+  position: absolute;
+  left: 20px;
+  top: 19px;
+  width: 53px;
+  height: 53px;
+}
+
+#jejak-hud .jh-aksi-judul {
+  position: absolute;
+  left: 90px;
+  top: 15px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 30px;
+  line-height: 35px;
+  letter-spacing: 1.25px;
+  color: #fffcf2;
+  white-space: nowrap;
+}
+
+#jejak-hud .jh-aksi-ket {
+  position: absolute;
+  left: 90px;
+  top: 51px;
+  font-size: 19px;
+  line-height: 25px;
+  color: #e4edff;
+  white-space: nowrap;
+}
+
+#jejak-hud .jh-aksi-panah {
+  position: absolute;
+  left: 348px;
+  top: 34.5px;
+  width: 18px;
+  height: 22px;
+  transition: transform 140ms ease;
+}
+
+#jejak-hud .jh-aksi:hover {
+  filter: brightness(1.08);
+}
+
+#jejak-hud .jh-aksi:hover .jh-aksi-panah {
+  transform: translateX(3px);
+}
+
+#jejak-hud .jh-aksi:active {
+  transform: scale(0.985);
+}
+
+#jejak-hud .jh-aksi:focus-visible {
+  outline: 3px solid #ffd267;
+  outline-offset: 4px;
+}
+
+/* Tombol tidak aktif (mis. saat dialog game sedang terbuka). */
+#jejak-hud.jh-redup .jh-aksi {
+  pointer-events: none;
+  filter: saturate(0.6) brightness(0.7);
+}
+
+/* Saat dialog cerita terbuka (letterbox), gelembung bicara memakai sudut kiri
+   atas — tempat plakat quest dan tombol aksi. Keduanya disingkirkan supaya
+   kalimat panjang di dialog tetap terbaca; plakat hari dan koin di kanan atas
+   tidak mengganggu, jadi tetap tampil. */
+#jejak-hud .jh-quest,
+#jejak-hud .jh-aksi {
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#jejak-hud.jh-redup .jh-quest,
+#jejak-hud.jh-redup .jh-aksi,
+#jejak-hud.jh-redup .jh-quest-detail {
+  opacity: 0;
+  transform: translateX(-26px);
+  pointer-events: none;
+}

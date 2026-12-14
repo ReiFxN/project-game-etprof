@@ -1,0 +1,589 @@
+/* ============================================================================
+   kota-papan.css — Papan Kota JEJAK.
+
+   Dua bagian:
+     1. #jejak-papan        papan yang berdiri di kota (dunia), ikut bergerak
+                            bersama kamera. Diletakkan di atas kanvas, di bawah
+                            HUD kota.
+     2. #jejak-papan-panel  panel pilihan pembangunan (modal), di atas semua.
+
+   Semua ukuran memakai piksel desain 1920 x 1080, sama dengan kanvas game.
+   Skala ke ukuran layar diatur oleh kota-papan.js lewat transform, mengikuti
+   pola yang sama dengan menu/game-hud.css.
+
+   Palet mengikuti desain JEJAK:
+     tinta #161C29 · krem #FFFCF2 · merah #D9243C · biru #1E37BA · kuning #FFD267
+   ========================================================================== */
+
+/* ------------------------------------------------------------ papan (dunia) */
+
+#jejak-papan {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147481900;
+  display: none;
+  pointer-events: none;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-papan.kp-tampil {
+  display: block;
+}
+
+#jejak-papan .kp-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  /* Papan ikut bergeser bersama panorama kota; potong supaya tidak tumpah ke
+     luar area kanvas saat papannya berada di luar layar. */
+  overflow: hidden;
+}
+
+/* Titik jangkar papan: tepat di garis tanah, di tengah lebar papan. */
+#jejak-papan .kp-papan {
+  position: absolute;
+  width: 236px;
+  height: 214px;
+  /* Posisi & skala ditulis inline oleh kota-papan.js tiap frame. */
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  /* Pergeseran tiap frame hanya menggambar ulang lapisan ini, tanpa layout. */
+  will-change: transform;
+}
+
+/* Bayangan lembut di tanah. */
+#jejak-papan .kp-bayangan {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 190px;
+  height: 22px;
+  margin-left: -95px;
+  border-radius: 50%;
+  background: rgba(22, 28, 41, 0.28);
+  filter: blur(3px);
+}
+
+/* Dua tiang papan. */
+#jejak-papan .kp-tiang {
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 74px;
+  background: #161C29;
+  border-radius: 3px;
+}
+
+#jejak-papan .kp-tiang-kiri {
+  left: 44px;
+}
+
+#jejak-papan .kp-tiang-kanan {
+  right: 44px;
+}
+
+/* Pelat papan. */
+#jejak-papan .kp-pelat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 236px;
+  height: 150px;
+  box-sizing: border-box;
+  background: #FFFCF2;
+  border: 5px solid #161C29;
+  border-radius: 8px;
+  box-shadow: 0 8px 0 rgba(22, 28, 41, 0.32);
+  overflow: hidden;
+}
+
+#jejak-papan .kp-kepala {
+  height: 42px;
+  background: #D9243C;
+  border-bottom: 5px solid #161C29;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 25px;
+  letter-spacing: 0.06em;
+  line-height: 42px;
+  text-align: center;
+}
+
+/* Tiga slot fasilitas: tampak samar sebelum dibangun, berwarna setelahnya. */
+#jejak-papan .kp-slot-baris {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 0 0;
+}
+
+#jejak-papan .kp-slot {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border: 3px solid #161C29;
+  border-radius: 6px;
+  background: #E4EDFF;
+  opacity: 0.34;
+  filter: grayscale(1);
+  transition: opacity 180ms ease, filter 180ms ease, background 180ms ease;
+}
+
+#jejak-papan .kp-slot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#jejak-papan .kp-slot.kp-sudah {
+  opacity: 1;
+  filter: none;
+  background: #FFD267;
+}
+
+#jejak-papan .kp-slot-centang {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1E37BA;
+  border: 3px solid #FFFCF2;
+  display: none;
+}
+
+#jejak-papan .kp-slot.kp-sudah .kp-slot-centang {
+  display: block;
+}
+
+#jejak-papan .kp-slot-centang::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #FFFCF2;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+
+/* Petunjuk "TEKAN E" di atas papan saat pemain dekat. */
+#jejak-papan .kp-petunjuk {
+  position: absolute;
+  left: 50%;
+  bottom: 218px;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  background: #161C29;
+  border: 3px solid #FFFCF2;
+  border-radius: 8px;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 21px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow: 0 6px 0 rgba(22, 28, 41, 0.32);
+}
+
+#jejak-papan .kp-petunjuk.kp-dekat {
+  display: flex;
+  animation: kp-naik-turun 1.6s ease-in-out infinite;
+}
+
+#jejak-papan .kp-tombol-e {
+  display: inline-block;
+  min-width: 30px;
+  padding: 1px 6px;
+  background: #FFD267;
+  border: 3px solid #161C29;
+  border-radius: 5px;
+  color: #161C29;
+  font-size: 19px;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* Papan sedikit terangkat saat pemain dekat, supaya terasa bisa dipakai. */
+#jejak-papan .kp-papan.kp-aktif .kp-pelat {
+  box-shadow: 0 10px 0 rgba(22, 28, 41, 0.36), 0 0 0 4px rgba(255, 210, 103, 0.85);
+}
+
+#jejak-papan .kp-papan.kp-aktif {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Papan digambar sebagai overlay di atas kanvas, jadi Gala yang berjalan di
+   belakangnya akan tertutup total. Saat itu terjadi, papannya dibuat tembus
+   pandang supaya pemain tetap melihat karakternya — tetapi tidak terlalu
+   transparan, supaya papan masih terbaca sebagai benda di kota. */
+#jejak-papan .kp-papan.kp-belakang .kp-pelat,
+#jejak-papan .kp-papan.kp-belakang .kp-tiang {
+  opacity: 0.5;
+  transition: opacity 140ms ease;
+}
+
+@keyframes kp-naik-turun {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -7px); }
+}
+
+/* --------------------------------------------------- panel pembangunan */
+
+#jejak-papan-panel {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147482050;
+  display: none;
+  pointer-events: none;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-papan-panel.kp-tampil {
+  display: block;
+}
+
+#jejak-papan-panel .kp-latar {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 22, 0.72);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+#jejak-papan-panel.kp-tampil .kp-latar {
+  opacity: 1;
+}
+
+#jejak-papan-panel .kp-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+#jejak-papan-panel .kp-kotak {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1240px;
+  margin: -352px 0 0 -620px;
+  box-sizing: border-box;
+  background: #FFFCF2;
+  border: 6px solid #161C29;
+  border-radius: 14px;
+  box-shadow: 0 16px 0 rgba(10, 14, 22, 0.45);
+  pointer-events: auto;
+  transform: translateY(18px) scale(0.97);
+  opacity: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+#jejak-papan-panel.kp-tampil .kp-kotak {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ---- kepala panel ---- */
+
+#jejak-papan-panel .kp-atas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 28px;
+  background: #D9243C;
+  border-bottom: 6px solid #161C29;
+  border-radius: 8px 8px 0 0;
+}
+
+#jejak-papan-panel .kp-judul {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #FFFCF2;
+  text-shadow: 0 4px 0 rgba(22, 28, 41, 0.35);
+}
+
+#jejak-papan-panel .kp-lokasi {
+  margin-top: 6px;
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: #F0ADB0;
+}
+
+#jejak-papan-panel .kp-koin {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 10px;
+  background: #161C29;
+  border-radius: 999px;
+  color: #FFFCF2;
+}
+
+#jejak-papan-panel .kp-koin img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+#jejak-papan-panel .kp-koin-angka {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  color: #FFD267;
+}
+
+#jejak-papan-panel .kp-koin-label {
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: #92AEFF;
+}
+
+/* ---- tiga pilihan ---- */
+
+#jejak-papan-panel .kp-opsi {
+  display: flex;
+  gap: 22px;
+  padding: 26px 28px 8px;
+}
+
+#jejak-papan-panel .kp-kartu {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0 0 20px;
+  background: #FFFCF2;
+  border: 4px solid #161C29;
+  border-radius: 10px;
+  box-shadow: 0 7px 0 rgba(22, 28, 41, 0.22);
+  overflow: hidden;
+}
+
+#jejak-papan-panel .kp-kartu-ikon {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E4EDFF;
+  border-bottom: 4px solid #161C29;
+}
+
+#jejak-papan-panel .kp-kartu-ikon svg {
+  display: block;
+  width: 62px;
+  height: 62px;
+}
+
+#jejak-papan-panel .kp-kartu:nth-child(2) .kp-kartu-ikon {
+  background: #D7F0DC;
+}
+
+#jejak-papan-panel .kp-kartu:nth-child(3) .kp-kartu-ikon {
+  background: #FFE9B8;
+}
+
+#jejak-papan-panel .kp-kartu-isi {
+  flex: 1 1 auto;
+  padding: 16px 20px 0;
+}
+
+#jejak-papan-panel .kp-kartu-nama {
+  margin: 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #161C29;
+}
+
+#jejak-papan-panel .kp-kartu-ket {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #454858;
+}
+
+#jejak-papan-panel .kp-kartu-kaki {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 0;
+}
+
+#jejak-papan-panel .kp-harga {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  color: #161C29;
+}
+
+#jejak-papan-panel .kp-harga img {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+#jejak-papan-panel .kp-tombol {
+  margin-left: auto;
+  padding: 11px 22px;
+  border: 4px solid #161C29;
+  border-radius: 8px;
+  background: #1E37BA;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(22, 28, 41, 0.35);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+#jejak-papan-panel .kp-tombol:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(22, 28, 41, 0.35);
+}
+
+#jejak-papan-panel .kp-tombol:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(22, 28, 41, 0.35);
+}
+
+#jejak-papan-panel .kp-tombol:disabled {
+  background: #454858;
+  color: #B9BCC7;
+  cursor: not-allowed;
+  box-shadow: 0 5px 0 rgba(22, 28, 41, 0.18);
+}
+
+#jejak-papan-panel .kp-kartu.kp-sudah {
+  border-color: #1E37BA;
+}
+
+#jejak-papan-panel .kp-kartu.kp-sudah .kp-kartu-ikon {
+  background: #FFD267;
+}
+
+#jejak-papan-panel .kp-kartu.kp-sudah .kp-tombol {
+  background: #1E37BA;
+  color: #FFD267;
+  cursor: default;
+}
+
+/* Cap "SUDAH DIBANGUN" di pojok kartu. */
+#jejak-papan-panel .kp-cap {
+  position: absolute;
+  right: -46px;
+  top: 22px;
+  width: 190px;
+  padding: 5px 0;
+  background: #1E37BA;
+  border-top: 3px solid #161C29;
+  border-bottom: 3px solid #161C29;
+  color: #FFD267;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  transform: rotate(38deg);
+  display: none;
+}
+
+#jejak-papan-panel .kp-kartu.kp-sudah .kp-cap {
+  display: block;
+}
+
+/* ---- kaki panel ---- */
+
+#jejak-papan-panel .kp-bawah {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 28px 22px;
+}
+
+#jejak-papan-panel .kp-catatan {
+  font-size: 16px;
+  color: #454858;
+}
+
+#jejak-papan-panel .kp-catatan b {
+  color: #D9243C;
+}
+
+#jejak-papan-panel .kp-tutup {
+  margin-left: auto;
+  padding: 12px 30px;
+  border: 4px solid #161C29;
+  border-radius: 8px;
+  background: #FFFCF2;
+  color: #161C29;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(22, 28, 41, 0.28);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+#jejak-papan-panel .kp-tutup:hover {
+  background: #FFD267;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(22, 28, 41, 0.28);
+}
+
+#jejak-papan-panel .kp-tutup:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(22, 28, 41, 0.28);
+}
+
+/* Pesan singkat setelah membangun. Diletakkan di bawah kotak panel, bukan di
+   dalamnya, supaya tidak menutupi harga dan tombol kartu. */
+#jejak-papan-panel .kp-pesan {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 22px);
+  transform: translate(-50%, -10px);
+  padding: 13px 26px;
+  background: #161C29;
+  border: 4px solid #FFD267;
+  border-radius: 10px;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  white-space: nowrap;
+}
+
+#jejak-papan-panel .kp-pesan.kp-tampil {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

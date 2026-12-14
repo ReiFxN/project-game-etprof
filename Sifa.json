@@ -1,0 +1,482 @@
+[
+	{
+		"title": "Sifa_Intro",
+		"tags": "",
+		"body": "<<Senang>>\nHalo, Lagi nyari siapa?\n[[Ga nyari siapa siapa.|ganyari]]\n[[Kamu.|kamu]]\n[[Saya lewat doang.|lewat]]",
+		"position": {
+			"x": 437,
+			"y": 251
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ganyari",
+		"tags": "",
+		"body": "<<Ragu>> \nEhh... Tapi kamu mondar mandir gitu, serem loh.\nLagian gamungkin orang kayak kamu bakal mondar mandir tanpa alasan.\n<<Kaget>> \n...\n<<Senang>>\nKamu segan ngobrol sama saya ya? jadi nyari dokter lain yang bisa diajak ngobrol?\n[[ answer: |dokterlain]]",
+		"position": {
+			"x": 62,
+			"y": -62
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kamu",
+		"tags": "",
+		"body": "<<Kaget>> \nSaya?\n...\n<<Ragu>>\nKenapa, ya?\nKamu salah satu keluarga pasien saya kah?\n[[...Bukan sih. Tapi saya pengen tau kondisi di Rumah Sakit gimana.|bukan]]\n[[Saya yang pasien.|pasien]]",
+		"position": {
+			"x": 412,
+			"y": -63
+		},
+		"colorID": 0
+	},
+	{
+		"title": "lewat",
+		"tags": "",
+		"body": "<<Ragu>>\nLewat sama mondar mandir beda tau.\nSaya sih ngeliatnya kamu tadi mondar mandir.\n...\n<<Senang>>\nKamu segan ngobrol sama saya ya? jadi nyari dokter lain yang bisa diajak ngobrol?\n[[ answer: |dokterlain]]",
+		"position": {
+			"x": 780,
+			"y": -51
+		},
+		"colorID": 0
+	},
+	{
+		"title": "dokterlain",
+		"tags": "",
+		"body": "<<Senang>>\nKalau kamu mau nyari dokter yang lain, semuanya lagi sibuk.\nSaya aja baru bisa istirahat sekarang.\nKamu tau, belakangan jumlah pasien naik drastis.\nGejalanya kebanyakan demam tinggi, terus sebagian ada yang diikuti oleh diare dan penyakit pernafasan.\n[[Apa ini ada hubungannya sama \"Main HP terus\"?|HP]]\n[[Apa ini ada hubungannya sama cuaca dan iklim?|iklim]]",
+		"position": {
+			"x": 424,
+			"y": -365
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bukan",
+		"tags": "",
+		"body": "<<Kaget>>\nEh? Buat apa??\nDi dalam rumah sakit ya isinya orang sakit.\n<<Ragu>>\nKamu ekspek bakal ada apa di dalam?\n[[Apa ini ada hubungannya sama \"Main HP terus\"?|HP]]\n[[Apa ini ada hubungannya sama cuaca dan iklim?|iklim]]",
+		"position": {
+			"x": 44,
+			"y": -368
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pasien",
+		"tags": "",
+		"body": "<<Kaget>>\n...\n<<Ragu>>\n...Keliatan sih.\nTapi kalau kamu benar benar butuh pertolongan medis, kamu tinggal ke rumah sakit aja.\nPenyakit bakal terus ada tanpa kenal musim.\nWalau musim yang kita lalui sekarang malah bikin banyak orang sakit.\n[[Apakah itu faktor cuaca???|cuaca]]\n[[OOHH She's gonna say it, say the word please|word]]",
+		"position": {
+			"x": 749,
+			"y": -398
+		},
+		"colorID": 0
+	},
+	{
+		"title": "iklim",
+		"tags": "",
+		"body": "<<Senang>>\nBisa jadi.\nLagipula, Sumber penyakit gabisa di justified hanya dari satu sebab aja.\nCuaca yang tidak menentu membuat perkembangan bibit penyakit jadi semakin cepat.\nKatakanlah penyakit penyakit seperti demam berdarah, yang berasal dari nyamuk di genangan hujan.\nAtau sesimpel lingkungan basah dan lembab tempat berkembang biaknya jamur dan bakteri.\nTapi tentu jika orang orang bisa membiasakan pola hidup sehat, hal hal semacam itu bisa dihindari.\n[[Serius? Solusi dari seorang dokter cuman adaptasi sama cuaca?|adaptasi]]\n[[Udah sebanyak itu mah cuacanya yang salah, bukan pola hidup orang orang.|pola]]",
+		"position": {
+			"x": 577,
+			"y": -652
+		},
+		"colorID": 0
+	},
+	{
+		"title": "HP",
+		"tags": "",
+		"body": "<<Ragu>> \nMmm... Hard to say sih.\n<<Biasa>> \nKendati gaada hubungan secara langsung terkait penggunaan HP berlebihan yang mengganggu sistem imunitas tubuh.\n...tapi aktivitas yang bikin kita terlalu lama duduk, jarang minum, dan kurang kena udara segar, itu semua bisa bikin daya tahan tubuh pelan-pelan turun.\n<<Ragu>> \nLagipula sumber penyakit ga sesederhana bisa dijelaskan hanya dari satu sebab saja.\nMungkin saja imunitas tubuh turun akibat terlalu banyak bermalas malasan, lalu ada faktor eksternal yang membuat penyebaran bibit penyakit lebih mudah lagi.\n[[Apakah itu faktor cuaca???|cuaca]]\n[[OOHH She's gonna say it, say the word please|word]]",
+		"position": {
+			"x": 242,
+			"y": -624
+		},
+		"colorID": 0
+	},
+	{
+		"title": "cuaca",
+		"tags": "",
+		"body": "<<Ragu>>\nBisa jadi.\nAtau lebih tepatnya, pola cuaca yang berubah dan makin nggak bisa diprediksi.\n\n<<Biasa>>\nMusim hujan yang nggak konsisten bikin air tergenang di tempat yang seharusnya kering.\nUdara lembab bikin jamur dan bakteri berkembang dengan baik.\nPanas ekstrem bikin tubuh cepat dehidrasi, gampang drop.\n<<Ragu>>\nDan itu semua... bukan cuma faktor lingkungan. Itu pola.\nPola besar yang terus bergerak, selalu mereka yang jadi sumber masalah akhir akhir ini.\nTapi tentu jika orang orang bisa membiasakan pola hidup sehat, hal hal semacam itu bisa dihindari.\n[[Serius? Solusi dari seorang dokter cuman adaptasi sama cuaca?|adaptasi]]\n[[Udah sebanyak itu mah cuacanya yang salah, bukan pola hidup orang orang.|pola]]",
+		"position": {
+			"x": 41,
+			"y": -893
+		},
+		"colorID": 0
+	},
+	{
+		"title": "word",
+		"tags": "",
+		"body": "<<Kaget>>\n...Hah? Kata apa?\n<<Ragu>>\nKalau kamu maksud—itu...\n“Perubahan iklim”?\n<<Kaget>>\nKenapa kamu antusias ke istilah kayak begitu?\n<<Senang>> \nSejujurnya, Agak awkward buat adressing perubahan iklim seperti itu.\nKarena saya bukan peneliti, bukan akademisi.\nKayak gaada hak aja buat melibatkan perkara alamiah ke ranah medis.\n<<Ragu>>\nTapi saya lihat dampaknya. Semakin rendah dan lembab cuaca disini...\nSemakin tinggi suhu tubuh pasien.\nTapi tentu jika orang orang bisa membiasakan pola hidup sehat, hal hal semacam itu bisa dihindari.\nAdaptasi sama cuaca itu penting loh.\n[[Serius? Solusi dari seorang dokter cuman adaptasi sama cuaca?|adaptasi]]\n[[Udah sebanyak itu mah cuacanya yang salah, bukan pola hidup orang orang.|pola]]",
+		"position": {
+			"x": 336,
+			"y": -881
+		},
+		"colorID": 0
+	},
+	{
+		"title": "adaptasi",
+		"tags": "",
+		"body": "<<Marah>>\n...Kamu kira saya nggak kesel?\n<<Marah>>\nSaya tahu penyebabnya bukan cuma pola hidup. Saya tahu masalahnya jauh lebih besar.\nTapi apa kamu pernah ada di ruangan 4x4 meter isinya lima pasien anak-anak, semuanya sesak napas, dan kamu harus pilih mana yang dikasih oksigen duluan?\n...\n<<Ragu>>\nKita gabisa nunggu terus terusan buat perubahan itu datang...\n[[Ngapain nunggu kalau kita bisa bawa perubahan itu sendiri.|Sifafinis]]\n[[Defeatist, gampang nyerah.|perrr]]",
+		"position": {
+			"x": 702,
+			"y": -925
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pola",
+		"tags": "",
+		"body": "<<Marah>> \nTerus kita bisa apa soal cuaca?\n<<Ragu>> \nKalau ada yang sakit kita ga mikir hal lain selain gimana biar sembuh.\nSecepat mungkin, setepat mungkin.\nBukan karena saya nggak peduli.\nTapi karena saya udah lihat terlalu banyak yang telat dibantu...\nGara-gara kita kebanyakan debat, kelamaan nyalahin sistem.\n<<Biasa>> \nKita gabisa terus terusan nunggu perubahan yang entah kapan datangnya.\nSebuah hal yang salah jika tenaga medis banyak nunggunya.\n[[Ngapain nunggu kalau kita bisa bawa perubahan itu sendiri.|Sifafinis]]\n[[Defeatist, gampang nyerah.|perrr]]",
+		"position": {
+			"x": 931,
+			"y": -813
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifafinis",
+		"tags": "",
+		"body": "...Kamu serius, ya.\n<<Ragu>>\nSaya nggak pernah mikir... bakal ada yang datang buat ngomong kayak gitu.\n<<Biasa>>\nSaya bukannya nggak mau berubah. Saya cuma... capek berharap.\nUdah terlalu sering lihat orang baik nggak sempat selamat.\n<<Senang>>\nTapi kalau kamu punya cara lain...\nSaya mau denger.\nDatang aja kapanpun kamu bisa, saya akan dengerin kamu kapanpun saya senggang.\n[[Answer:Finish|Finish]]",
+		"position": {
+			"x": 981,
+			"y": -1101
+		},
+		"colorID": 0
+	},
+	{
+		"title": "perrr",
+		"tags": "",
+		"body": "<<Marah>> \nGaslighting banget astaga.\nSaya nggak nyerah. Saya bertahan. Itu beda!\n<<Ragu>> \n...\nTapi kamu boleh coba yakinin saya...\nKalau kamu punya cara lain yang bisa bantu orang-orang ini lebih dari sekadar bertahan.\n<<Marah>>\nSaya tunggu kamu.\nKalau kamu bener-bener punya sesuatu buat disampaikan...\n...saya mau denger.\n[[Answer:Finish|Finish]]",
+		"position": {
+			"x": 1257,
+			"y": -1093
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Finish",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Sifa Irawati[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Sifa untuk mengomunikasikan isu terkait [color=#ac0b0b]Penyebaran Bibit Penyakit[/color]!",
+		"position": {
+			"x": 1021,
+			"y": -1371
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_1",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nKamu sudah sarapan?\nKendati kebanyakan orang berpikir sarapan di pagi hari bisa menurunkan fokus, tapi kenyataannya, tubuh butuh energi buat beraktivitas.\nJangan sampai ketika sibuk mengurus kepentingan orang lain, kamu melupakan diri kamu sendiri.\n[[konfront|konfront]]",
+		"position": {
+			"x": 1516,
+			"y": -529
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Sifa sekarang! Ayo habiskan waktu dengan Sifa, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1636,
+			"y": -749
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_2",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat pagi.\nApakah kamu tidur nyenyak semalam?\nTau ga kalau kualitas tidur itu bukan dari durasi tidur, tapi dari jam tidur dimulai.\n<<Ragu>> \nBanyak yang beranggapan tidur 8 jam itu baik, tapi mereka mulai tidur jam 2 atau jam 3 pagi.\n<<Ragu>> \nAlhasil ketika bangun, matahari sudah tinggi.\n<<Senang>> \nJadi, kalau tidak ada kesibukan yang benar benar berarti, hindari begadang, ya!\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1520,
+			"y": -317
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_3",
+		"tags": "",
+		"body": "<<Ragu>>\nHmmm...\nPagi ini udaranya agak lembab.\nKetika kelembaban udara lebih tinggi, paru paru akan bekerja lebih keras mengambil oksigen.\nIni bisa menyebabkan sesak napas bagi sebagian orang.\nKamu tetap jaga kesehatan dan terhidrasi dengan baik, ya!\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1517,
+			"y": -104
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_4",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nAku bawa Teh Jahe nih. Kamu mau?\nTeh Jahe itu bagus buat cuaca dingin seperti di Batusangkar.\nKarena jahe itu sendiri memberi kehangatan dan membantu melegakan pernapasan.\nTapi buat aku pribadi, Jahe lebih ke wake-up-calls agar mata bener bener melek sih.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 1508,
+			"y": 108
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_5",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nKamu terlihat lelah. Kamu okay?\nSemuanya lancar kah?\n[[Santai ae.|ahay]]\n[[Santay dan terbantay.|ahay]]",
+		"position": {
+			"x": 1506,
+			"y": 320
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ahay",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nJangan memaksakan diri sih.\nAtau kamu pengen sakit ya? \nJangan sakit, Pemerintah kan ga ngesupport bidang kesehatan.\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 1177,
+			"y": 187
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_6",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nApa rencana kamu buat hari ini?\nKalau masih belum tau, kamu bisa pelan pelan nyari tau sambil menikmati pagi.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1499,
+			"y": 541
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_1_7",
+		"tags": "",
+		"body": "<<Ragu>> \n...\n<<Ragu>>\n...\n...\nCuaca hari ini agak parah ya?\n...\nApakah akan terjadi sesuatu dalam waktu dekat?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1498,
+			"y": 763
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_1",
+		"tags": "",
+		"body": "<<Senang>> \nSiang, Kevin....\n<<Ragu>> \nMaaf, aku lagi butuh sedikit waktu sendiri. \nTadi pagi cukup padat. \nKalau nggak keberatan, kita ngobrolnya nanti aja, ya?\nSore atau Malam nanti.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1750,
+			"y": -529
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_2",
+		"tags": "",
+		"body": "<<Senang>> \nHai, Siang Kevin.\nAku baru selesai shift. \n<<Ragu>>\nRasanya kepalaku agak berat...\nKayaknya kita ngobrolnya nantian aja, ya!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1746,
+			"y": -320
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_3",
+		"tags": "",
+		"body": "<<Ragu>>\nWah, Maaf Kevin... \nAku lagi nulis laporan. \nKalau sampai lupa input data pasien, bisa bahaya.\n<<Senang>> \nKalau kamu mau ngobrol, nanti aja, ya?\nMungkin sore atau malam nanti.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1743,
+			"y": -102
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_4",
+		"tags": "",
+		"body": "<<Senang>> \nHalo, Kevin.\nKamu baik banget sampai repot repot nyamperin. \n<<Ragu>> \nTapi siang ini aku benar-benar butuh rehat.\nBiar gak tumbang sore nanti.\nKayaknya kita ngobrolnya nantian aja, ya!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1751,
+			"y": 112
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_5",
+		"tags": "",
+		"body": "<<Senang>> \nHalo, Kevin.\nAku baru keluar dari IGD. \n<<Ragu>> \nTanganku masih agak gemetar.\nAku harus nenangin diri dulu.\nKayaknya kita ngobrolnya nantian aja, ya!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1795,
+			"y": 329
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_6",
+		"tags": "",
+		"body": "<<Ragu>> \nHai, maaf banget aku lagi buru buru. \nAku masih jaga di ruang periksa. \nAda pasien yang belum stabil.\nMaaf banget,ya. Aku nggak bisa ngobrol sekarang.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1740,
+			"y": 547
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_2_7",
+		"tags": "",
+		"body": "<<Kaget>>\n...\n...\n<<Ragu>>\n...\nKepalaku berdengung dari tadi. \n...\nMaaf... Aku mau cari tempat sepi dulu sebentar.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1731,
+			"y": 766
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_1",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat sore, Kevin.\nKalau aja kita hidup dengan cuaca yang normal, sore ini akan menyajikan langit jingga yang indah.\n...\nApa yang kamu lakukan sore ini, Kevin?\n[[Answer:konfront|konfront]]",
+		"position": {
+			"x": 1971,
+			"y": -536
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_2",
+		"tags": "",
+		"body": "<<Senang>> \nSetiap pagi biasanya aku melihat Kavi disini.\nAku dan Kavi sudah berteman sejak SMP, dia benar benar maniak tumbuhan.\nPernah beberapa kali Kavi bercerita tentang analoginya tentang tumbuhan herbal.\nMenurutnya, Manusia juga butuh cahaya matahari untuk tumbuh sehat.\nMakanya di pagi hari kadang kamu akan menemui dia disini.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1963,
+			"y": -321
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_3",
+		"tags": "",
+		"body": "<<Senang>> \nHai, Kevin!\nKamu udah istirahat? Atau masih muter ke mana-mana?\nJangan maksain diri ya.\nKalau tubuh kamu sudah lelah, lebih baik istirahat lebih awal.\nDi musim yang tidak menentu ini, hanya kita yang tau kondisi diri sendiri.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1964,
+			"y": -96
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_4",
+		"tags": "",
+		"body": "<<Senang>> \nHalo, Kevin!\nSore ini tidak seramai pagi dan siang tadi.\nHanya ada beberapa pasien rawat jalan yang kontrol rutin.\nBeberapa dari mereka juga sudah menunjukkan perubahan positif.\nSangat melegakan jika semuanya berjalan dengan baik.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1966,
+			"y": 118
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_5",
+		"tags": "",
+		"body": "<<Senang>> \nSelamat sore... \nKamu kelihatan lebih tenang dari tadi pagi.\nKamu habis melalui sesuatu yang luar biasa kah?\nAtau kamu memang terlihat tenang setiap saat?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2006,
+			"y": 334
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_6",
+		"tags": "",
+		"body": "<<Senang>> \nAku tinggal di Pagaruyung.\nDalam perjalanan menuju rumah sakit biasanya aku bertemu Bara.\nKalau kamu ga kenal Bara, dia pemuda yang cukup perhatian kepada sekitarnya.\nTerlebih karena dia juga seorang pemadam kebakaran.\nKadang aku takjub bagaimana orang orang seperti mereka tetap bersikap tenang ditengah api yang berkecamuk.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1955,
+			"y": 548
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_3_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\n...\nHari ini sepertinya tidak terlihat baik...\n...\nJaga dirimu, Kevin!\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1951,
+			"y": 764
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_1",
+		"tags": "",
+		"body": "Halo.\nMalam ini sunyi, ya? \nKadang aku suka suasana kayak gini.\nBikin aku bisa denger degup jantung sendiri, tanpa perlu stetoskop.\nWalaupun ujung ujungnya aku bakal panik karena detak jantungku naik tiba tiba.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2193,
+			"y": -540
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_2",
+		"tags": "",
+		"body": "Aku barusan selesai ngecek pasien. \nSekarang waktunya nenangin pikiran sendiri.\nKamu juga jangan lupa istirahat, ya.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2189,
+			"y": -315
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_3",
+		"tags": "",
+		"body": "<<Senang>> \nLangit malam ini jernih. \nAku bisa lihat satu bintang jatuh barusan.\nKalau boleh minta, aku cuma pengen semua orang diberikan kesehatan sepanjang masa.\n...\n...\n<<Ragu>> \n...\nKalau gitu nanti kerjaan aku ngapain dong?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2189,
+			"y": -93
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_5",
+		"tags": "",
+		"body": "<<Senang>> \nDalam perjalanan pulang aku sering berpapasan dengan Disti.\nAnak itu maniak berita banget.\nDia sering mampir ke rumah sakit buat nanya ini itu, buat masuk berita, katanya.\nTapi sepertinya belum ada satupun yang kulihat terlampir di koran lokal...\n...\n...\nSebenarnya dia kerja di koran mana? atau media mana?\n[[Sejujurnya, Artikel dia kena tolak terus.|tolak]]\n[[Jangan jangan dia jual data ke china.|china]]",
+		"position": {
+			"x": 2229,
+			"y": 340
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_4",
+		"tags": "",
+		"body": "<<Senang>> \nHari ini lumayan panjang, ya? \nTapi kamu masih di sini keluyuran.\n...\nKamu mau ngobrol?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2205,
+			"y": 129
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_6",
+		"tags": "",
+		"body": "<<Senang>> \nMalam, Kevin.\nAku suka malam karena malam memberikan ketenangan.\nMemungkinkan Recovery total tanpa ada gangguan dari mana pun.\nMakanya di berbagai rumah sakit diusahakan wilayah kedap suara agar para pasien dapat beristirahat dengan baik.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2181,
+			"y": 555
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Sifa_4_7",
+		"tags": "",
+		"body": "<<Kaget>> \n...\n...\n<<Ragu>>\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2178,
+			"y": 777
+		},
+		"colorID": 0
+	},
+	{
+		"title": "tolak",
+		"tags": "",
+		"body": "<<Ragu>>\nKasihan banget....\n<<Senang>>\nTapi dia keras kepala banget.\nKayaknya gaakan nyerah segampang itu dia.\nBuktinya hari demi hari dia masih keliatan keliling nyari berita.\n...\nDoaku yang terbaik deh buat Disti.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2466,
+			"y": -81
+		},
+		"colorID": 0
+	},
+	{
+		"title": "china",
+		"tags": "",
+		"body": "<<Marah>>\nHuss!\nDisti bukan tipe orang yang begitu ya!\nLagian dia bakal kenal orang cina darimana?\n<<Senang>>\nPalingan ada satu dan lain hal yang bikin beritanya ga jadi terbit.\nKarena sejujurnya dia paling ahli nyari detail detail kecil.\nAku sih gatau cara kerja jurnalistik, tapi menurutku dia terlalu detail aja.\nYa... Doaku yang terbaik buat Disti.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 2735,
+			"y": 185
+		},
+		"colorID": 0
+	}
+]

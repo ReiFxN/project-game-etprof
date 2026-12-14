@@ -1,0 +1,1144 @@
+/* ==========================================================================
+   GALAGAK — DEBAT KONFRONTASI
+   Ace Attorney-style debate overlay. Semua class berawalan "gd-" agar tidak
+   bertabrakan dengan UI GDevelop.
+   ========================================================================== */
+
+@font-face {
+  font-family: "GD Franchise";
+  src: url("Franchise-Free-Bold.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "GD Lugati";
+  src: url("Lugati%20RGLR.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "GD Pilsen";
+  src: url("PilsenPlakat.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "GD Gomarice";
+  src: url("gomarice_no_continue.ttf") format("truetype");
+  font-display: swap;
+}
+
+#galagak-debate {
+  --u: min(1vw, 1.777778vh);
+  --paper: #f7ecdf;
+  --paper-2: #efe0cf;
+  --ink: #120f0d;
+  --red: #c62828;
+  --red-dark: #7f1414;
+  --blue: #2246c8;
+  --blue-dark: #12236b;
+  --green: #1c7a4a;
+  --yellow: #f1c40f;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  color: var(--ink);
+  font-family: "GD Lugati", "Trebuchet MS", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  contain: layout style;
+}
+#galagak-debate.gd-on {
+  display: flex;
+}
+#galagak-debate *,
+#galagak-debate *::before,
+#galagak-debate *::after {
+  box-sizing: border-box;
+}
+#galagak-debate img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.gd-frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  overflow: hidden;
+  background: #0d0b0a;
+  isolation: isolate;
+}
+
+/* --------------------------------------------------------------- stage --- */
+.gd-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.gd-bg,
+.gd-gala,
+.gd-opponent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.gd-bg {
+  z-index: 1;
+  filter: saturate(0.9) contrast(1.02);
+  transform: scale(1.015);
+  animation: gd-bg-breathe 14s ease-in-out infinite alternate;
+}
+.gd-gala {
+  z-index: 3;
+  object-position: left bottom;
+  transform: translateX(-1.4%) translateY(1.2%);
+  filter: drop-shadow(calc(var(--u) * 0.5) calc(var(--u) * 0.7) 0 rgba(0, 0, 0, 0.25));
+}
+.gd-opponent {
+  z-index: 4;
+  object-position: right bottom;
+  transform: translateX(1.2%) translateY(0.6%);
+  filter: drop-shadow(calc(var(--u) * 0.7) calc(var(--u) * 0.9) calc(var(--u) * 0.2) rgba(0, 0, 0, 0.35));
+  animation: gd-opponent-bob 5.6s ease-in-out infinite alternate;
+}
+.gd-opponent.gd-react-happy {
+  animation: gd-opponent-happy 500ms ease-out 1;
+}
+.gd-opponent.gd-react-angry {
+  animation: gd-opponent-angry 420ms ease-in-out 1;
+}
+.gd-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 8, 7, 0.38) 0%, rgba(10, 8, 7, 0) 22%, rgba(10, 8, 7, 0) 55%, rgba(10, 8, 7, 0.72) 100%),
+    radial-gradient(120% 90% at 50% 40%, rgba(255, 240, 220, 0.03) 0%, rgba(0, 0, 0, 0.38) 100%);
+}
+.gd-paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(rgba(20, 16, 14, 0.55) 0.7px, transparent 0.8px),
+    radial-gradient(rgba(255, 255, 255, 0.6) 0.7px, transparent 0.8px);
+  background-position: 0 0, calc(var(--u) * 0.8) calc(var(--u) * 0.8);
+  background-size: calc(var(--u) * 1.6) calc(var(--u) * 1.6), calc(var(--u) * 1.6) calc(var(--u) * 1.6);
+}
+
+.gd-location,
+.gd-babak {
+  position: absolute;
+  z-index: 8;
+  top: calc(var(--u) * 9.2);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1.15);
+  border: calc(var(--u) * 0.2) solid var(--ink);
+  background: var(--paper);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.1);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: calc(var(--u) * 0.35) calc(var(--u) * 0.35) 0 var(--ink);
+  transform: rotate(-1.5deg);
+}
+.gd-location {
+  left: calc(var(--u) * 4);
+}
+.gd-babak {
+  left: auto;
+  right: calc(var(--u) * 4);
+  background: var(--red);
+  color: #fff;
+  transform: rotate(1.5deg);
+}
+
+/* ----------------------------------------------------------------- hud --- */
+.gd-hud {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--u) * 7.4);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+  padding: 0 calc(var(--u) * 4);
+  background: linear-gradient(180deg, #0d0b0a 0%, #171311 100%);
+  border-bottom: calc(var(--u) * 0.32) solid var(--red);
+  box-shadow: 0 calc(var(--u) * 0.5) calc(var(--u) * 1.2) rgba(0, 0, 0, 0.45);
+}
+.gd-brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.7);
+  min-width: calc(var(--u) * 27);
+  color: #fff;
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 2.05);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gd-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--u) * 2.7);
+  height: calc(var(--u) * 2.7);
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.9);
+  transform: rotate(-7deg);
+  box-shadow: 0 0 0 calc(var(--u) * 0.2) #fff;
+}
+.gd-brand small {
+  display: block;
+  margin-top: calc(var(--u) * 0.15);
+  color: #d8c9b8;
+  font-family: "GD Lugati", sans-serif;
+  font-size: calc(var(--u) * 0.86);
+  letter-spacing: 0.18em;
+}
+.gd-hud-spacer {
+  flex: 1;
+}
+.gd-meter {
+  position: relative;
+  width: calc(var(--u) * 20.5);
+  min-width: calc(var(--u) * 15);
+}
+.gd-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(var(--u) * 0.6);
+  margin-bottom: calc(var(--u) * 0.25);
+  color: #f3e7d8;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.95);
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+.gd-meter-label b {
+  font-family: "GD Gomarice", monospace;
+  font-size: calc(var(--u) * 1.25);
+  font-weight: normal;
+  letter-spacing: 0;
+}
+.gd-meter-track {
+  position: relative;
+  height: calc(var(--u) * 1.45);
+  overflow: hidden;
+  border: calc(var(--u) * 0.18) solid #f3e7d8;
+  background: #2a2420;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.15) rgba(0, 0, 0, 0.5);
+}
+.gd-meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20%;
+  background: var(--blue);
+  transition: width 60ms linear, background 200ms linear;
+}
+.gd-meter-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 calc(var(--u) * 0.35), transparent calc(var(--u) * 0.35) calc(var(--u) * 0.7));
+}
+.gd-meter.gd-care .gd-meter-fill {
+  background: var(--green);
+}
+.gd-meter.gd-danger .gd-meter-fill {
+  background: var(--red);
+}
+.gd-pressure {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.4);
+  min-width: calc(var(--u) * 8.5);
+  padding: calc(var(--u) * 0.42) calc(var(--u) * 0.7);
+  border: calc(var(--u) * 0.18) solid #f3e7d8;
+  background: rgba(198, 40, 40, 0.12);
+  color: #ffb3a7;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.95);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gd-pressure .gd-pips {
+  display: flex;
+  gap: calc(var(--u) * 0.28);
+}
+.gd-pressure .gd-pip {
+  width: calc(var(--u) * 0.85);
+  height: calc(var(--u) * 0.85);
+  border: calc(var(--u) * 0.12) solid currentColor;
+  transform: rotate(45deg);
+}
+.gd-pressure .gd-pip.gd-pip-on {
+  background: var(--red);
+  border-color: #ffd9d3;
+  box-shadow: 0 0 0 calc(var(--u) * 0.12) rgba(198, 40, 40, 0.35);
+}
+.gd-mute {
+  width: calc(var(--u) * 2.6);
+  height: calc(var(--u) * 2.6);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: calc(var(--u) * 0.18) solid #f3e7d8;
+  background: transparent;
+  color: #f3e7d8;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.1);
+  cursor: pointer;
+}
+.gd-mute:hover {
+  background: #f3e7d8;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ dialogue --- */
+.gd-dialogue-wrap {
+  position: absolute;
+  z-index: 22;
+  left: calc(var(--u) * 4);
+  right: calc(var(--u) * 4);
+  bottom: calc(var(--u) * 4);
+  min-height: calc(var(--u) * 19);
+  padding: calc(var(--u) * 2.15) calc(var(--u) * 2.8) calc(var(--u) * 2);
+  border: calc(var(--u) * 0.34) solid var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 35%),
+    var(--paper);
+  box-shadow:
+    calc(var(--u) * 0.7) calc(var(--u) * 0.7) 0 var(--ink),
+    inset 0 0 0 calc(var(--u) * 0.16) rgba(255, 255, 255, 0.6);
+  transform: rotate(-0.25deg);
+}
+.gd-dialogue-wrap.gd-hidden {
+  display: none;
+}
+.gd-dialogue-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--u) * -0.65) calc(var(--u) * 0.5) calc(var(--u) * 0.65) calc(var(--u) * -0.5);
+  border: calc(var(--u) * 0.18) solid var(--red);
+  transform: rotate(0.8deg);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.gd-speaker {
+  position: absolute;
+  left: calc(var(--u) * 2.2);
+  top: calc(var(--u) * -2.1);
+  min-width: calc(var(--u) * 19);
+  max-width: calc(var(--u) * 48);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1.2);
+  border: calc(var(--u) * 0.22) solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.25);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: rotate(-1deg);
+  box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 var(--red);
+}
+.gd-dialogue {
+  min-height: calc(var(--u) * 11.2);
+  color: var(--ink);
+  font-size: calc(var(--u) * 1.72);
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.gd-dialogue .gd-em {
+  color: var(--red-dark);
+  font-weight: bold;
+}
+.gd-dialogue .gd-type-caret {
+  display: inline-block;
+  width: calc(var(--u) * 0.6);
+  height: calc(var(--u) * 1.5);
+  margin-left: calc(var(--u) * 0.15);
+  background: var(--red);
+  vertical-align: -0.2em;
+  animation: gd-blink 0.8s steps(2, end) infinite;
+}
+.gd-prompt {
+  position: absolute;
+  right: calc(var(--u) * 2.2);
+  bottom: calc(var(--u) * 1.15);
+  color: var(--red-dark);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.9);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 0.3));
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.gd-prompt.gd-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gd-prompt::after {
+  content: "▼";
+  display: inline-block;
+  margin-left: calc(var(--u) * 0.4);
+  animation: gd-nudge 0.9s ease-in-out infinite alternate;
+}
+.gd-argumen-strip {
+  position: absolute;
+  z-index: 21;
+  left: calc(var(--u) * 8);
+  right: calc(var(--u) * 8);
+  bottom: calc(var(--u) * 26.4);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1.1);
+  border-left: calc(var(--u) * 0.35) solid var(--red);
+  background: rgba(20, 16, 14, 0.82);
+  color: #f4e8d8;
+  font-size: calc(var(--u) * 1.08);
+  font-style: italic;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 0.4));
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+.gd-argumen-strip.gd-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gd-argumen-strip b {
+  color: #ffb3a7;
+  font-style: normal;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.9);
+  letter-spacing: 0.1em;
+  margin-right: calc(var(--u) * 0.6);
+}
+
+/* -------------------------------------------------------------- choices --- */
+.gd-choices {
+  position: absolute;
+  z-index: 26;
+  left: calc(var(--u) * 4);
+  right: calc(var(--u) * 4);
+  bottom: calc(var(--u) * 4);
+  min-height: calc(var(--u) * 19);
+  display: none;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.7);
+  padding: calc(var(--u) * 1.55) calc(var(--u) * 1.8);
+  border: calc(var(--u) * 0.34) solid var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 35%),
+    var(--paper);
+  box-shadow:
+    calc(var(--u) * 0.7) calc(var(--u) * 0.7) 0 var(--ink),
+    inset 0 0 0 calc(var(--u) * 0.16) rgba(255, 255, 255, 0.6);
+}
+.gd-choices.gd-show {
+  display: flex;
+}
+.gd-choices-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 1);
+  margin-bottom: calc(var(--u) * 0.25);
+  color: var(--red-dark);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.95);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gd-tekan {
+  padding: calc(var(--u) * 0.38) calc(var(--u) * 0.9);
+  border: calc(var(--u) * 0.18) solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.86);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: calc(var(--u) * 0.22) calc(var(--u) * 0.22) 0 var(--red);
+  transition: transform 100ms ease, box-shadow 100ms ease, opacity 150ms ease;
+}
+.gd-tekan:hover:not(:disabled) {
+  transform: translate(-2%, -2%);
+  box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 var(--red);
+}
+.gd-tekan:active:not(:disabled) {
+  transform: translate(1%, 1%);
+  box-shadow: calc(var(--u) * 0.12) calc(var(--u) * 0.12) 0 var(--red);
+}
+.gd-tekan:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.gd-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 3.1) 1fr;
+  align-items: center;
+  gap: calc(var(--u) * 0.85);
+  width: 100%;
+  min-height: calc(var(--u) * 3.55);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1.0);
+  border: calc(var(--u) * 0.2) solid var(--ink);
+  background: #fff8ee;
+  color: var(--ink);
+  font-family: "GD Lugati", sans-serif;
+  font-size: calc(var(--u) * 1.28);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: calc(var(--u) * 0.28) calc(var(--u) * 0.28) 0 rgba(18, 15, 13, 0.85);
+  transition: transform 110ms ease, background 120ms ease, box-shadow 110ms ease, opacity 150ms ease;
+}
+.gd-choice:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translate(-0.35%, -3%);
+  box-shadow: calc(var(--u) * 0.45) calc(var(--u) * 0.45) 0 var(--red);
+}
+.gd-choice:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: calc(var(--u) * 0.12) calc(var(--u) * 0.12) 0 var(--ink);
+}
+.gd-choice:disabled {
+  cursor: default;
+}
+.gd-choice .gd-choice-num {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 2.5);
+  height: calc(var(--u) * 2.5);
+  border: calc(var(--u) * 0.18) solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.15);
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+.gd-choice.gd-hinted {
+  background: #fff4cf;
+  outline: calc(var(--u) * 0.18) dashed var(--red);
+  outline-offset: calc(var(--u) * 0.18);
+}
+.gd-choice.gd-hinted::after {
+  content: "PETUNJUK";
+  position: absolute;
+  top: calc(var(--u) * -0.55);
+  right: calc(var(--u) * 0.8);
+  padding: calc(var(--u) * 0.15) calc(var(--u) * 0.45);
+  background: var(--red);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.6);
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+.gd-choice.gd-picked {
+  background: #fff2b8;
+  transform: scale(0.985);
+  box-shadow: calc(var(--u) * 0.1) calc(var(--u) * 0.1) 0 var(--ink);
+}
+.gd-choice.gd-dim {
+  opacity: 0.32;
+}
+.gd-hint {
+  display: none;
+  margin-top: calc(var(--u) * 0.1);
+  padding: calc(var(--u) * 0.38) calc(var(--u) * 0.8);
+  border-left: calc(var(--u) * 0.28) solid var(--red);
+  background: rgba(198, 40, 40, 0.08);
+  color: var(--red-dark);
+  font-size: calc(var(--u) * 0.98);
+  font-style: italic;
+  line-height: 1.25;
+}
+.gd-hint.gd-show {
+  display: block;
+}
+
+/* -------------------------------------------------------------- effects --- */
+.gd-impact {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  top: 38%;
+  width: 100%;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-7deg);
+  color: var(--red);
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 10.5);
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-text-stroke: calc(var(--u) * 0.28) #fff;
+  paint-order: stroke fill;
+  text-shadow:
+    calc(var(--u) * 0.35) calc(var(--u) * 0.35) 0 var(--ink),
+    calc(var(--u) * 0.65) calc(var(--u) * 0.65) 0 rgba(198, 40, 40, 0.45);
+}
+.gd-impact.gd-impact-on {
+  animation: gd-impact-pop 900ms cubic-bezier(0.16, 1.1, 0.3, 1) both;
+}
+.gd-impact.gd-impact-soft {
+  color: #fff;
+  -webkit-text-stroke: calc(var(--u) * 0.18) var(--ink);
+  font-size: calc(var(--u) * 7.2);
+}
+.gd-impact.gd-impact-bad {
+  color: var(--red-dark);
+  font-size: calc(var(--u) * 6.4);
+}
+.gd-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.gd-flash.gd-flash-on {
+  animation: gd-flash 260ms ease-out both;
+}
+.gd-flash.gd-flash-red {
+  background: var(--red);
+}
+.gd-flash.gd-flash-blue {
+  background: var(--blue);
+}
+.gd-delta-layer {
+  position: absolute;
+  z-index: 34;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gd-delta {
+  position: absolute;
+  padding: calc(var(--u) * 0.25) calc(var(--u) * 0.55);
+  border: calc(var(--u) * 0.15) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.95);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: calc(var(--u) * 0.18) calc(var(--u) * 0.18) 0 var(--ink);
+  animation: gd-delta-float 1.15s ease-out both;
+}
+.gd-delta.gd-delta-trust {
+  color: var(--blue-dark);
+}
+.gd-delta.gd-delta-care {
+  color: var(--green);
+}
+.gd-delta.gd-delta-bad {
+  color: var(--red-dark);
+}
+
+.gd-shake {
+  animation: gd-shake 360ms ease-in-out 1;
+}
+
+/* ---------------------------------------------------------------- intro --- */
+.gd-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  overflow: hidden;
+  background: #0b0908;
+}
+.gd-intro.gd-show {
+  display: block;
+  animation: gd-fade-in 240ms ease-out both;
+}
+.gd-intro-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.38;
+  filter: grayscale(0.3) contrast(1.1) brightness(0.7);
+}
+.gd-intro-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.gd-intro-marquee {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  z-index: 3;
+  height: calc(var(--u) * 6.4);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--red);
+  border-top: calc(var(--u) * 0.22) solid #000;
+  border-bottom: calc(var(--u) * 0.22) solid #000;
+  color: #fff;
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 2.7);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 calc(var(--u) * 0.5) calc(var(--u) * 1) rgba(0, 0, 0, 0.35);
+}
+.gd-intro-marquee.gd-marquee-top {
+  top: calc(var(--u) * 8.5);
+}
+.gd-intro-marquee.gd-marquee-bottom {
+  bottom: calc(var(--u) * 7.5);
+  transform: rotate(1.2deg);
+  background: var(--ink);
+}
+.gd-marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(var(--u) * 1.8);
+  padding-left: calc(var(--u) * 1.8);
+  animation: gd-marquee 22s linear infinite;
+}
+.gd-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.8);
+}
+.gd-marquee-track span::after {
+  content: "✦";
+  color: var(--yellow);
+  font-size: 0.7em;
+}
+.gd-intro-center {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 78);
+  transform: translate(-50%, -50%) rotate(-1deg);
+  text-align: center;
+}
+.gd-intro-kicker {
+  display: inline-block;
+  margin-bottom: calc(var(--u) * 0.7);
+  padding: calc(var(--u) * 0.35) calc(var(--u) * 1.1);
+  border: calc(var(--u) * 0.18) solid #fff;
+  background: var(--ink);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.1);
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.gd-intro-title {
+  margin: 0;
+  color: #fff;
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 10.5);
+  letter-spacing: 0.01em;
+  line-height: 0.85;
+  text-transform: uppercase;
+  -webkit-text-stroke: calc(var(--u) * 0.22) var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    calc(var(--u) * 0.35) calc(var(--u) * 0.35) 0 var(--red),
+    calc(var(--u) * 0.7) calc(var(--u) * 0.7) 0 var(--ink);
+  transform: rotate(-2deg);
+}
+.gd-intro-sub {
+  margin: calc(var(--u) * 0.4) 0 calc(var(--u) * 1.2);
+  color: #ffb3a7;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.55);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.gd-intro-card {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--u) * 17);
+  gap: calc(var(--u) * 1.4);
+  align-items: center;
+  width: calc(var(--u) * 62);
+  margin: 0 auto;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.4);
+  border: calc(var(--u) * 0.24) solid var(--ink);
+  background: var(--paper);
+  text-align: left;
+  box-shadow: calc(var(--u) * 0.55) calc(var(--u) * 0.55) 0 var(--red);
+  transform: rotate(0.6deg);
+}
+.gd-intro-name {
+  color: var(--ink);
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 3.1);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.gd-intro-job {
+  margin-top: calc(var(--u) * 0.35);
+  color: var(--red-dark);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.95);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gd-intro-type {
+  display: inline-block;
+  margin-top: calc(var(--u) * 0.55);
+  padding: calc(var(--u) * 0.25) calc(var(--u) * 0.55);
+  background: var(--red);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.85);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.gd-intro-quote {
+  color: var(--ink);
+  font-size: calc(var(--u) * 1.15);
+  font-style: italic;
+  line-height: 1.35;
+}
+.gd-intro-quote::before {
+  content: "“";
+  color: var(--red);
+  font-family: "GD Franchise", sans-serif;
+  font-size: 1.5em;
+  line-height: 0;
+  vertical-align: -0.15em;
+  margin-right: 0.08em;
+}
+.gd-intro-actions {
+  margin-top: calc(var(--u) * 1.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1);
+}
+.gd-start {
+  padding: calc(var(--u) * 0.75) calc(var(--u) * 2.6);
+  border: calc(var(--u) * 0.25) solid #fff;
+  background: var(--red);
+  color: #fff;
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 2.2);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: calc(var(--u) * 0.45) calc(var(--u) * 0.45) 0 #fff;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 200ms ease, filter 200ms ease;
+}
+.gd-start:hover:not(:disabled) {
+  transform: translate(-3%, -4%) rotate(-1deg);
+  box-shadow: calc(var(--u) * 0.6) calc(var(--u) * 0.6) 0 #fff;
+  filter: brightness(1.08);
+}
+.gd-start:active:not(:disabled) {
+  transform: translate(1%, 1%);
+  box-shadow: calc(var(--u) * 0.16) calc(var(--u) * 0.16) 0 #fff;
+}
+.gd-start:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  background: #6f5a50;
+}
+.gd-loading {
+  color: #e6d8c7;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.95);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.gd-loading::after {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  text-align: left;
+  animation: gd-dots 1.2s steps(4, end) infinite;
+}
+
+/* --------------------------------------------------------------- result --- */
+.gd-result {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 7, 0.82);
+  backdrop-filter: blur(calc(var(--u) * 0.4));
+}
+.gd-result.gd-show {
+  display: flex;
+  animation: gd-fade-in 220ms ease-out both;
+}
+.gd-result-card {
+  position: relative;
+  width: calc(var(--u) * 62);
+  max-height: 86%;
+  overflow: auto;
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 2.8);
+  border: calc(var(--u) * 0.35) solid var(--ink);
+  background: var(--paper);
+  box-shadow:
+    calc(var(--u) * 0.8) calc(var(--u) * 0.8) 0 var(--red),
+    calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 var(--ink);
+  text-align: center;
+  transform: rotate(-0.6deg);
+}
+.gd-result-kicker {
+  color: var(--red-dark);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.gd-result-title {
+  margin: calc(var(--u) * 0.3) 0 calc(var(--u) * 0.6);
+  color: var(--ink);
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 7.2);
+  line-height: 0.9;
+  text-transform: uppercase;
+  -webkit-text-stroke: calc(var(--u) * 0.12) var(--ink);
+  text-shadow: calc(var(--u) * 0.25) calc(var(--u) * 0.25) 0 var(--red);
+}
+.gd-result.gd-fail .gd-result-title {
+  color: var(--red-dark);
+  text-shadow: calc(var(--u) * 0.25) calc(var(--u) * 0.25) 0 #000;
+}
+.gd-result-text {
+  margin: 0 auto calc(var(--u) * 1.1);
+  max-width: 90%;
+  font-size: calc(var(--u) * 1.25);
+  line-height: 1.4;
+}
+.gd-result-stats {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 1.2);
+  margin-bottom: calc(var(--u) * 1.3);
+}
+.gd-result-stat {
+  min-width: calc(var(--u) * 12);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 0.8);
+  border: calc(var(--u) * 0.18) solid var(--ink);
+  background: #fff8ee;
+  text-align: left;
+}
+.gd-result-stat span {
+  display: block;
+  color: var(--red-dark);
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 0.72);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gd-result-stat b {
+  display: block;
+  margin-top: calc(var(--u) * 0.1);
+  font-family: "GD Gomarice", monospace;
+  font-size: calc(var(--u) * 1.7);
+  font-weight: normal;
+  line-height: 1;
+}
+.gd-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 1);
+}
+.gd-btn {
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 1.6);
+  border: calc(var(--u) * 0.22) solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.1);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 var(--red);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.gd-btn:hover {
+  transform: translate(-2%, -3%);
+  box-shadow: calc(var(--u) * 0.42) calc(var(--u) * 0.42) 0 var(--red);
+}
+.gd-btn.gd-btn-red {
+  background: var(--red);
+  box-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.3) 0 var(--ink);
+}
+.gd-btn.gd-btn-red:hover {
+  box-shadow: calc(var(--u) * 0.42) calc(var(--u) * 0.42) 0 var(--ink);
+}
+
+/* ------------------------------------------------------------- veil/fade --- */
+.gd-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #0b0908;
+  color: #fff;
+  text-align: center;
+}
+.gd-veil.gd-show {
+  display: flex;
+}
+.gd-veil-inner {
+  padding: calc(var(--u) * 2);
+}
+.gd-veil-title {
+  font-family: "GD Franchise", sans-serif;
+  font-size: calc(var(--u) * 5);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.gd-veil-sub {
+  margin-top: calc(var(--u) * 0.6);
+  color: #c9b9a8;
+  font-family: "GD Pilsen", sans-serif;
+  font-size: calc(var(--u) * 1.1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.gd-veil-sub::after {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: gd-dots 1.2s steps(4, end) infinite;
+}
+
+/* -------------------------------------------------------------- keyframes --- */
+@keyframes gd-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes gd-impact-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-10deg); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(-3deg); }
+  32% { transform: translate(-50%, -50%) scale(1) rotate(-5deg); }
+  72% { opacity: 1; transform: translate(-50%, -50%) scale(1.02) rotate(-4deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.16) rotate(-2deg); }
+}
+@keyframes gd-flash {
+  0% { opacity: 0; }
+  18% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@keyframes gd-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(calc(var(--u) * -0.8), calc(var(--u) * 0.4)) rotate(-0.4deg); }
+  30% { transform: translate(calc(var(--u) * 0.7), calc(var(--u) * -0.5)) rotate(0.4deg); }
+  45% { transform: translate(calc(var(--u) * -0.6), calc(var(--u) * 0.3)) rotate(-0.3deg); }
+  60% { transform: translate(calc(var(--u) * 0.5), calc(var(--u) * -0.2)) rotate(0.3deg); }
+  75% { transform: translate(calc(var(--u) * -0.3), calc(var(--u) * 0.1)) rotate(-0.2deg); }
+}
+@keyframes gd-delta-float {
+  0% { opacity: 0; transform: translateY(calc(var(--u) * 0.8)) scale(0.8); }
+  18% { opacity: 1; transform: translateY(0) scale(1.06); }
+  70% { opacity: 1; transform: translateY(calc(var(--u) * -3.2)) scale(1); }
+  100% { opacity: 0; transform: translateY(calc(var(--u) * -4.6)) scale(0.95); }
+}
+@keyframes gd-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes gd-nudge {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--u) * 0.25)); }
+}
+@keyframes gd-bg-breathe {
+  from { transform: scale(1.015); }
+  to { transform: scale(1.045); }
+}
+@keyframes gd-opponent-bob {
+  from { transform: translateX(1.2%) translateY(0.5%); }
+  to { transform: translateX(1.2%) translateY(1.1%); }
+}
+@keyframes gd-opponent-happy {
+  0%, 100% { transform: translateX(1.2%) translateY(0.6%) rotate(0); }
+  35% { transform: translateX(1.4%) translateY(-1.2%) rotate(0.8deg); }
+  70% { transform: translateX(1.2%) translateY(0.1%) rotate(-0.5deg); }
+}
+@keyframes gd-opponent-angry {
+  0%, 100% { transform: translateX(1.2%) translateY(0.6%); }
+  20% { transform: translateX(0.2%) translateY(0.6%); }
+  45% { transform: translateX(2.2%) translateY(0.6%); }
+  70% { transform: translateX(0.8%) translateY(0.6%); }
+}
+@keyframes gd-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes gd-dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75%, 100% { content: "..."; }
+}
+
+/* ------------------------------------------------------------- responsive --- */
+@media (max-aspect-ratio: 4/3) {
+  .gd-brand { min-width: 0; }
+  .gd-brand small { display: none; }
+  .gd-meter { width: calc(var(--u) * 17); }
+  .gd-pressure { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #galagak-debate *,
+  #galagak-debate *::before,
+  #galagak-debate *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

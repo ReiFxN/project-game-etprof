@@ -1,0 +1,249 @@
+/* ============================================================================
+   ending.css — layar akhir cerita (hari 3) JEJAK.
+
+   Dipakai menu/ending.js. Menutupi seluruh kanvas dengan latar tinta gelap dan
+   satu kartu kertas di tengahnya, memakai palet yang sama dengan menu utama:
+
+     tinta #161C29 · krem #FFFCF2 · merah #D9243C · biru #1E37BA · kuning #FFD267
+
+   Ada dua versi kartu: .je-baik (festival bernapas) dan .je-buruk (festival
+   terbantu-buru). Perbedaannya hanya warna aksen dan teksnya.
+
+   Semua ukuran memakai piksel desain 1920 x 1080; ending.js men-skala panggung
+   mengikuti kotak kanvas, sama seperti HUD dan Papan Kota.
+   ========================================================================== */
+
+#jejak-ending {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  z-index: 2147483100;
+  display: none;
+  background: #0b0e15;
+  cursor: default;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-ending.je-tampil {
+  display: block;
+}
+
+#jejak-ending .je-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  display: grid;
+  place-items: center;
+}
+
+/* --------------------------------------------------------------- kartu utama */
+
+#jejak-ending .je-kartu {
+  position: relative;
+  width: 1180px;
+  padding: 58px 72px 46px;
+  background: #FFFCF2;
+  border: 8px solid #161C29;
+  box-shadow: 16px 16px 0 #D9243C;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+#jejak-ending.je-kartu-tampil .je-kartu {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#jejak-ending.je-buruk .je-kartu {
+  box-shadow: 16px 16px 0 #1E37BA;
+}
+
+#jejak-ending .je-cap {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.28em;
+  color: #161C29;
+  opacity: 0.62;
+}
+
+#jejak-ending .je-label {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 20px;
+  background: #D9243C;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+#jejak-ending.je-buruk .je-label {
+  background: #1E37BA;
+}
+
+#jejak-ending .je-judul {
+  margin-top: 22px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 82px;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: #161C29;
+  text-transform: uppercase;
+}
+
+#jejak-ending .je-sub {
+  margin-top: 16px;
+  font-size: 27px;
+  line-height: 1.35;
+  font-style: italic;
+  color: #D9243C;
+}
+
+#jejak-ending.je-buruk .je-sub {
+  color: #1E37BA;
+}
+
+#jejak-ending .je-cerita {
+  margin-top: 26px;
+  max-width: 1010px;
+}
+
+#jejak-ending .je-cerita p {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 1.55;
+  color: #161C29;
+}
+
+#jejak-ending .je-cerita p:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ nilai */
+
+#jejak-ending .je-nilai {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 4px solid rgba(22, 28, 41, 0.14);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+#jejak-ending .je-nilai-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#jejak-ending .je-nilai-nama {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: rgba(22, 28, 41, 0.66);
+}
+
+#jejak-ending .je-nilai-angka {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 46px;
+  line-height: 1;
+  color: #161C29;
+}
+
+#jejak-ending .je-nilai-angka small {
+  font-size: 22px;
+  opacity: 0.5;
+}
+
+#jejak-ending .je-nilai-ket {
+  font-size: 17px;
+  line-height: 1.35;
+  color: rgba(22, 28, 41, 0.72);
+}
+
+#jejak-ending .je-nilai-item.je-utama .je-nilai-angka {
+  color: #D9243C;
+}
+
+#jejak-ending.je-buruk .je-nilai-item.je-utama .je-nilai-angka {
+  color: #1E37BA;
+}
+
+/* --------------------------------------------------------------- catatan */
+
+#jejak-ending .je-catatan {
+  margin-top: 26px;
+  padding: 18px 22px;
+  background: #FFD267;
+  border-left: 8px solid #161C29;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #161C29;
+}
+
+#jejak-ending .je-catatan p {
+  margin: 0 0 8px;
+}
+
+#jejak-ending .je-catatan p:last-child {
+  margin-bottom: 0;
+}
+
+#jejak-ending .je-catatan.je-kosong {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- tombol */
+
+#jejak-ending .je-aksi {
+  margin-top: 34px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#jejak-ending .je-tombol {
+  appearance: none;
+  padding: 18px 34px;
+  background: #161C29;
+  color: #FFFCF2;
+  border: 4px solid #161C29;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 7px 0 rgba(22, 28, 41, 0.35);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+#jejak-ending .je-tombol:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 rgba(22, 28, 41, 0.35);
+  background: #D9243C;
+  border-color: #D9243C;
+}
+
+#jejak-ending.je-buruk .je-tombol:hover {
+  background: #1E37BA;
+  border-color: #1E37BA;
+}
+
+#jejak-ending .je-tombol:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 rgba(22, 28, 41, 0.35);
+}
+
+#jejak-ending .je-tombol:focus-visible {
+  outline: 4px solid #FFD267;
+  outline-offset: 4px;
+}

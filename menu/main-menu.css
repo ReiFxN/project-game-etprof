@@ -1,0 +1,488 @@
+/* ============================================================================
+   main-menu.css — tampilan menu utama JEJAK (menggantikan scene Main_Menu
+   bawaan GDevelop).
+
+   Semua ukuran di bawah ini memakai piksel desain: panggungnya 1672 x 941,
+   persis frame Figma "JEJAK · Main menu". Lapisan luar men-skala panggung itu
+   supaya pas di jendela berapa pun, jadi proporsinya tidak pernah melar.
+
+   Pemilik file ini: Azka. Kalau mengubah desain, ubah di Figma dulu.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'JEJAK Inter';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/inter-600-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JEJAK Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/ibm-plex-mono-500.woff2') format('woff2');
+}
+
+#jejak-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #050b14;
+  cursor: default;
+  font-family: 'JEJAK Inter', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-menu.jm-tampil {
+  display: flex;
+}
+
+/* Panggung 16:9, diskalakan lewat transform supaya tetap utuh. */
+#jejak-menu .jm-panggung-skala {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1672px;
+  height: 941px;
+  transform: scale(var(--jm-skala, 1));
+  transform-origin: center center;
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+
+#jejak-menu.jm-pudar .jm-panggung-skala {
+  opacity: 0;
+}
+
+/* Tirai transisi: root tetap menutup layar dengan latar #050b14 sampai scene
+   tujuan benar-benar sudah digambar, lalu memudar memperlihatkan gameplay.
+   Tanpa ini, menyingkap overlay lebih awal memunculkan frame terakhir menu
+   bawaan GDevelop (yang merah) sebelum kota tampil. */
+#jejak-menu.jm-tirai-lepas {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* Sedang memuat aset scene tujuan: menu tetap tampil tapi redup dan kursor
+   menunggu, supaya klik tidak terasa diabaikan. */
+#jejak-menu.jm-memuat {
+  cursor: progress;
+}
+
+#jejak-menu.jm-memuat .jm-nav {
+  opacity: 0.6;
+  transition: opacity 120ms ease;
+}
+
+/* --------------------------------------------------------------- panggung */
+
+#jejak-menu .jm-panggung {
+  position: relative;
+  width: 1672px;
+  height: 850px;
+  overflow: hidden;
+}
+
+#jejak-menu .jm-kota {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1672px;
+  height: 941px;
+  pointer-events: none;
+}
+
+#jejak-menu .jm-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1020px;
+  height: 850px;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- identitas */
+
+#jejak-menu .jm-identitas {
+  position: absolute;
+  left: 68px;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+#jejak-menu .jm-logo {
+  display: block;
+  width: 736px;
+  height: 248px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#jejak-menu .jm-slogan {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-left: 39px;
+  overflow: hidden;
+}
+
+#jejak-menu .jm-slogan-garis {
+  flex: 0 0 auto;
+  width: 45px;
+  height: 1px;
+  background: #67a7b4;
+}
+
+#jejak-menu .jm-slogan-teks {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 19px;
+  line-height: 23px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 3.4px;
+  color: #d5f1f1;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- navigasi */
+
+#jejak-menu .jm-nav {
+  position: absolute;
+  left: 91px;
+  top: 423px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+/* Saat tombol "Lanjutkan" ikut tampil, tumpukan menjadi 5 butir. Ruang di
+   bawah tetap cukup, tapi jarak dirapatkan sedikit dan tumpukan digeser naik
+   supaya tidak menempel ke garis footer. */
+#jejak-menu .jm-nav.jm-nav-panjang {
+  top: 411px;
+  gap: 8px;
+}
+
+#jejak-menu .jm-tombol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 507px;
+  height: 72px;
+  padding: 0 0 0 70px;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+#jejak-menu .jm-tombol:focus {
+  outline: none;
+}
+
+#jejak-menu .jm-bentuk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 507px;
+  height: 72px;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+#jejak-menu .jm-bentuk-fokus {
+  opacity: 0;
+}
+
+/* Sorotan hanya saat kursor di atas tombol, atau saat tombol difokuskan
+   lewat keyboard (Tab). Tidak ada tombol yang menyala secara tetap. */
+#jejak-menu .jm-tombol:hover .jm-bentuk-fokus,
+#jejak-menu .jm-tombol:focus-visible .jm-bentuk-fokus {
+  opacity: 1;
+}
+
+#jejak-menu .jm-tombol:hover .jm-bentuk-biasa,
+#jejak-menu .jm-tombol:focus-visible .jm-bentuk-biasa {
+  opacity: 0;
+}
+
+#jejak-menu .jm-label {
+  position: relative;
+  font-size: 27px;
+  line-height: 33px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.35px;
+  color: #f3f9ff;
+  white-space: nowrap;
+  transition: color 140ms ease, font-size 140ms ease;
+}
+
+#jejak-menu .jm-tombol:hover .jm-label,
+#jejak-menu .jm-tombol:focus-visible .jm-label {
+  font-size: 31px;
+  line-height: 38px;
+  color: #101f31;
+}
+
+/* ------------------------------------------------------------ bilah bawah */
+
+#jejak-menu .jm-bawah {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1672px;
+  height: 91px;
+  padding: 0 58px;
+  box-sizing: border-box;
+  background: #101d2e;
+  overflow: hidden;
+}
+
+#jejak-menu .jm-aksen-atas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1672px;
+  height: 2px;
+  background: #477f8e;
+}
+
+#jejak-menu .jm-hakcipta,
+#jejak-menu .jm-pesan {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  overflow: hidden;
+}
+
+#jejak-menu .jm-pesan {
+  gap: 16px;
+}
+
+#jejak-menu .jm-hakcipta-teks {
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+  color: #a6c5d2;
+  white-space: nowrap;
+}
+
+#jejak-menu .jm-pemisah {
+  width: 158px;
+  height: 1px;
+  background: #426879;
+}
+
+#jejak-menu .jm-pesan-teks {
+  font-size: 21px;
+  line-height: 26px;
+  font-style: italic;
+  font-weight: 400;
+  color: #d9ebf0;
+  white-space: nowrap;
+}
+
+#jejak-menu .jm-aksen-akhir {
+  width: 43px;
+  height: 1px;
+  background: #61929f;
+}
+
+/* --------------------------------------------------------------- pengaturan */
+
+#jejak-menu .jm-lapis {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 11, 20, 0.82);
+}
+
+#jejak-menu .jm-lapis.jm-tampil {
+  display: flex;
+}
+
+#jejak-menu .jm-kotak {
+  position: relative;
+  width: 720px;
+  padding: 44px 52px 40px;
+  box-sizing: border-box;
+  background: #101d2e;
+  border: 1px solid #457084;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+#jejak-menu .jm-kotak::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: #77dddb;
+}
+
+#jejak-menu .jm-kotak-judul {
+  margin: 0 0 6px;
+  font-size: 34px;
+  line-height: 42px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.4px;
+  color: #d5f1f1;
+}
+
+#jejak-menu .jm-kotak-catatan {
+  margin: 0 0 30px;
+  font-size: 17px;
+  line-height: 24px;
+  color: #8fb3c2;
+}
+
+#jejak-menu .jm-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(69, 112, 132, 0.45);
+}
+
+#jejak-menu .jm-baris:first-of-type {
+  border-top: 0;
+}
+
+#jejak-menu .jm-baris-label {
+  font-size: 20px;
+  line-height: 26px;
+  color: #e8f4f7;
+}
+
+#jejak-menu .jm-baris-nilai {
+  min-width: 54px;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 17px;
+  color: #a6c5d2;
+  text-align: right;
+}
+
+#jejak-menu .jm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 300px;
+  height: 6px;
+  border-radius: 3px;
+  background: #24405a;
+  outline: none;
+  cursor: pointer;
+}
+
+#jejak-menu .jm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #77dddb;
+  border: 2px solid #0b1829;
+  cursor: pointer;
+}
+
+#jejak-menu .jm-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #77dddb;
+  border: 2px solid #0b1829;
+  cursor: pointer;
+}
+
+#jejak-menu .jm-kotak-aksi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+#jejak-menu .jm-tombol-kecil {
+  padding: 12px 26px;
+  border: 1px solid #457084;
+  background: #172b42;
+  color: #f3f9ff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  font-style: italic;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+#jejak-menu .jm-tombol-kecil:hover {
+  background: #77dddb;
+  border-color: #dbfffa;
+  color: #101f31;
+}
+
+#jejak-menu .jm-tombol-kecil.jm-utama {
+  background: #77dddb;
+  border-color: #dbfffa;
+  color: #101f31;
+}
+
+#jejak-menu .jm-tombol-kecil.jm-utama:hover {
+  background: #a8e6e2;
+}
+
+/* ------------------------------------------------------------ layar keluar */
+
+#jejak-menu .jm-sampai {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #050b14;
+  text-align: center;
+}
+
+#jejak-menu .jm-sampai.jm-tampil {
+  display: flex;
+}
+
+#jejak-menu .jm-sampai-judul {
+  margin: 0;
+  font-size: 40px;
+  line-height: 50px;
+  font-weight: 600;
+  font-style: italic;
+  color: #d5f1f1;
+}
+
+#jejak-menu .jm-sampai-teks {
+  margin: 0;
+  font-size: 19px;
+  line-height: 28px;
+  color: #8fb3c2;
+}

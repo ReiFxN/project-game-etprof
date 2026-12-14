@@ -1,0 +1,100 @@
+/* ============================================================================
+   peta-dua.css — perpindahan antar peta (Siteba <-> Bazar).
+
+   Dua bagian:
+     1. #jejak-peta-tirai     tirai gelap sebentar saat pindah peta.
+     2. #jejak-peta-petunjuk  petunjuk kecil "jalan terus" saat Gala mentok di
+                              ujung peta.
+
+   Semua ukuran memakai piksel desain 1920 x 1080, sama dengan kanvas game.
+   Palet mengikuti desain JEJAK:
+     tinta #161C29 · krem #FFFCF2 · kuning #FFD267
+   ========================================================================== */
+
+#jejak-peta-tirai {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482400;
+  background: #0b0f16;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 190ms ease;
+}
+
+#jejak-peta-tirai.aktif {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------- petunjuk */
+
+/* Panggung 1920 x 1080; diskalakan oleh peta-dua.js mengikuti kanvas. */
+#jejak-peta-petunjuk {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  z-index: 2147481800;
+  pointer-events: none;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-peta-petunjuk .pd-pil {
+  position: absolute;
+  left: 50%;
+  top: 186px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px 11px 16px;
+  margin-left: -1px;
+  transform: translate(-50%, -10px);
+  background: rgba(22, 28, 41, 0.88);
+  border: 3px solid #161C29;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 rgba(22, 28, 41, 0.35);
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+#jejak-peta-petunjuk.pd-tampil .pd-pil {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#jejak-peta-petunjuk .pd-teks {
+  font-size: 21px;
+  line-height: 26px;
+  letter-spacing: 0.2px;
+  color: #fffcf2;
+  white-space: nowrap;
+}
+
+/* Panah: segitiga kecil dari border, menghadap kanan (arah Bazar). */
+#jejak-peta-petunjuk .pd-panah {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid #FFD267;
+  animation: pd-dorong 900ms ease-in-out infinite;
+}
+
+#jejak-peta-petunjuk.pd-kiri .pd-panah {
+  border-left: 0;
+  border-right: 14px solid #FFD267;
+  animation-name: pd-dorong-kiri;
+}
+
+@keyframes pd-dorong {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes pd-dorong-kiri {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-5px); }
+}

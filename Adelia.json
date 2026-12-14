@@ -1,0 +1,362 @@
+[
+	{
+		"title": "Adelia_Intro",
+		"tags": "",
+		"body": "<<Senang>> \nEh, Halo!\n...\n...\n<<Kaget>>\nEh, siapa ya?\n[[Lah.|lah]]\n[[Kevin.|gala]]\n[[The Hash Slinging Slasher.|hash]]",
+		"position": {
+			"x": 353,
+			"y": 202
+		},
+		"colorID": 0
+	},
+	{
+		"title": "lah",
+		"tags": "",
+		"body": "<<Ragu>>\nAaaa....\nSorry, aku ga terlalu bisa kenalan.\nKamu gaada niatan jahat kan?\nAku bisa ngerakit peledak, loh.\n[[Kayaknya itu bukan info yang bagus buat berkenalan.|info]]\n[[Request baling baling bambu.|baling]]",
+		"position": {
+			"x": 110,
+			"y": -44
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gala",
+		"tags": "",
+		"body": "Kevin?\nNama kamu kayak nama peledak.\nAtau kayak nama yang ada di Doraemon.\nTapi, Kamu lebih suka teknologi peledak atau teknologi Doraemon?\n[[Peledak agak ekstrem sih...|info]]\n[[Doraemon lah, Baling baling bambu cui.|baling]]",
+		"position": {
+			"x": 399,
+			"y": -37
+		},
+		"colorID": 0
+	},
+	{
+		"title": "hash",
+		"tags": "",
+		"body": "<<Kaget>>\nHash-- Apa??\n<<Ragu>> \nKamu namanya creepy banget...\nKamu becanda kan? aku bisa rakit peledak loh...\n[[Pele-- what???|info]]\n[[Rakitin baling baling bambu juga dong biar aku bisa kabur.|baling]]",
+		"position": {
+			"x": 761,
+			"y": -41
+		},
+		"colorID": 0
+	},
+	{
+		"title": "info",
+		"tags": "",
+		"body": "<<Ragu>>\nAku tahu ini bakal kedengeran agak ekstrem.\nTapi tentu wanita butuh teknologi buat melindungi diri mereka sendiri, bukan?\nIni bukan soal jadi agresif. \nTapi soal punya ruang aman lewat inovasi. \n<<Ragu>> \nKita nggak bisa terus-terusan bilang ‘ya udah, waspada aja’. \nKita harus bikin teknologi yang bisa jadi solusi atas sebuah ancaman.\nDan kadang, ya, kadang solusi itu bentuknya kayak... bom.\n[[Kalem dong, Bomberman.|dekisugi]]\n[[Sebenernya... itu gagasan yang keren sih...|keren]]",
+		"position": {
+			"x": 116,
+			"y": -289
+		},
+		"colorID": 0
+	},
+	{
+		"title": "baling",
+		"tags": "",
+		"body": "<<Marah>> \nOke, jadi... aku tahu kamu bercanda, tapi aku harus jelasin. \nSecara aerodinamika, baling-baling bambu tuh... absurd. \nPertama, bentuknya nggak efisien buat menghasilkan gaya angkat yang cukup. \nKita butuh desain airfoil yang presisi, bukan bilah bambu random yang dipasang di kepala.\n\nKedua, daya dorong. Kamu tahu berapa banyak tenaga yang dibutuhkan untuk mengangkat satu manusia?\nKatakanlah berat rata-rata manusia dewasa 60–70 kg.\nBerarti kita perlu kompensasi gaya gravitasi sebesar... sekitar 600–700 Newton. \nGimana kamu mau hasilin itu cuma dari putaran manual atau baterai kecil di kepala? Itu nggak masuk power-to-weight ratio yang realistis!\n\nTerus, stabilitas! \nKalo cuma satu titik tumpu di kepala, ya ampun, kamu bakal muter kayak gasing sebelum naik satu meter pun. \nNggak ada sistem giroskopik, nggak ada kontrol pitch. Mau jadi drone juga perlu flight controller—\n[[Kalem woi Dekisugi.|dekisugi]]\n[[Aint reading allat bro.|dekisugi]]\n[[...hah|dekisugi]]",
+		"position": {
+			"x": 450,
+			"y": -264
+		},
+		"colorID": 0
+	},
+	{
+		"title": "dekisugi",
+		"tags": "",
+		"body": "<<Kaget>>\nahhh... \n<<Ragu>> \nSorry!\n...\nSelalu aja begitu.\nSetiap ada yang ngebahas tentang teknologi, aku bakal langsung otomatis nanggepinnya se-ilmiah mungkin.\n...\nGa keren banget...\n[[Teknologi? Termasuk teknologi iklim?|tekilm]]\n[[Tapi itu keren parah sih.|keren]]",
+		"position": {
+			"x": 570,
+			"y": -484
+		},
+		"colorID": 0
+	},
+	{
+		"title": "tekilm",
+		"tags": "",
+		"body": "<<Senang>> \nIyapp, termasuk itu juga.\nSebenarnya, kita udah punya teknologi mitigasi: solar panel, direct air capture, green hydrogen, precision agriculture--\n[[Yap, Setuju.|setuju]]\n[[Insight yang bagus, umm, siapa nama kamu?|nama]]",
+		"position": {
+			"x": 502,
+			"y": -739
+		},
+		"colorID": 0
+	},
+	{
+		"title": "keren",
+		"tags": "",
+		"body": "<<Senang>>\nTerima kasih! Aku tau kok aku keren.\nTapi bicara tentang teknologi memang seseru itu sih. Aku bisa aja ngomong tentang teknologi berjam jam.\n...\n<<Ragu>>\nMeski gaada yang dengerin juga sih.\n[[Biar aku yang dengerin.|aku]]\n[[Ayo kita bikin orang orang mau dengerin.|orang]]",
+		"position": {
+			"x": 910,
+			"y": -704
+		},
+		"colorID": 0
+	},
+	{
+		"title": "aku",
+		"tags": "",
+		"body": "<<Kaget>>\nSerius????\n<<Senang>>\n...\n<<Ragu>>\n...Didengar satu orang doang agak garing juga sih.\n...\n<<Senang>>\nTapi gapapa! Aku senang atas antusiasmu!\nOh, iya.\n[[Answer:nama|nama]]",
+		"position": {
+			"x": 993,
+			"y": -1042
+		},
+		"colorID": 0
+	},
+	{
+		"title": "orang",
+		"tags": "",
+		"body": "<<Senang>>\nItu dia yang aku cari!\nAyo kita bikin orang orang paham kalau teknologi itu hal yang essensial dalam hidup.\nOh, iya.\n[[Answer:nama|nama]]",
+		"position": {
+			"x": 1258,
+			"y": -1029
+		},
+		"colorID": 0
+	},
+	{
+		"title": "setuju",
+		"tags": "",
+		"body": "<<Ragu>>\nBelum kelar padahal...\n...\n<<Senang>>\nTapi gapapa, kita bisa ngobrol lebih banyak.\nSepertinya kamu pendengar yang baik.\nOh, iya.\n[[Answer:nama|nama]]",
+		"position": {
+			"x": 427,
+			"y": -983
+		},
+		"colorID": 0
+	},
+	{
+		"title": "nama",
+		"tags": "",
+		"body": "Kenalin aku Adelia.\nAku peneliti, pemustaka juga.\nKamu?\nKevin? \nBiasa aja sih namanya.\nSalam kenal ya Kevin. Kalau kamu mau ngobrol soal teknologi lagi, kamu bisa nyari aku!\n[[Answer:Adel_aa|Adel_aa]]",
+		"position": {
+			"x": 740,
+			"y": -984
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adel_aa",
+		"tags": "",
+		"body": "<<Snap>> \nKamu dan [color=#4e38f4]Adelia[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Adel untuk mengomunikasikan isu terkait [color=#ac0b0b]Teknologi Iklim[/color]!",
+		"position": {
+			"x": 665,
+			"y": -1343
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_1",
+		"tags": "",
+		"body": "<<Senang>> \nPagi, Kevin.\nHebat kamu sudah aktif sepagi ini.\nBiasanya orang orang memilih bersantai menikmati pagi. \nTapi justru produktivitas paling tinggi itu ya di pagi hari.\n...\nItu kata abangku sih.\nJadi, Apa yang mau kamu lakukan pagi ini?\n[[Answer:konfron|konfron]]",
+		"position": {
+			"x": 1478,
+			"y": -367
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_1",
+		"tags": "",
+		"body": "<<Senang>> \nHalo, Kevin.\n<<Ragu>> \nSiang ini sepertinya kita tidak bisa banyak berinteraksi, karena aku hendak melanjutkan riset di pustaka.\n<<Senang>> \nTapi kita tetap bisa berbincang sore nanti atau di pagi hari kok.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1812,
+			"y": -393
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_1",
+		"tags": "",
+		"body": "<<Senang>> \nMalam, Kevin.\nKetika burnout, aku senang mencari angin segar.\n<<Ragu>> \nMeski aku ga yakin udara di kota ini cukup segar untuk mengatasi burnout-ku.\n<<Marah>> \nLagipula burnout dikasih angin, bukannya apinya jadi makin besar?\n<<Ragu>> \nHmmm....\n<<Senang>> \nWell, seenggaknya kelap kelip Katib bisa jadi dopamin instan, cukup menghibur.\n[[Answer:konfron|konfron]]",
+		"position": {
+			"x": 2103,
+			"y": -392
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfron",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Adelia sekarang! Ayo habiskan waktu dengan Adel, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1710,
+			"y": -748
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_2",
+		"tags": "",
+		"body": "<<Senang>>\nGalaaa halooo pagii.\nAku lagi nunggu Abang. Dia ada kelas sampai siang, tapi... ya kamu tau sendiri.\nKayaknya banyak mahasiswa dendam ke dia saking betahnya dia di kelas.\nAku sih cuma butuh tempat duduk dan beberapa buku bacaan.\n...\nBonus teman ngobrol kayaknya juga oke oke aja!\n[[ answer: |konfron]]",
+		"position": {
+			"x": 1475,
+			"y": -130
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_3",
+		"tags": "",
+		"body": "<<Senang>>\nPagi, Kevin.\nAku tadi berangkat ke sini bareng abang. \nDia ada kelas pagi ini, kayaknya kamu gabisa ganggu dia pagi pagi.\nAku? Aku ke perpus. Buat baca baca.\nSeenggaknya sampai nunggu abang selesai kelas.\nKamu mau ngobrol kah?\n[[ answer: |konfron]]",
+		"position": {
+			"x": 1465,
+			"y": 111
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_4",
+		"tags": "",
+		"body": "<<Senang>> \nEh, halo Kevin kamu juga pagi-pagi banget kesininya...\nAku baru aja nyampe, tapi gak bisa baca apa-apa. Otakku masih loading, hehe.\n<<Ragu>> \nTadi nyoba buka jurnal, baca baca dikit, tetep masih agak susah masuk ke otaknya.\n<<Senang>> \nApa kita ngobrol sebentar dulu ya buat refreshing???\n[[ answer: |konfron]]",
+		"position": {
+			"x": 1464,
+			"y": 373
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_5",
+		"tags": "",
+		"body": "<<Senang>>\nGalaa.\nKamu kenal Ka Sifa kah???\nDia pernah beberapa kali ke Rumah Sakit pusat, kebetulan aku sempat papasan.\nWaktu itu aku lagi check rutin, dia bilang kalau di daerah dia infrastruktur kesehatannya belum terlalu baik.\n...\nAku nawarin buat ngerancang blueprint perbaikannya.\n<<Ragu>> \n...\n<<Senang>>\nDimarahin, hehe.\nDisuruh istirahat sama air putih.\nAgak aneh kan ya?? orang pengen ngebantu...\n[[ answer: |konfron]]",
+		"position": {
+			"x": 1465,
+			"y": 627
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_6",
+		"tags": "",
+		"body": "<<Senang>> \nAku gak ngerti kenapa orang ada yang make highlighter selain warna kuning.\nPadahal kuning tuh udah cukup scientifically responsive, ya gak sih?\nNgejrengnya tuh yang jreeennggg gituu.\n[[ answer: |konfron]]",
+		"position": {
+			"x": 1464,
+			"y": 877
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_1_7",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nKevin...\nIni... Cuacanya...\nPersis kayak yang dibilang abang...\n[[ answer: |konfron]]",
+		"position": {
+			"x": 1462,
+			"y": 1151
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_2",
+		"tags": "",
+		"body": "<<Ragu>> \nEh, Kevin...\nAku lagi uji daya panel portabel, terus kabel kuning ini harusnya... eh, bentar.\nKalau salah colok, bisa ngebakar breadboard-nya.\n<<Senang>> \nKita ngobrolnya nanti aja ya? Alatnya lebih sensitif dari pada abang aku. Padahal abang aku adalah orang paling grumpy sedunia.\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1807,
+			"y": -135
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_3",
+		"tags": "",
+		"body": "<<Ragu>>\nErm, Kevin...\nKamu ngajak diskusi sekarang?\nAaa... sebentar, Aku bahkan belum bisa pastiin sensor suhu ini beneran hidup atau cuma ngedip karena kepanasan.\nKalau bisa, tunggu sampai aku yakin ini gak meledak, ya...\nUrmm...\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1805,
+			"y": 115
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_4",
+		"tags": "",
+		"body": "<<Ragu>>\nKevin...\nKamu tau nggak... \nkalau kelembapan bisa tiba-tiba naik gara-gara nafas kamu deket sama sensor. Hasilnya bisa meleset 15%.\nAku sih gak nyalahin kamu, tapi minggiran dikit dong...\nNanti kalau ini udah kelar kita ngobrol, deh!\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1803,
+			"y": 358
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_5",
+		"tags": "",
+		"body": "<<Ragu>> \nKevin… aku ngerti kamu semangat. \nTapi aku baru aja nemu wiring error yang bisa bikin ini korslet.\nKalau aku tinggalin sekarang, mungkin nanti aku pulang dengan alat gosong...\nDan board ini muaaahhhaalll banget...\nAbang aku bisa ngamuk kalau aku minta beliin lagi.\nJadi, mungkin kita ngobrolnya agak nantian, ya???\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1796,
+			"y": 629
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_6",
+		"tags": "",
+		"body": "<<Senang>> \nKevin...\n<<Ragu>>\nSebenarnya aku pengen ngobrol sekarang.\nTapi, aku lagi nolongin abang.\nIni bahkan bukan kerjaan aku sendiri, kalau kerjaan aku sendiri mah gampang tinggal ditinggal.\nTapi kalau ini sampai salah hitung, yang disemprot sama abang bukan cuman aku, loh.\nJadi kita ngobrolnya nantian aja ya???\n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]\n<<sibuk>> \n[i][color=#999999](Lagi sibuk dia, bro! Jangan diganggu dulu deh kayaknya...)[/color][/i]",
+		"position": {
+			"x": 1794,
+			"y": 889
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_2_7",
+		"tags": "",
+		"body": "<<Ragu>> \n...\n...\n...Kevin?\nIni beneran bakal kejadian, ya?",
+		"position": {
+			"x": 1792,
+			"y": 1135
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_2",
+		"tags": "",
+		"body": "<<Senang>> \nKatib tuh... beda banget ya kalau malam.\nIsinya cuman orang antah berantah dan kendaraannya yang bising menembus malam.\nGaada tuh hiruk pikuk industri kalau malam udah turun.\n...\n<<Ragu>> \nYa palingan kantornya Jeffri yang jam segini masih kerja, tapi sisanya udah pada istirahat.\n<<Senang>> \nKamu mau ngobrol? Aku gak janji bisa fokus, tapi aku bisa denger.\n[[ answer: |konfron]]",
+		"position": {
+			"x": 2098,
+			"y": -145
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_3",
+		"tags": "",
+		"body": "<<Senang>> \nMalam, Kevin.\nTadi sore, aku nyoba rakit ulang modul sensor, terus gagal... dua kali.\nSekarang, aku di sini, cuma duduk. Gak pegang alat, gak mikirin apa pun.\nRasanya aneh...\n...\n...\n<<Ragu>>\nAku sering gagal sih, tapi biasanya abang selalu ngehibur.\ndia bilang, \"itu yang bikin kamu menjadi manusia\"\n...\n<<Senang>> \nKalau kamu punya sesuatu, ngomong aja. \nJangan takut gagal juga, ya.\n[[ answer: |konfron]]",
+		"position": {
+			"x": 2089,
+			"y": 108
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_4",
+		"tags": "",
+		"body": "<<Senang>>\nMalam, Kevin.\nAku suka malam kayak gini. Udaranya gak terlalu dingin, dan gak ada yang butuh aku biar jadi ‘produktif’.\nAbang selalu bilang aku terlalu dramatis kalau malam... yah, dia gaakan ngerti sih hehehe.\n...\nKamu ada yang mau diobrolin? Aku masih bisa nangkep kok pelan-pelan.\n[[ answer: |konfron]]",
+		"position": {
+			"x": 2091,
+			"y": 364
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_5",
+		"tags": "",
+		"body": "<<Senang>>\nBiasanya tuh aku duduk di sini sendirian. Gak mikir apa apa, cuma... duduk.\nBengong.\nTapi malam ini kamu dateng. \nJadi... mungkin malam ini bukan malam untuk diam.\n...Mau mulai dari mana?\n[[ answer: |konfron]]",
+		"position": {
+			"x": 2089,
+			"y": 621
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_6",
+		"tags": "",
+		"body": "<<Ragu>>\nMalam, Kevin.\nMalam ini aku dipenuhi kekhawatiran tanpa sebab...\n...\nGatau aja, sebuah kekhawatiran yang gabisa aku deskripsikan juga.\n...\n[[ answer: |konfron]]",
+		"position": {
+			"x": 2089,
+			"y": 882
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Adelia_4_7",
+		"tags": "",
+		"body": "<<Senang>>\n...\n...\nKevin...\n[[ answer: |konfron]]",
+		"position": {
+			"x": 2091,
+			"y": 1131
+		},
+		"colorID": 0
+	}
+]

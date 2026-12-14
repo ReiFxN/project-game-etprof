@@ -1,0 +1,642 @@
+[
+	{
+		"title": "Nun",
+		"tags": "",
+		"body": "Um? Kenapa ya?\n[[Mba kalau saya bilang bentar lagi bakal ada bencana besar, mba percaya ga?|kenapa]]\n[[Gpp|gpp]]",
+		"position": {
+			"x": 67,
+			"y": 28
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Azizi",
+		"tags": "",
+		"body": "Halo..\n...\nKenapa nih?\n[[Tau ga kak kalau bakal ada bencana besar!|bencana]]\n[[Kak, kakak percaya iklim ga|ikl]]",
+		"position": {
+			"x": 857,
+			"y": -420
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Ade",
+		"tags": "",
+		"body": "Angkot dek? Pasar Raya, Pasar Raya!\n[[Abang percaya ga kalau sebentar lagi bakal ada bencana besar?|ade1]]\n[[Abang tau ga kalau siang yang panas itu penyebabnya karena perubahan iklim?|ade2]]",
+		"position": {
+			"x": 586,
+			"y": 19
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hamid",
+		"tags": "",
+		"body": "...\n[[Bang, kalau gue bilang bakal ada bencana besar, lu bakal percaya atau engga?|kn]]\n[[Tau ga bang kalau bentar lagi bakal ada bencana besar karena iklim|ma]]",
+		"position": {
+			"x": 19,
+			"y": 436
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Jorie",
+		"tags": "",
+		"body": "Halo, gue Jorie, gue 180 cm dan gue lihai bermain bola.\nDan lu siapa? Ada kepentingan apa? kok terlihat kusam dan pendek sekali.\n[[Ada waktu ga? mau nanya nanya.|gurt]]\n[[Seenggaknya screentime gue sepanjang game ini ga cuman di tutorial doang.|yo]]",
+		"position": {
+			"x": 590,
+			"y": 489
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Nesya",
+		"tags": "",
+		"body": "Halo, kamu.\nAda perlu apa ya?\n[[Kak, kakak percaya kalau bentar lagi bakal ada potensi bencana ga?|kk]]\n[[Kak, Kakak tau perubahan iklim ga?|iiii]]",
+		"position": {
+			"x": 1627,
+			"y": 512
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Aya",
+		"tags": "",
+		"body": "Halooo.\n[[Kak, Kakak tau ga kalau bentar lagi bakal ada bencana akibat perubahan iklim.|kaw]]\n[[Kak, kakak percaya perubahan iklim ga?|de]]",
+		"position": {
+			"x": 1666,
+			"y": 765
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Fakhri",
+		"tags": "",
+		"body": "Apani?\nAda 100 tu?\nPinjam abang dulu ha.\n[[Duit terus setan. Bentar lagi bakal ada bencana tau|fakhri1]]\n[[Nanti, tapi sekarang abang tau ga kalau bentar lagi bakal ada bencana?|fakhri2]]",
+		"position": {
+			"x": 862,
+			"y": 345
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_Belum",
+		"tags": "",
+		"body": "<<Marah>> \nOi. Jangan ngomong sama saya doang!\n<<Ragu>> \nYang serius dong, cari 3 orang doang loh.\nGa sesusah itu.",
+		"position": {
+			"x": 2167,
+			"y": -383
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Hussain_udah",
+		"tags": "",
+		"body": "<<Biasa>> \n...\nGimana?\n...\nKamu udah lihat kan faktanya?\n<<Ragu>> \nOrang orang pada menghindar kan?\n<<Biasa>> \nItu yang saya bilang.\n[[Bapak bilang takut bikin gaduh sih.|gaduh]]\n[[Kapan bejir bapak bilang begitu.|qw]]",
+		"position": {
+			"x": 2577,
+			"y": -537
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kenapa",
+		"tags": "",
+		"body": "Bencana besar?\nSebesar apa?\n[[Ya intinya besar deh.|besar]]\n[[Sebesar besarnya.|besar]]",
+		"position": {
+			"x": -65,
+			"y": -306
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gpp",
+		"tags": "",
+		"body": "Mas, kalau aneh aneh saya bisa telpon damkar loh.\n[[Lah, Telpon polisi lah.|lah]]\n[[Y srry|sorry]]",
+		"position": {
+			"x": 160,
+			"y": -366
+		},
+		"colorID": 0
+	},
+	{
+		"title": "besar",
+		"tags": "",
+		"body": "Gatau deh ya percaya apa engga.\nTapi kamu lihat sekeliling, kan?\nFine fine aja ga sih?\nLagian bencana siapa yang bisa nebak kan ya?\nYang penting banyak doa aja sih kata saya.\n[[Tapi itu gegara iklim tau mba.|iklim]]\n[[Lembek banget kayak biskuit basah.|basah]]",
+		"position": {
+			"x": -108,
+			"y": -568
+		},
+		"colorID": 0
+	},
+	{
+		"title": "iklim",
+		"tags": "",
+		"body": "Iklim? emang ada hubungannya ya?\nHujan ya hujan, ga sih?\nkok bisa nyalahin siklus jadi bencana?\n[[ answer: |clueless]]",
+		"position": {
+			"x": -353,
+			"y": -841
+		},
+		"colorID": 0
+	},
+	{
+		"title": "basah",
+		"tags": "",
+		"body": "Terus kamu ngarepnya bakal ada respon kayak apa?\nJustru kamu keliatan aneh tau mondar mandir ngomongin bencana, ngomongin iklim.\nMas, ga semua orang suka sama topik itu loh ya.\nJangan dibiasain nanti kebiasaan, loh!\n[[ answer: |clueless]]",
+		"position": {
+			"x": -55,
+			"y": -840
+		},
+		"colorID": 0
+	},
+	{
+		"title": "clueless",
+		"tags": "",
+		"body": "<<Done>> \n[i][color=#999999]Satu dari tiga respon masyarakat ketika mendengar topik terkait perubahan iklim adalah [color=#000000]Awam[/color]. mereka tidak pernah terpapar terhadap isu iklim dan mengira tidak ada hubungannya hidup mereka dengan iklim yang senantiasa berubah.[/color][/i]",
+		"position": {
+			"x": -191,
+			"y": -1067
+		},
+		"colorID": 0
+	},
+	{
+		"title": "lah",
+		"tags": "",
+		"body": "...\nMending telepon yang pasti bisa ngebantu sih mas.\nTapi masnya ada perlu apa nih?\nMasa tiba tiba ngomong ada bencana, terus bilang gapapa.\nBencana kok di \"gpp\" in?\n[[Tapi mbanya percaya ga kalau bencana bencana ini gara gara perubahan iklim|iklim]]\n[[Sebenernya, mba. bencana itu datang karena perubahan iklim|iklim]]",
+		"position": {
+			"x": 203,
+			"y": -783
+		},
+		"colorID": 0
+	},
+	{
+		"title": "sorry",
+		"tags": "",
+		"body": "...\nAneh.",
+		"position": {
+			"x": 460,
+			"y": -589
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bencana",
+		"tags": "",
+		"body": "Hm?\nTapi sekarang masih baik baik aja tuh?\nKan iklim berubah rubah terus, kok ga terjadi bencana apa apa disini?\n[[ answer: |clueless]]",
+		"position": {
+			"x": 747,
+			"y": -1007
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ikl",
+		"tags": "",
+		"body": "Iklim?\nIklim yang kayak, perubahan iklim?\nPercaya percaya aja, toh kadang hujan kadang panas, itu iklim yang berubah kan?\n[[Beda dong, itu istilahnya cuaca|bd]]\n[[Secara umum bener sih, tapi iklim itu lebih luas lagi.|bd]]",
+		"position": {
+			"x": 953,
+			"y": -784
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bd",
+		"tags": "",
+		"body": "Ya... sama aja sih apapun istilahnya.\nKeseringan main di istilah ga bikin kamu keren tau.\nLagian kenapa sama iklim?\n[[Tau ga kak kalau bakal ada bencana yang disebabkan oleh perubahan iklim.|perubahan]]\n[[Beda dong, Iklim ya iklim, cuaca ya cuaca.|ik]]",
+		"position": {
+			"x": 1278,
+			"y": -939
+		},
+		"colorID": 0
+	},
+	{
+		"title": "perubahan",
+		"tags": "",
+		"body": "Tau, kamu yang ngasih tau.\nTapi gatau apa pentingnya dan apa yang jadi urusan saya.\nJadi kayaknya kamu mending stop ganggu saya deh.\n[[ answer: |clueless]]",
+		"position": {
+			"x": 1163,
+			"y": -1346
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ik",
+		"tags": "",
+		"body": "Yayaya terserah deh.\nAsalkan ga ganggu hidup saya, apapun itu iklim kek cuaca kek.\nSemangat ya.\n[[ answer: |clueless]]",
+		"position": {
+			"x": 1413,
+			"y": -1224
+		},
+		"colorID": 0
+	},
+	{
+		"title": "worry",
+		"tags": "",
+		"body": "<<Done>> \n[i][color=#999999]Satu dari tiga respon masyarakat ketika mendengar topik terkait perubahan iklim adalah [color=#0000ff]Gamang[/color]. mereka takut dengan kenyataan bahwa perubahan iklim akan mengganggu hidup dan kehidupan mereka sehingga kerap menimbulkan kepanikan di dalam diri mereka sendiri.[/color][/i]",
+		"position": {
+			"x": 1962,
+			"y": 679
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ade1",
+		"tags": "",
+		"body": "Gawat juga ya…\r\n[[Nah, Iya! jadi ada satu orang dosen yang bilang kalau--|kalau]]\r\n[[Iya bang, Padang dan beberapa daerah di Sumatera Barat ini berpotensi kena bencana…|kalau]]",
+		"position": {
+			"x": 1311,
+			"y": -418
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ade2",
+		"tags": "",
+		"body": "Tau.\nBarusan kamu kasih tau.\n[[Tapi abang tau ga kenapa perubahan ini terjadi?|gt]]\n[[Nah, itu tuh gara gara perubahan iklim bang!|gt]]",
+		"position": {
+			"x": 1652,
+			"y": -432
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kalau",
+		"tags": "",
+		"body": "...\n...\n...\n[[Bang?|bang]]\n[[...Bang, dengerin ga bang?|bang]]",
+		"position": {
+			"x": 1530,
+			"y": -686
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bang",
+		"tags": "",
+		"body": "Abang nyari sewa dulu ya dek, kalau mau ke Pasar Raya kasih tau abang.\nSemoga cepat selamat ya dek ya!\n[[ answer: |clueless]]",
+		"position": {
+			"x": 1650,
+			"y": -906
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gt",
+		"tags": "",
+		"body": "Ga mau tau sih.\nAbang mau nyari sewa dulu dek, kalau kamu gamau pergi jangan ganggu abang lagi kerja.\nsemoga cepat selamat ya dek ya!\n[[ answer: |clueless]]",
+		"position": {
+			"x": 1772,
+			"y": -652
+		},
+		"colorID": 0
+	},
+	{
+		"title": "fakhri1",
+		"tags": "",
+		"body": "Bencana bencana!\nKamu ni abang lagi butuh gitu kamu ya.\nKamu ganti ganti topiknya.\nGaada perubahan iklim perubahan iklim, kamu cuman mau kabur aja ya!\nPinjam abang dulu ha!\n[[ answer: |denial]]",
+		"position": {
+			"x": 989,
+			"y": 609
+		},
+		"colorID": 0
+	},
+	{
+		"title": "fakhri2",
+		"tags": "",
+		"body": "Sigh...\nNanti nanti, abang butuhnya sekarang.\nPayah bana.\nKalau payah gausahlah makai alasan perubahan perubahan iklim itu!\nPelit bilang aja!\n[[ answer: |denial]]",
+		"position": {
+			"x": 1225,
+			"y": 604
+		},
+		"colorID": 0
+	},
+	{
+		"title": "denial",
+		"tags": "",
+		"body": "<<Done>> \n[i][color=#999999]Satu dari tiga respon masyarakat ketika mendengar topik terkait perubahan iklim adalah [color=#fa3017]Sangkal[/color]. mereka menghindari topik topik perubahan iklim karena menurut mereka topik ini hanya akal akalan untuk merugikan mereka.[/color][/i]",
+		"position": {
+			"x": 1118,
+			"y": 890
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gurt",
+		"tags": "",
+		"body": "mmmm.... gue emang sesibuk itu sih schedulenya sekarang.\nApalagi harus meluangkan waktu untuk berkencan dan memenangkan pertandingan.\nTapi, it's okay.\nGue masih ada sedikit waktu untuk ditanya tanyai. \nAyo sini, mau nanya apa.\n[[Lu tau ga kalau bakal ada bencana besar karena iklim?|bcc]]\n[[Kalau gue bilang bentar lagi ada bencana, lu bakal percaya ga? |bcc]]",
+		"position": {
+			"x": 354,
+			"y": 706
+		},
+		"colorID": 0
+	},
+	{
+		"title": "yo",
+		"tags": "",
+		"body": "Walaupun di tutorial doang tapi gue jamin gue bakal lebih berkesan secara gue hebat memainkan bola.\nKarena setiap hari gue harus latihan bola dan latihan bola.\nLu sendiri ngapain kok ga latihan bola?\n[[Lu tau ga kalau lu gabisa main bola lagi kalau terjadi bencana.|bcc]]\n[[Kalau gue bilang bentar lagi ada bencana, lu bakal percaya ga? |bcc]]",
+		"position": {
+			"x": 593,
+			"y": 720
+		},
+		"colorID": 0
+	},
+	{
+		"title": "bcc",
+		"tags": "",
+		"body": "Nu uh.\n[[Serius ini bro.|apasih]]\n[[Yaelah, serius.|apasih]]",
+		"position": {
+			"x": 346,
+			"y": 979
+		},
+		"colorID": 0
+	},
+	{
+		"title": "apasih",
+		"tags": "",
+		"body": "😂😂😂😂\nUdah deh ya.\nGue tau kok lu cuman nakut nakutin doang.\nLu pasti tau gue ini jago dan berbakat bermain bola kan?\nterus mau pakai alasan iklim iklim bencana bencana biar gue berhenti?\nLaki laki sejati tidak berhenti bro.\nStay focus, bro, stay focus!\n😝😝😝😝😝\n[[ answer: |denial]]",
+		"position": {
+			"x": 639,
+			"y": 1012
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kn",
+		"tags": "",
+		"body": "Bencana mah bisa terjadi kapan aja.\nnebak nebak udah kayak yang ngatur semesta aja lu.\n[[Tapi ada bukti studinya bang|st]]\n[[Tapi itu ilmiah tau bang, ada risetnya|st]]",
+		"position": {
+			"x": -205,
+			"y": 424
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ma",
+		"tags": "",
+		"body": "Yaelah bakal sebesar apa sih?\nBesar ternyata cuman banjir.\nBesar ternyata cuman longsor.\nItumah bencana yang dibesar besarin, biar orang orang berhenti produktif.\nJangan lengah napa bro.\nSetiap waktu lu kebuang kalau ngurusin hal hal ga penting begitu.\nAyo mending join crypto.\n[[ answer: |denial]]",
+		"position": {
+			"x": 232,
+			"y": 347
+		},
+		"colorID": 0
+	},
+	{
+		"title": "st",
+		"tags": "",
+		"body": "Yaelah riset riset.\nGue kasih tau, ya.\nItu tuh propaganda biar lu males malesan.\nNgasih pembenaran buat ga produktif.\nterus ngomong \"ngapain produktif bentar lagi kiamat\"\nJangan gampang kemakan omongan kayak begitu bro.\nKetinggalan lu sama yang lain kalau masih ngurusin kabar burung begitu.\n[[ answer: |denial]]",
+		"position": {
+			"x": -211,
+			"y": 132
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kk",
+		"tags": "",
+		"body": "Eh?\nIya tuh?\nSiapa yang bilang?\nKata siapa?\nSiapa yang ngasih tau kamu?\nKenapa kamu ngasih tau saya?\n[[Pelan pelan kak.|pelan]]\n[[Kak napas kak.|napas]]",
+		"position": {
+			"x": 1680,
+			"y": 245
+		},
+		"colorID": 0
+	},
+	{
+		"title": "iiii",
+		"tags": "",
+		"body": "Tau, perubahan iklim ni yang hujan hujan panas panas ini kan?\nTau saya, kenapa sama perubahan iklim?\n[[Katanya kak perubahan iklim ini bakal bikin bencana dalam waktu dekat.|kat]]\n[[Katanya bakal ada potensi bencana gara gara iklim, kak.|kk]]",
+		"position": {
+			"x": 1973,
+			"y": 300
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kat",
+		"tags": "",
+		"body": "Hah?\nSerius ni?\nBencana ni bencana apa?\nKata siapa? Siapa yang bilang ke kamu?\nNgapain juga kamu bilang ke saya?\nKamu mau nakut nakutin saya?\nJangan gitu lah, banyak lagi urusan saya ni ha.\nJangan lah dibilang bilang gitu.\nKamu menyebar kepanikan.\nGimana kalau benar benar kejadian?\n[[ answer: |worry]]",
+		"position": {
+			"x": 2210,
+			"y": 244
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kaw",
+		"tags": "",
+		"body": "Eh, apa nih kok tiba tiba perubahan iklim?\nTiba tiba bencana?\nKamu dapet info darimana? kok terkesan nakut nakutin ya?\nAduh...\nBoong ya? Boong kan???\n[[ answer: |worry]]",
+		"position": {
+			"x": 1594,
+			"y": 1010
+		},
+		"colorID": 0
+	},
+	{
+		"title": "de",
+		"tags": "",
+		"body": "Eh?\nPercaya??\nYa percaya sih?? itu kan ilmiah, ada teorinya.\nTapi emang kenapa sama perubahan iklim.\n[[Kabarnya sih bakal ada bencana akibat perubahan iklim kak.|hah]]\n[[Ada paper yang bilang kalau bentar lagi bakal ada bencana gara gara itu kak|hah]]",
+		"position": {
+			"x": 1895,
+			"y": 1015
+		},
+		"colorID": 0
+	},
+	{
+		"title": "hah",
+		"tags": "",
+		"body": "Hah?\nKok?\nTiba tiba banget? Kamu dapet infonya dari mana?\nAduh gimana ya... Harus banget nih bencana sekarang?\n[[ answer: |worry]]",
+		"position": {
+			"x": 2176,
+			"y": 946
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gaduh",
+		"tags": "",
+		"body": "<<Marah>> \nYaaaa kurang lebih itu lah!\n<<Ragu>>\nIntinya, orang orang menganggap iklim itu sebagai isu sampingan.\nMereka ngerti kalau bumi ini makin panas, kalau cuaca makin ga stabil.\nTapi mereka memilih untuk tidak menganggap serius hal itu.\n<<Biasa>>\nMereka bakal ngerasa aneh kalau ada yang tiba tiba bahas iklim ke mereka.\nDi masyarakat, topik tentang perubahan iklim itu adalah topik yang canggung.\n[[Ngomongnya kayak dari pengalaman sendiri nih|pengalaman]]\n[[...Bapak udah gagal berapa kali?|gagal]]",
+		"position": {
+			"x": 2687,
+			"y": -794
+		},
+		"colorID": 0
+	},
+	{
+		"title": "qw",
+		"tags": "",
+		"body": "<<Marah>> \nAda tadi di opening, makanya jangan skip skip!\n[[ answer: |gaduh]]",
+		"position": {
+			"x": 2422,
+			"y": -784
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pengalaman",
+		"tags": "",
+		"body": "Ugh, bukan pengalaman yang bagus sih, masyarakat ga siap dengan data data.\n[[ answer: |huzz_1]]",
+		"position": {
+			"x": 2437,
+			"y": -1072
+		},
+		"colorID": 0
+	},
+	{
+		"title": "gagal",
+		"tags": "",
+		"body": "...\nSaya berhenti ngitung di sepuluh...\n[[ answer: |huzz_1]]",
+		"position": {
+			"x": 2877,
+			"y": -1086
+		},
+		"colorID": 0
+	},
+	{
+		"title": "huzz_1",
+		"tags": "",
+		"body": "<<Ragu>> \nPadahal saya pengen nyobain teori komunikasi perubahan iklim yang efektif, tapi selalu berujung gagal. bahkan sebelum saya sempat ngomong…\n[[Wait, Teori komunikasi perubahan iklim?|teori]]\n[[Eh teori apa tadi?|teori]]",
+		"position": {
+			"x": 2641,
+			"y": -1295
+		},
+		"colorID": 0
+	},
+	{
+		"title": "teori",
+		"tags": "",
+		"body": "<<Biasa>> \n???\n[color=#ff0000]Teori Komunikasi Perubahan Iklim.[/color]\nKomunikasi perubahan iklim itu bidang studi interdisipliner yang mencakup banyak bidang tau.\nKomunikasi, psikologi, sosiologi, dan ilmu lingkungan. \nDalam mengomunikasikan perubahan iklim ada 3 hal yang harus diperhatikan.\nPertama, [color=#ff0000]kenali[/color], orang bakal ngerasa aneh kalau diceramahin iklim secara tiba tiba sama orang yang mereka ga kenal.\nKedua, [color=#ff0000]dekati[/color]. Sampaikan perubahan iklim itu dalam topik topik yang dekat dengan mereka. dengan kepribadian mereka, dengan latar belakang mereka. Karena setiap orang punya preferensi berbeda soal topik perubahan iklim.\nKetiga, [color=#ff0000]pahami[/color]. Perhatikan responnya. tetap peka, cari pola komunikasi dari respon respon itu. \n<<Ragu>> \nMemang kedengerannya gampang banget, kita cukup cocok cocokin topik dengan kepribadian.\n<<Biasa>> \nTapi percayalah, manusia itu makhluk yang kompleks.\nTerlebih dalam ranah komunikasi, preferensi mereka bisa saja sangat personal.\n<<Biasa>>\nTapi dengan 3 prinsip ini, kamu harusnya bisa lebih gampang mengomunikasikan iklim tanpa jadi canggung.\n[[Teorinya bagus banget, tapi kok bapak gagal, ya?|huzz_2]]\n[[(dalam hati) Mungkin kendalanya bukan teorinya, tapi pak Hussainnya!|huzz_2]]\n[[Pak, mungkin bapak kendalanya!|huzz_2]]",
+		"position": {
+			"x": 2657,
+			"y": -1522
+		},
+		"colorID": 0
+	},
+	{
+		"title": "huzz_2",
+		"tags": "",
+		"body": "<<Ragu>>\n...\nTerkadang ada kata hati yang ga harus kita omongin, lho.\n[[Eh seru deh mau dong saya.|huzz_3]]\n[[Kayaknya saya mau nyoba deh pak|huzz_3]]\n[[Gimana kalau saya yang nyoba komunikasiin itu pak?|huzz_3]]",
+		"position": {
+			"x": 2776,
+			"y": -1743
+		},
+		"colorID": 0
+	},
+	{
+		"title": "huzz_3",
+		"tags": "",
+		"body": "<<Marah>>\nSaya aja gagal—\n[[Lah, bapak yang gagal kenapa saya yang bapak larang.|Huzz_4]]\n[[Yee, siapa tau bapak doang yang gagal. Saya engga.|Huzz_4]]",
+		"position": {
+			"x": 2897,
+			"y": -1962
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Huzz_4",
+		"tags": "",
+		"body": "<<Marah>> \nBisa apa kamu emangnya!?\n[[Pak, ini emang seharusnya jadi tugas saya ga sih, pak? |huzz_5]]\n[[Pak, stop deh menghalangi niat baik|huzz_5]]\n[[Pak, udah kewajiban saya ini sebenernya pak.|huzz_5]]",
+		"position": {
+			"x": 2737,
+			"y": -2204
+		},
+		"colorID": 0
+	},
+	{
+		"title": "huzz_5",
+		"tags": "",
+		"body": "<<Marah>>\n...\n...\n<<Ragu>>\n...\nKamu naif banget, ya? \nKamu pikir semua tanggung jawab ada di tangan kamu?\n<<Biasa>>\nYaudah sini kamu coba yakinin saya, biar kamu tau gimana susahnya mengonfrontasi orang orang!\n<<Tutorial>>\n...\n...\n...\n...\n...",
+		"position": {
+			"x": 2856,
+			"y": -2425
+		},
+		"colorID": 0
+	},
+	{
+		"title": "HSetuju",
+		"tags": "",
+		"body": "<<Biasa>> \nSecara mengejutkan, kamu lumayan jago juga mengonfrontasi orang.\nSaya bukan tipe orang yang gampang dikonfrontasi, loh.\n[[Tapi tadi itu tutorial doang, pak|tutorr]]\n[[Ah bapak bisa aja.|tutorr]]",
+		"position": {
+			"x": 2843,
+			"y": 212
+		},
+		"colorID": 0
+	},
+	{
+		"title": "tutorr",
+		"tags": "",
+		"body": "<<Ragu>> \nYaaa tetep aja sih.\n<<Biasa>> \nSaya bisa ngeliat potensi kamu.\nBolehlah, kalau kamu ngotot tetap mau mengomunikasikan Galagak ke orang orang, silakan. \nTapi sebelum itu, biar saya jelaskan soal keadaan kita sekarang.\nBiar kamu tau harus mencari siapa siapa saja.\n[[Ayo pak.|dengarkan]]\n[[Saya bisa cari tau sendiri, pak.|sgib]]",
+		"position": {
+			"x": 2963,
+			"y": -8
+		},
+		"colorID": 0
+	},
+	{
+		"title": "dengarkan",
+		"tags": "",
+		"body": "Ada 13 masalah terkait perubahan iklim di Sumatera Barat sekarang, \r\nDiantara itu ada yang menjadi sebab, akibat atau kendala dalam penyampaian perubahan iklim ke masyarakat.\r\n13 masalah itu diantaranya:\r\nDari ranah sumber daya, ada isu ketersediaan air bersih, ketersediaan pangan, serta penggunaan energi listrik berlebih.\r\nDi ranah kemanusiaan ada isu penyebaran bibit penyakit, kesehatan mental dan radiasi sinar matahari.\r\nDi ranah keilmuan, ada isu pengetahuan iklim, teknologi iklim, propaganda iklim, serta iklim dalam media \r\nDi ranah lingkungan ada isu polusi udara, limbah dan sampah, serta emisi kendaraan bermotor.\r\nSementara di ranah bencana, ada isu sosialisasi mitigasi dan evakuasi bencana.\r\nUntuk masing masing masalah, kamu harus mencari satu tokoh representatif yang bisa menjadi perwakilan isu tersebut untuk dikonfrontasi. \r\nJadi kamu harus berkeliling dulu menemukan mereka semua, membangun kepercayaan dengan mereka, lalu sampaikan perubahan iklim ini secara personal.\r\nKamu bisa mengerti itu?\r\n[[Insya Allah.|Ya]]\r\n[[Waduh....|tdk]]",
+		"position": {
+			"x": 3083,
+			"y": -228
+		},
+		"colorID": 0
+	},
+	{
+		"title": "sgib",
+		"tags": "",
+		"body": "Yaudah, intinya ada berbagai pendekatan berbasis masalah terkait perubahan iklim ini.\nKamu bisa mulai masuk mengomunikasikan lewat sana.\nUntuk masing masing masalah, kamu harus mencari satu tokoh representatif yang bisa menjadi perwakilan isu tersebut untuk dikonfrontasi. \nJadi kamu harus berkeliling dulu menemukan mereka semua, membangun kepercayaan dengan mereka, lalu sampaikan perubahan iklim ini secara personal.\nNgerti, kan?\n[[Siap, mengerti.|Ya]]\n[[nganu...|ted]]",
+		"position": {
+			"x": 3333,
+			"y": -198
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Ya",
+		"tags": "",
+		"body": "<<Cut>> \n...\n...\nSip.\nOkedeh.\n...\n<<Hush>> \n...\n...\n<<Sana>> \nYa tunggu apalagi, pergi sana!\nWaktu kita ga banyak, loh!\n<<Batas>> \nLoh, ada batas waktu?\n<<Baca>> \nKamu beneran baca laporan saya semuanya ga sih?\nGalagak memang sifatnya spekulatif.\nTapi ada kalkulasi yang kompleks didalamnya untuk setidaknya menentukan kapan bencana ini akan terjadi.\n<<Kapan>> \nBerapa lama emangnya pak?\n<<Bentar>> \nBentar, let's see...\n<<0>> \n...\n<<1>> \nG...\n<<2>> \nGA...\n<<3>> \nGAL...\n<<4>> \nGALA...\n<<5>> \nGALAG...\n<<6>> \nGALAGA...\n<<7>> \nGALAGAK...\n<<Yep>> \nYep, tujuh hari. Kita punya waktu 7 hari--\n<<tujuh>> \nTujuh hari!!???\n<<Puasa>> \nHah???? Puasa aja sebulan!!\n<<Yey>>\nYang bener aja!??",
+		"position": {
+			"x": 3131,
+			"y": -515
+		},
+		"colorID": 0
+	},
+	{
+		"title": "tdk",
+		"tags": "",
+		"body": "<<Ragu>> \n...\nKamu pura pura bego ya?\n<<Biasa>> \nSaya ulangin deh.\n[[ answer: |dengarkan]]",
+		"position": {
+			"x": 3423,
+			"y": -448
+		},
+		"colorID": 0
+	},
+	{
+		"title": "ted",
+		"tags": "",
+		"body": "<<Ragu>> \n...\nKamu pura pura bego ya?\n<<Biasa>> \nSaya ulangin deh.\n[[ answer: |sgib]]",
+		"position": {
+			"x": 3658,
+			"y": -166
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pelan",
+		"tags": "",
+		"body": "Apalah, ngatur ngatur apalah ini?\nENTJ kamu ya?\nDatang datang iklim, datang datang bencana.\nAduh, Bencana ni bencana apa?\nKenapa belum ada beritanya sampai sekarang?\nKamu bohong ya?\nPemerintah ga sayang lagi ya sama kita?\n[[ answer: |worry]]",
+		"position": {
+			"x": 1576,
+			"y": -79
+		},
+		"colorID": 0
+	},
+	{
+		"title": "napas",
+		"tags": "",
+		"body": "Napas kok, saya napas kok ini.\nKamu kenapa sok tau gitu.\nAduh, Gimana ini gimana. Bencana ni bencana apa?\nKenapa belum ada beritanya sampai sekarang?\nKamu bohong ya?\nPemerintah ga sayang lagi ya sama kita?\n[[ answer: |worry]]",
+		"position": {
+			"x": 1801,
+			"y": -79
+		},
+		"colorID": 0
+	}
+]

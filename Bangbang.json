@@ -1,0 +1,22 @@
+[
+	{
+		"title": "bangbang",
+		"tags": "",
+		"body": "Hai.\nAku Bambang, NPC game iklim dari masa depan.\nSelamat datang di campaign mode yah.\nDi Campaign mode, kamu akan diberikan beberapa pertanyaan untuk menyesuaikan kepribadian kamu dengan 13 karakter utama yang ada di Galagak.\nJawab aja pertanyaannya biar bisa tau kamu akan bermain sebagai siapa.\nSiap untuk memulai?\n<<yaudah>> \n",
+		"position": {
+			"x": 435,
+			"y": 251
+		},
+		"colorID": 0
+	},
+	{
+		"title": "udah_mampir",
+		"tags": "",
+		"body": "Anjay mampir lagi.\nSiap untuk memulai?",
+		"position": {
+			"x": 657,
+			"y": 247
+		},
+		"colorID": 0
+	}
+]

@@ -1,0 +1,184 @@
+/* ============================================================================
+   npc-quest.css — NPC pemberi quest di Siteba.
+
+   Tiga bagian di dalam satu panggung 1920 x 1080 (diskalakan oleh
+   npc-quest.js mengikuti kanvas, sama seperti HUD dan Papan Kota):
+     1. .nq-petunjuk   pil "F  Bicara" di atas kepala warga.
+     2. .nq-toast      pemberitahuan "QUEST BARU" / "QUEST SELESAI".
+     3. .nq-tirai      tirai hitam saat hari berganti (fade out / fade in).
+
+   Kotak dialog warga tidak lagi ada di sini: dialog memakai objek dialog
+   bawaan game (menu/dialog-bawaan.js), sama seperti dialog Galih.
+
+   Palet mengikuti desain JEJAK:
+     tinta #161C29 · krem #FFFCF2 · merah #D9243C · biru #1E37BA · kuning #FFD267
+   ========================================================================== */
+
+#jejak-npc {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  z-index: 2147482200;
+  display: none;
+  pointer-events: none;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#jejak-npc.nq-tampil,
+#jejak-npc.nq-aktif,
+#jejak-npc.nq-toast-on {
+  display: block;
+}
+
+#jejak-npc .nq-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------- petunjuk "F Bicara" */
+
+#jejak-npc .nq-petunjuk {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px 9px 10px;
+  transform: translate(-50%, -100%);
+  background: rgba(22, 28, 41, 0.9);
+  border: 3px solid #161C29;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 rgba(22, 28, 41, 0.3);
+  opacity: 0;
+  /* Pil hanya bisa diklik saat benar-benar tampil. Kalau tidak, kotak
+     transparan ini akan mencuri klik dari kanvas. */
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+#jejak-npc .nq-petunjuk.nq-dekat {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 6px));
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#jejak-npc .nq-petunjuk .nq-teks {
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: 0.3px;
+  color: #FFFCF2;
+  white-space: nowrap;
+}
+
+/* Tombol kunci bergaya stiker. */
+#jejak-npc .nq-tombol {
+  display: inline-block;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  background: #FFD267;
+  border: 3px solid #161C29;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #161C29;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 21px;
+  line-height: 28px;
+  text-align: center;
+  color: #161C29;
+}
+
+/* --------------------------------------------------------------- dialog */
+
+/* Dialog warga TIDAK lagi memakai overlay HTML. Ia memakai objek dialog
+   bawaan game (letterbox, potret besar, gelembung bicara, papan nama merah)
+   lewat menu/dialog-bawaan.js — tampilannya sama dengan dialog Galih -
+   Tukang Fotokopi. Jadi tidak ada gaya dialog di berkas ini. */
+
+/* --------------------------------------------------------------- toast */
+
+#jejak-npc .nq-toast {
+  position: absolute;
+  left: 50%;
+  top: 208px;
+  min-width: 380px;
+  padding: 14px 30px 16px;
+  box-sizing: border-box;
+  transform: translate(-50%, -14px);
+  background: rgba(22, 28, 41, 0.94);
+  border: 3px solid #FFD267;
+  border-radius: 12px;
+  box-shadow: 0 8px 0 rgba(10, 14, 22, 0.35);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#jejak-npc .nq-toast.nq-tampil {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#jejak-npc .nq-toast-judul {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: #FFD267;
+}
+
+#jejak-npc .nq-toast-isi {
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #FFFCF2;
+}
+
+#jejak-npc .nq-toast-kecil {
+  margin-top: 7px;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: #A7B0C2;
+}
+
+/* --------------------------------------------------------- tirai ganti hari */
+
+/* Tirai hitam selebar panggung untuk jeda cerita saat hari berganti. Root
+   ditampilkan lewat kelas .nq-tirai karena tanpa itu display-nya masih none
+   (root hanya tampil saat .nq-tampil / .nq-aktif). */
+#jejak-npc.nq-tirai {
+  display: block;
+}
+
+#jejak-npc .nq-tirai {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: #050B14;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms ease;
+}
+
+#jejak-npc .nq-tirai.nq-tirai-tutup {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Selama hari berganti, pil "F Bicara" tidak boleh ikut terlihat di atas
+   tirai. */
+#jejak-npc.nq-sibuk .nq-petunjuk {
+  opacity: 0;
+}

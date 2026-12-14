@@ -1,0 +1,252 @@
+[
+	{
+		"title": "Asmawi_Intro",
+		"tags": "",
+		"body": "<<Ragu>> \n...\n...Kenapa nih?\n[[Kenapa apanya.|Apanya]]\n[[Mandi bang.|Mandi]]",
+		"position": {
+			"x": 437,
+			"y": 252
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Apanya",
+		"tags": "",
+		"body": "<<Ragu>> \nKenapa kamu deketin saya?\nKalau kamu mau nyari kos, kosan saya udah penuh. Kamu telat.\n[[Yeu kocak siapa juga yang nyari kosan.|kosan]]\n[[Sebenernya saya lagi nyari orang, bang.|orang]]",
+		"position": {
+			"x": 199,
+			"y": 40
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Mandi",
+		"tags": "",
+		"body": "<<Marah>> \nGimana mau mandi kalau beberapa hari belakangan airnya mati terus!\n<<Ragu>> \nLagipula...\n[[Sumber|sumber]]",
+		"position": {
+			"x": 776,
+			"y": 32
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kosan",
+		"tags": "",
+		"body": "<<Marah>> \nTerus ngapain kesini kalau ga nyari kosan!\nBikin orang kesel aja.\n[[Emangnya masih ada kamar kosong?|kamar]]\n[[Kalem lah, jangan marah marah terus.|misuh]]",
+		"position": {
+			"x": -18,
+			"y": -208
+		},
+		"colorID": 0
+	},
+	{
+		"title": "orang",
+		"tags": "",
+		"body": "...\nKamu intel?\nNgapain kamu intelin kosan saya, isinya cuman mahasiswa yang bayar uang kos ngadat terus.\nSama kayak Air PDAM di kosan ini, udah 3 hari macet ga bisa keluar.\nGara gara kemarau ini, sialan.\n[[Misuh misuh terus. kalem dong.|misuh]]\n[[Udah nyoba nyari sumber air lain belom?|sumber]]",
+		"position": {
+			"x": 539,
+			"y": -180
+		},
+		"colorID": 0
+	},
+	{
+		"title": "misuh",
+		"tags": "",
+		"body": "<<Marah>> \nSaya udah paling kalem ini!\n<<Ragu>> \nCoba aja kalau kamu disuruh mengelola kos kosan, terus kosan kamu airnya mati terus, penghuninya komplain terus.\nSementara yang salah ya sumber airnya, udah kering banget ini. \nKemarau di Padang emang harus dihentikan, soalnya sampai kapan kita mau mandi sama debu?\n[[Asmawidone|Asmawi_done]]",
+		"position": {
+			"x": 659,
+			"y": -400
+		},
+		"colorID": 0
+	},
+	{
+		"title": "sumber",
+		"tags": "",
+		"body": "<<Ragu>> \nIni bukan perkara sumber airnya lagi.\nSoalnya ga cuman disini yang airnya mati. \nEmang di kota Padang ini yang harus diturunkan hujan, kemarau bikin kita semua mandi pakai debu.\nUdah nyoba impor air dari daerah lain, belum sehari juga udah habis.\nKebutuhan buat air memang sepenting itu.\n<<Biasa>> \n...\n[[asmawi|Asmawi_done]]",
+		"position": {
+			"x": 879,
+			"y": -400
+		},
+		"colorID": 0
+	},
+	{
+		"title": "kamar",
+		"tags": "",
+		"body": "<<Biasa>> \nGaada sih.\nUdah penuh, kebanyakan isinya mahasiswa akhir. sama ada satu mahasiswa pindahan, tapi dia jarang keluar. Palingan malam baru keluar kosan dia.\nGatau kenapa mereka masih betah di kosan yang airnya mati terus kayak kosan ini.\nSaya aja bingung ngelolanya.\n[[Bikin sumur bikin sumur.|sumber]]\n[[Saya mempertimbangkan buat masuk sini padahal.|pindah]]",
+		"position": {
+			"x": 102,
+			"y": -428
+		},
+		"colorID": 0
+	},
+	{
+		"title": "pindah",
+		"tags": "",
+		"body": "<<Ragu>> \nJujur, saya selaku pemilik kos gapapa banget kalau kamu mau ngekos disini seandainya kosong.\nTapi, dengan ketersediaan air yang ampas banget kayak sekarang, kayaknya kamu jangan ngarep lebih deh.\nSaya sih jujur jujuran aja ketimbang kamu malah ngeluh belakangan.\n...\n<<Marah>>\nLagian...\n[[Sumber|sumber]]",
+		"position": {
+			"x": 442,
+			"y": -648
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_done",
+		"tags": "",
+		"body": "Kamu mahasiswa ya?\nKira kira kamu ada saran apa soal masalah ini?\n<<Marah>> \nSaya yakin betul ini bukan masalah sumber dayanya, tapi masalah cuacanya!\nMemang sih, kita harus pandai berhemat, tapi berhemat air di kota yang dekat dengan pantai??\nDi kota yang setiap hari liat air dan ombak??\nAda yang salah dengan air tanah ini.\n<<Ragu>> \n...\n<<Biasa>> \nItulah, saya lanjut ngurus air ini dulu.\nSaya Asmawi.\nNanti kita lanjut ngobrol lagi, soalnya saya tau betul masalahnya dari mana, tapi gatau gimana biar terselesaikan.\n<<Snap>>\nKamu dan [color=#4e38f4]Asmawi Kosman[/color] baru saja menjadi kenalan!\nTerus berinteraksi dengan Asmawi untuk mengomunikasikan isu terkait [color=#ac0b0b]Ketersediaan Air Bersih[/color]!",
+		"position": {
+			"x": 779,
+			"y": -622
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_1",
+		"tags": "",
+		"body": "<<Ragu>> \nSore.\n...\nKalau kamu bertanya airnya masih mati apa engga, jawabannya masih.\nHidup bentar sih, itupun terlalu kecil buat bangsa yang besar.\nSaya udah kehabisan akal, jadi anak kosan saya suruh mandi ke pinggir kota semua.\nKapan ya kemarau ini bakal berakhir?\n[[konfront|konfront]]",
+		"position": {
+			"x": 1211,
+			"y": -579
+		},
+		"colorID": 0
+	},
+	{
+		"title": "konfront",
+		"tags": "",
+		"body": "[i][color=#999999](Sepertinya kamu bisa berinteraksi dengan Asmawi sekarang! Ayo habiskan waktu dengan Asmawi, atau konfrontasi dirinya!)[/color][/i]\n<<confront>> \n[i][color=#999999](Sepertinya kamu bisa mengonfrontasi Arum pagi ini, Ayo konfrontasi dia langsung, atau mempelajari situasi terlebih dahulu dengan pemanasan!)[/color][/i]",
+		"position": {
+			"x": 1331,
+			"y": -799
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_4_1",
+		"tags": "",
+		"body": "<<Biasa>>\nMalam.\n...\nSaya sering kesini buat melamun. \nTapi lambat laun jadi agak ngeselin soalnya ada air dimana mana, sementara kos saya kesusahan air.\n<<Ragu>> \nAndai air sebanyak ini bisa dipakai buat hidup sehari hari daripada tiap hari menghempas batu karang.\n[[konfront|konfront]]",
+		"position": {
+			"x": 1457,
+			"y": -580
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_2",
+		"tags": "",
+		"body": "<<Ragu>> \nHmm???\nKamu ya, Kevin?\n<<Biasa>> \nSaya baru bangun… Semalem begadang sampai subuh, terus tidur pagi, tahu-tahu udah sore.\n...\nUuuh...\nKamu mau ngomongin sesuatu kah?\nBoleh aja sih. Tapi pelan-pelan ya… kepala saya masih berat.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1215,
+			"y": -336
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_3",
+		"tags": "",
+		"body": "<<Ragu>> \nSaya gak nyangka udah sore gini kamu masih jalan.\nAnak muda energinya kuat, ya.\n<<Biasa>> \nkamu mau ngobrol, kah?\nCepet ya, keburu magrib tar.\nSaya mau keliling nyari tempat mandi soalnya.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1212,
+			"y": -103
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_4",
+		"tags": "",
+		"body": "<<Biasa>> \nSore-sore gini suara motor mulai jarang.\nTadi siang rame banget, kayak pasar nih tat tet tot tat tet tot.\nSekarang sih udah sepi.\nJadi kalau kamu mau ngobrol, pas lah. Emang udah jamnya santai ini.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1205,
+			"y": 129
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_5",
+		"tags": "",
+		"body": "<<Biasa>>\nKamu harus kesini sih kalau udah malam, Kevin.\nKadang Rino baru keluar kalau udah malam.\nKasihan dia gaada temen ngobrol, saya kalau udah malem mah di Taplau.\nSekali sekali cek kesini ya kalau udah malem!\nTapi sekarang kamu mau ngapain nih?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1208,
+			"y": 374
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_6",
+		"tags": "",
+		"body": "<<Biasa>> \nTadinya saya lagi duduk di dapur, cuma mandang jendela.\nGak ngapa-ngapain.\nAda kalanya hidup tuh ya cuma... duduk aja.\n...\n<<Marah>>\nGa, Saya aslinya nunggu air nyala!\nSaya mau mandi!!!\nugggghhh\n...\n<<Ragu>>\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1207,
+			"y": 618
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_3_7",
+		"tags": "",
+		"body": "<<Kaget>>\n...\nLha lha.\nKenapa ini cuacanya?\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1202,
+			"y": 887
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_4_2",
+		"tags": "",
+		"body": "<<Biasa>>\nMalam.\n...\nKamu ngapain sih malem malem gini ke pantai?\nMau disengat ubur ubur?\n...\nSaya?\nGaada sih, Kok kamu jadi ngurusin saya?\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1461,
+			"y": -338
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_4_3",
+		"tags": "",
+		"body": "<<Biasa>>\nMalam.\nKamu udah ngecek daerah Kosan? Udah ketemu Rino belum?\nSelama persediaan air di kosan menipis, khusus buat Rino, kita isiin air galon.\nKasihan pak kulitnya.\nSeenggaknya buat bersihin kulitnya yang melepuh itu.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1447,
+			"y": -101
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_4_4",
+		"tags": "",
+		"body": "<<Biasa>> \nSaya liat kamu ini jalan terus tiap hari.\nBagus sih... anak muda mah harus banyak gerak. \nTapi jangan sampai lupa duduk, ya!.\nDuduk itu bukan malas, duduk itu istirahat.\n...\nSaya suka tuh istirahat.\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1454,
+			"y": 140
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_4_5",
+		"tags": "",
+		"body": "<<Biasa>>\nKamu asal mana sih?\nBatusangkar?\n...\nBanyak ya air disana?\nAh, Saya dulu di kampung mandi 3 kali sehari.\nMandi di sungai, seru.\n<<Ragu>> \nDisini mah boro boro, air seember dibagi sekos.\nHidup sejam, mati 3 hari.\nApalah Apalah...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1456,
+			"y": 367
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Asmawi_4_6",
+		"tags": "",
+		"body": "<<Biasa>>\nMalam.\n...\nSaya sering kesini buat melamun. \nTapi lambat laun jadi agak ngeselin soalnya ada air dimana mana, sementara kos saya kesusahan air.\n<<Ragu>> \nAndai air sebanyak ini bisa dipakai buat hidup sehari hari daripada tiap hari menghempas batu karang.\n[[konfront|konfront]]",
+		"position": {
+			"x": 1454,
+			"y": 608
+		},
+		"colorID": 0
+	},
+	{
+		"title": "4_7",
+		"tags": "",
+		"body": "<<Kaget>>\n...\n...\nIni kenapa???\n...\n[[ answer: |konfront]]",
+		"position": {
+			"x": 1447,
+			"y": 882
+		},
+		"colorID": 0
+	}
+]
