@@ -1,21 +1,3 @@
-/* ============================================================================
-   gerak-karakter.js — gerak Kevin di scene "Ingame Eksplor".
-
-   Logika fitur yang dulu tertanam sebagai event GDJS generated di code4.js
-   (eventsList1..eventsList7 + blok kecepatan/batas di eventsList461) dipindah
-   dan ditulis ulang di sini supaya gampang dibaca dan diubah. Berkas GDJS
-   generated-nya sendiri sekarang ada di script/engine/code4.js.
-
-   Yang diatur modul ini (dipanggil code4.js lewat gerakKarakter(runtimeScene)):
-   - Tombol jalan: A / panah kiri dan D / panah kanan.
-   - Animasi Walk / Idle dan arah hadap (Flippable).
-   - Kecepatan jalan Kevin: 600 px.
-   - Batas kiri/kanan Kevin: Kasih_Angka (indeks 5) dan kasih_angka2 (indeks 6).
-   - Kunci gerak saat dialog/debat: variabel scene ngomong (indeks 8).
-   - Pergeseran panorama kota: objek Front/Black/Pohohon dengan Right_Value
-     (indeks 4) sebagai posisi paling kiri panorama.
-   - Langkah kaki: suara langkah.ogg tiap 0,34 detik selama Kevin berjalan.
-   ========================================================================== */
 
 (function () {
   'use strict';
