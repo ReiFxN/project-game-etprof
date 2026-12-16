@@ -1,30 +1,3 @@
-/* ============================================================================
-   peta-dua.js — peta kedua "Bazar" dan perpindahan lewat ujung peta.
-
-   Fitur:
-   - Di Siteba, kalau Kevin jalan terus ke kanan sampai panorama kota mentok dan
-     Kevin sampai di tepi kanan layar, pemain otomatis pindah ke peta kedua:
-     "Bazar" (latar Figma "JEJAK - Latar bazar festival").
-   - Sebaliknya, di Bazar, jalan ke kiri sampai tepi kiri mengembalikan pemain
-     ke ujung kanan Siteba.
-   - Nama lokasi di plakat HUD ikut berubah karena memakai Location_Now.
-
-   Catatan teknis:
-   - Latar kota digambar oleh objek GDevelop "Front". Animasi panorama untuk
-     Bazar dibuat saat runtime (bukan di data.js) dengan menambahkan satu
-     SpriteAnimation ke animator Front. Teksturnya diambil dari berkas
-     menu/assets/kota/bazar.webp.
-   - Gambar bazar baru dimuat saat pemain mendekati ujung kanan Siteba, jadi
-     menu utama tetap ringan.
-   - Pergeseran panorama memakai mekanisme asli code4.js: variabel scene nomor
-     4 (Right_Value) adalah posisi paling kiri objek Front. Nilai -5940 sama
-     dengan Siteba karena panoramanya sama-sama 8052 px.
-   - Perpindahan ditutup tirai hitam sebentar supaya tidak terasa melompat.
-   - Petunjuk kecil "Jalan terus ke Bazar" / "Balik ke Siteba" muncul saat Kevin
-     mentok di ujung peta, jadi pemain tahu batas peta bukan jalan buntu.
-   - Semua ukuran memakai piksel desain 1920 x 1080.
-   ========================================================================== */
-
 (function () {
   'use strict';
 
