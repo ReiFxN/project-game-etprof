@@ -1,21 +1,3 @@
-/* ============================================================================
-   debat-warga.js — isi debat untuk warga pemberi quest.
-
-   Warga quest tidak punya babak cerita, jadi isi debat mereka ditulis di sini
-   dan diserahkan ke debate.js lewat opsi `data`.
-   Tipenya "Warga": tidak menambah hitungan babak cerita dan tidak menggeser
-   hari, dan koinnya dihitung dari jumlah jawaban tepat (bukan selalu penuh).
-
-   Enam warga, dua tahap quest:
-     tahap 1 (hari 1): agus (warga sekitar), remi (petugas kebersihan),
-                       rian (pedagang bazar)
-     tahap 2 (hari 2): tatang (pemuda karang taruna), mamak (warga),
-                       ilham (panitia festival)
-
-   Potret memakai berkas gambar warga sendiri: `debat-<id>.png` (kanvas
-   1920 x 1080, warga di kanan bawah) untuk layar debat, dan `potret-<id>.png`
-   (kanvas 1080 x 1920, dada sampai paha) untuk objek NPQuest_Bust di dialog.
-   ========================================================================== */
 (function () {
   'use strict';
 
