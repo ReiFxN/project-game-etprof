@@ -1,14 +1,3 @@
-/* ============================================================================
-   main-menu.css — tampilan menu utama JEJAK (menggantikan scene Main_Menu
-   bawaan GDevelop).
-
-   Semua ukuran di bawah ini memakai piksel desain: panggungnya 1672 x 941,
-   persis frame Figma "JEJAK · Main menu". Lapisan luar men-skala panggung itu
-   supaya pas di jendela berapa pun, jadi proporsinya tidak pernah melar.
-
-   Pemilik file ini: Azka. Kalau mengubah desain, ubah di Figma dulu.
-   ========================================================================== */
-
 @font-face {
   font-family: 'JEJAK Inter';
   font-style: italic;
