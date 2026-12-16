@@ -1120,7 +1120,8 @@ fitur/                  # modul fitur utama (kode buatan sendiri)
     debate.css          # tampilan overlay debat konfrontasi
     argumen.js          # klasifikasi jenis argumen (browser + backend)
   gerak-karakter/       # gerak karakter Kevin di Ingame Eksplor
-    code4.js            # event scene: jalan, animasi, batas, kunci dialog, kamera/panorama
+    gerak-karakter.js   # logika gerak: jalan kiri/kanan, animasi, batas, kunci dialog, panorama
+                        # (event scene GDJS generated-nya ada di script/engine/code4.js)
   pindah-scene/         # pindah scene/peta + simpan lokasi
     transisi.js         # tirai pindah layar + penjaga klik ganda (modul scene-save)
     peta-dua.js         # peta kedua (Bazar) + perpindahan lewat ujung peta
@@ -1155,7 +1156,7 @@ menu/                   # overlay & modul gameplay lain
   assets/audio/         # 4 lagu latar JEJAK (musik-menu, musik-kota, musik-debat, musik-akhir)
 
 script/engine/data.js   # project data (scene, objek, resource) - sumber kebenaran
-script/engine/code8,9,11,13,15,26.js # logika event scene lain (UTF-8; code11.js disesuaikan untuk START)
+script/engine/code4,8,9,11,13,15,26.js # event scene GDJS (Ingame Eksplor, Main_Menu, About, Ending, pause, dll.)
 script/engine/          # runtime GDJS (gd.js, runtimegame.js, scenestack.js, ...) + ekstensi event
 assets/images/          # gambar game (latar, karakter, NPC, potret, ikon lama)
 assets/audio/           # efek suara + musik bawaan game
