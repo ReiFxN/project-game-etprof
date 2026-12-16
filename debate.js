@@ -24,9 +24,7 @@
 
   var DATA = window.GALAGAK_DEBATE_DATA || {};
   var BATTLE_SCENES = {
-    'confront scene': true,
-    'confront_Campaign': true,
-    'Tutorial_confront': true
+    'confront scene': true
   };
 
   var BG_MAP = {
@@ -148,10 +146,9 @@
   }
 
   function opponentDataFor(tipe, babak) {
-    if (tipe === 'Tutorial') return DATA.tutorial;
     var n = Math.round(Number(babak) || 1);
     if (n < 1 || n > 13) n = 1;
-    return DATA[String(n)] || DATA.tutorial || null;
+    return DATA[String(n)] || DATA['1'] || null;
   }
 
   // Setiap lawan cerita harus punya lima argumen. `debate-data.js` menulis dua
@@ -165,7 +162,7 @@
     if (meta && meta.tipe === 'Warga') return data;
     var bank = window.GALAGAK_DEBAT_TAMBAHAN;
     if (!bank) return data;
-    var kunci = meta && meta.tipe === 'Tutorial' ? 'tutorial' : String(meta ? meta.babak : 1);
+    var kunci = String(meta ? meta.babak : 1);
     var tambahan = bank[kunci];
     if (!Array.isArray(tambahan) || !tambahan.length) return data;
     var asli = Array.isArray(data.rounds) ? data.rounds : [];
@@ -464,6 +461,8 @@
     meterAnim: 0,
     onWin: null,
     onFail: null,
+    // ID lawan untuk pencatatan laporan dampak (diisi openDebate/openWarga).
+    npcId: '',
     // Skor debat warga: jumlah jawaban "strong" dari jumlah argumen yang
     // dijawab. Dipakai untuk menghitung koin sebagian.
     benar: 0,
@@ -837,7 +836,7 @@
   // pembelanjaan koin ada di modul Papan Kota (menu/kota-papan.js).
   // "Warga" = debat warga pemberi quest (menu/debat-warga.js). Debat ini juga
   // debat cerita yang sesungguhnya, jadi tetap memberi koin.
-  var TIPE_BERI_KOIN = { Real: true, Tutorial: true, Warga: true };
+  var TIPE_BERI_KOIN = { Real: true, Warga: true };
 
   function tambahKoin(jumlah) {
     var papan = window.__galagakPapan;
@@ -993,6 +992,7 @@
 
     var onFail = S.onFail;
     var stat = statistikDebat();
+    catatHasilDebatLaporan('fail', stat);
     S.onFail = null;
     if (onFail) {
       try {
@@ -1024,6 +1024,91 @@
   }
 
   /* ------------------------------------------------------------- game flow */
+
+  // Jenis debat untuk backend laporan: warga (quest), simulasi (latihan),
+  // atau real (lawan cerita).
+  function jenisDebatLaporan() {
+    var tipe = S.meta ? S.meta.tipe : '';
+    if (tipe === 'Warga') return 'warga';
+    if (tipe === 'Simulasi') return 'simulasi';
+    return 'real';
+  }
+
+  function idLawanLaporan() {
+    if (S.npcId) return S.npcId;
+    var nama = S.data && S.data.name ? String(S.data.name) : 'lawan';
+    var slug = nama.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    if (!slug) slug = 'lawan';
+    if (S.meta && S.meta.babak) slug += '-' + S.meta.babak;
+    return slug;
+  }
+
+  function hariLaporan(api) {
+    try {
+      if (api && typeof api.hariSekarang === 'function') {
+        var h = api.hariSekarang();
+        if (h >= 1 && h <= 3) return h;
+      }
+    } catch (e) { /* noop */ }
+    return 1;
+  }
+
+  // Catat argumen yang dipilih ke backend laporan dampak. Tidak memblokir
+  // jalannya debat: kegagalan jaringan hanya menjadi console.warn.
+  function catatKeputusanLaporan(choice) {
+    try {
+      var api = window.__jejakApi;
+      if (!api || typeof api.catatKeputusan !== 'function') return;
+      if (!S.data || !choice) return;
+      var kind = jenisDebatLaporan();
+      var hari = hariLaporan(api);
+      var ronde = S.round + 1;
+      var npcId = idLawanLaporan();
+      var data = {
+        npcId: npcId,
+        npcName: S.data.name || 'Warga',
+        gameDay: hari,
+        kind: kind,
+        roundNumber: ronde,
+        argumentText: choice.text || '',
+        quality: choice.quality || 'okay',
+        trustDelta: Number(choice.trust) || 0,
+        careDelta: Number(choice.care) || 0
+      };
+      // Debat warga hanya sekali per warga/hari; eventId tetap membuat
+      // kiriman ulang (retry) idempoten.
+      if (kind === 'warga') data.eventId = 'dec-' + npcId + '-d' + hari + '-r' + ronde;
+      api.catatKeputusan(data);
+    } catch (e) {
+      console.warn('[GalagakDebate] Gagal mencatat keputusan ke server:', e);
+    }
+  }
+
+  function catatHasilDebatLaporan(hasil, stat) {
+    try {
+      var api = window.__jejakApi;
+      if (!api || typeof api.catatDebat !== 'function') return;
+      if (!S.data) return;
+      var kind = jenisDebatLaporan();
+      var hari = hariLaporan(api);
+      var npcId = idLawanLaporan();
+      var data = {
+        npcId: npcId,
+        npcName: S.data.name || 'Warga',
+        gameDay: hari,
+        kind: kind,
+        result: hasil === 'win' ? 'win' : 'fail',
+        correctAnswers: Number(stat && stat.benar) || 0,
+        totalAnswers: Number(stat && stat.jawab) || 0,
+        rounds: Number(stat && stat.ronde) || 0
+      };
+      if (kind === 'warga') data.eventId = 'deb-' + npcId + '-d' + hari;
+      api.catatDebat(data);
+    } catch (e) {
+      console.warn('[GalagakDebate] Gagal mencatat hasil debat ke server:', e);
+    }
+  }
+
   function applyChoice(choice) {
     var oldTrust = S.trust;
     var oldCare = S.care;
@@ -1044,6 +1129,8 @@
     updatePips();
     spawnDelta('trust', dTrust);
     spawnDelta('care', dCare);
+
+    catatKeputusanLaporan(choice);
 
     if (choice.quality === 'strong') {
       sfx('strong');
@@ -1135,32 +1222,6 @@
     var gv = game.getVariables();
     var tipe = meta.tipe;
 
-    if (tipe === 'Tutorial') {
-      try {
-        // Tutorial_confront asli menandai global 28 saat dialog "Done".
-        // Flag ini yang memicu dialog HSetuju setelah tutotrial di-resume.
-        gv.getFromIndex(28).setBoolean(true);
-      } catch (e) {
-        console.warn('[GalagakDebate] Gagal menandai tutorial selesai:', e);
-      }
-      try {
-        var scene = meta.sourceScene || getCurrentScene();
-        var id = 0;
-        if (scene) {
-          try {
-            var idVar = scene.getVariables().get('ID_Pembicara');
-            if (idVar) id = idVar.getAsNumber();
-          } catch (e) {
-            id = 0;
-          }
-        }
-        gv.getFromIndex(17).getChild(String(id)).setBoolean(false);
-      } catch (e) {
-        console.warn('[GalagakDebate] Gagal reset status tutorial:', e);
-      }
-      return;
-    }
-
     // Debat warga (tipe "Warga") bukan bagian dari 13 babak cerita, jadi ia
     // tidak boleh menambah penghitung tipe lawan maupun bendera Saiyo.
     var counter = tipe === 'Warga' ? undefined : TYPE_COUNTER[S.data.type];
@@ -1201,8 +1262,6 @@
       // Debat warga pemberi quest: sama seperti Real, pemain tetap berdiri di
       // tempat ia berdebat. Kemajuan quest diurus menu/npc-quest.js lewat
       // callback onWin.
-    } else if (tipe === 'Campaign') {
-      requestOriginalScene('Main_Menu');
     } else {
       requestOriginalScene('Phase');
     }
@@ -1217,15 +1276,9 @@
     var tipe = S.meta ? S.meta.tipe : 'Simulasi';
     var veilTitleText = 'KONFRONTASI SELESAI';
     var veilSubText = 'MELANJUTKAN CERITA';
-    if (tipe === 'Tutorial') {
-      veilTitleText = 'LATIHAN SELESAI';
-      veilSubText = 'KEMBALI KE CERITA';
-    } else if (tipe === 'Real') {
+    if (tipe === 'Real') {
       veilTitleText = 'SEPAKAT';
       veilSubText = 'LANJUT BERJALAN';
-    } else if (tipe === 'Campaign') {
-      veilTitleText = 'KAMPANYE SELESAI';
-      veilSubText = 'KEMBALI KE MENU';
     } else if (tipe === 'Simulasi') {
       veilTitleText = 'KONFRONTASI SELESAI';
       veilSubText = 'LANJUT BERJALAN';
@@ -1245,6 +1298,7 @@
     // dulu lalu dikosongkan supaya tidak terpanggil dua kali.
     var onWin = S.onWin;
     var stat = statistikDebat();
+    catatHasilDebatLaporan('win', stat);
     S.onWin = null;
     if (onWin) {
       try {
@@ -1255,13 +1309,6 @@
     }
 
     window.setTimeout(function () {
-      try {
-        if (tipe === 'Tutorial' && S.meta && S.meta.sourceScene && S.meta.sourceScene.onResume) {
-          S.meta.sourceScene.onResume();
-        }
-      } catch (e) {
-        /* noop */
-      }
       try {
         game.pause(false);
       } catch (e) {
@@ -1287,11 +1334,7 @@
     var gv = game.getVariables();
     var tipe = overrides && overrides.tipe;
     if (!tipe) {
-      // Nama scene lebih pasti daripada Tipe_Tarung: tutorial & campaign
-      // memakai scene khusus, sementara confront scene dipakai Simulasi/Real.
-      if (sceneName === 'Tutorial_confront') tipe = 'Tutorial';
-      else if (sceneName === 'confront_Campaign') tipe = 'Campaign';
-      else tipe = safeString(gv.getFromIndex(15), '');
+      tipe = safeString(gv.getFromIndex(15), '');
       if (!tipe) tipe = 'Simulasi';
     }
     var babak = overrides && overrides.babak;
@@ -1299,8 +1342,7 @@
       babak = safeNumber(gv.getFromIndex(14), 1);
     }
     babak = Math.round(Number(babak) || 0);
-    if (tipe === 'Tutorial') babak = 0;
-    if (tipe !== 'Tutorial' && (babak < 1 || babak > 13)) babak = 1;
+    if (babak < 1 || babak > 13) babak = 1;
 
     var location = overrides && overrides.location;
     if (!location) location = safeString(gv.getFromIndex(9), 'Siteba');
@@ -1344,6 +1386,7 @@
 
     S.meta = meta;
     S.data = data;
+    S.npcId = (overrides && overrides.npcId) || (data && data.id) || '';
     S.onWin = (overrides && overrides.onWin) || null;
     S.onFail = (overrides && overrides.onFail) || null;
     S.threshold = effectiveThreshold(data);
@@ -1370,9 +1413,7 @@
     setImage(introPortrait, data.portrait || 'Jeffri Nirdaya2.webp');
 
     locationChip.textContent = String(meta.location || 'PADANG').toUpperCase();
-    var modeLabel = meta.tipe === 'Tutorial' ? 'LATIHAN' :
-      meta.tipe === 'Campaign' ? 'KAMPANYE' :
-      meta.tipe === 'Warga' ? 'WARGA · ' + String(meta.location || 'BAZAR').toUpperCase() :
+    var modeLabel = meta.tipe === 'Warga' ? 'WARGA · ' + String(meta.location || 'BAZAR').toUpperCase() :
       meta.tipe.toUpperCase() + ' · BABAK ' + meta.babak;
     babakChip.textContent = modeLabel;
 
@@ -1430,6 +1471,7 @@
     S.phase = 'idle';
     S.data = null;
     S.meta = null;
+    S.npcId = '';
     S.advanceResolve = null;
     S.choiceResolve = null;
     S.choiceButtons = [];
@@ -1649,6 +1691,7 @@
         tipe: opts.tipe,
         babak: opts.babak,
         location: opts.location,
+        npcId: opts.npcId,
         data: opts.data,
         onWin: opts.onWin,
         onFail: opts.onFail
@@ -1665,6 +1708,7 @@
         tipe: 'Warga',
         babak: 1,
         location: opts.location || 'Bazar',
+        npcId: id,
         data: data,
         onWin: opts.onWin,
         onFail: opts.onFail

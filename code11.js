@@ -3550,8 +3550,7 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.2)
 gdjs.Main_95MenuCode.mapOfGDgdjs_9546Main_959595MenuCode_9546GDCampaignObjects1Objects = Hashtable.newFrom({"Campaign": gdjs.Main_95MenuCode.GDCampaignObjects1});
 gdjs.Main_95MenuCode.asyncCallback160846396 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
-{gdjs.evtTools.runtimeScene.pushScene(runtimeScene, "Campaign Mode");
-}
+{/* Fitur Campaign sudah dihapus dari proyek. */}
 gdjs.Main_95MenuCode.localVariables.length = 0;
 }
 gdjs.Main_95MenuCode.idToCallbackMap.set(160846396, gdjs.Main_95MenuCode.asyncCallback160846396);
@@ -3581,8 +3580,7 @@ gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBac
     gdjs.Main_95MenuCode.GDBackgroundObjects12[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
 }
-{runtimeScene.getGame().getVariables().getFromIndex(15).setString("Campaign");
-}
+{/* Fitur Campaign sudah dihapus dari proyek. */}
 {runtimeScene.getGame().getVariables().getFromIndex(14).setNumber(gdjs.randomInRange(1, 13));
 }
 

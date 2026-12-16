@@ -32,11 +32,8 @@
      adalah pil "F  Bicara" milik modul ini.
    - Posisi warga mengikuti panorama: x = Front.x + titik x warga. Sama seperti
      NPC lain di code4.js yang memakai Front.getPointX().
-   - Game menggambar kursornya sendiri di dalam kanvas (objek "cursor", dengan
-     kursor asli disembunyikan lewat hideCursor()). Overlay HTML selalu di atas
-     kanvas, jadi kursor gambar itu hilang di balik dialog/pil. Selama dialog
-     terbuka (atau pil disinggahi), kursor gambar disembunyikan dan kursor asli
-     dipakai, supaya penunjuk tidak "tenggelam" di bawah GUI.
+   - Kursor kustom fitur sudah dihapus: kursor asli browser selalu dipakai,
+     dan game tidak lagi menggambar objek "cursor" di dalam kanvas.
    - Semua ukuran memakai piksel desain 1920 x 1080 (lihat npc-quest.css).
    ========================================================================== */
 
@@ -47,18 +44,6 @@
   var LOKASI_ASAL = 'Siteba';
   var LOKASI_KEDUA = 'Bazar';
 
-  // Nama objek prompt "F" lama milik game. Objeknya sudah dihapus dari data.js;
-  // namanya hanya dipakai API uji (promptBawaan/promptTerkunci) untuk memastikan
-  // tidak ada lagi sisa prompt F lama yang tampil.
-  var PROMPT_BAWAAN = 'Prezz_F';
-
-  // Kursor gambar milik game (objek "cursor" di code4.js). Disembunyikan
-  // selama dialog/pil aktif. "Debu" sengaja tidak ikut: itu jejak debu yang
-  // memang bagian dari tampilan jalan, bukan penunjuk.
-  var OBJEK_KURSOR = ['cursor'];
-
-  // Tinggi warga di layar (px). Skala tiap sprite dihitung dari tinggi aslinya
-  // supaya semua warga sama tinggi (sedikit lebih tinggi dari Kevin), walaupun sprite-nya beda.
   var TINGGI_NPC = 330;
   var Y_NPC = 1040;
 
@@ -387,7 +372,6 @@
   var petunjukTeksEl = null;
   var petunjukKiri = null;
   var petunjukAtas = null;
-  var petunjukHover = false;
   var toastEl = null;
   var tiraiEl = null;
   var toastTimer = 0;
@@ -977,51 +961,10 @@
 
   /* ------------------------------------------------------------------ kursor */
 
-  // Overlay HTML selalu di atas kanvas, sedangkan game menggambar kursornya
-  // sendiri di dalam kanvas. Akibatnya kursor gambar hilang di balik dialog/pil
-  // dan pemain merasa "GUI-nya di atas kursor". Selama GUI kita aktif, kursor
-  // gambar disembunyikan dan kursor asli (CSS) yang dipakai.
+  // Kursor kustom fitur sudah dihapus: kursor asli browser selalu dipakai,
+  // objek "cursor" tidak lagi ada di data.js. Variabel dan API di bawah
+  // dipertahankan agar `window.__galagakQuest` tetap stabil.
   var kursorAktif = false;
-
-  function kursorPerlu() {
-    return dialogTerbuka || petunjukHover;
-  }
-
-  function rawatKursor() {
-    for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-      var daftar = ambil(OBJEK_KURSOR[i]);
-      for (var j = 0; j < daftar.length; j++) {
-        try {
-          if (daftar[j].isVisible()) daftar[j].hide(true);
-        } catch (e) {}
-      }
-    }
-    var k = kanvas();
-    // hideCursor() milik game menulis "none" ke kanvas tiap frame; nilai kita
-    // ditulis sesudah renderAndStep, jadi bertahan sampai frame berikutnya.
-    if (k && k.style.cursor !== 'default') k.style.cursor = 'default';
-  }
-
-  function pulihkanKursor() {
-    for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-      var daftar = ambil(OBJEK_KURSOR[i]);
-      for (var j = 0; j < daftar.length; j++) {
-        try {
-          daftar[j].hide(false);
-        } catch (e) {}
-      }
-    }
-    var k = kanvas();
-    if (k) k.style.cursor = '';
-  }
-
-  function perbaruiKursor() {
-    var perlu = kursorPerlu();
-    if (perlu === kursorAktif) return;
-    kursorAktif = perlu;
-    if (perlu) rawatKursor();
-    else pulihkanKursor();
-  }
 
   /* ------------------------------------------------------------------ dialog */
 
@@ -1055,14 +998,6 @@
     petunjukEl.addEventListener('click', function (e) {
       if (e) e.stopPropagation();
       bukaDialog(false);
-    });
-    petunjukEl.addEventListener('mouseenter', function () {
-      petunjukHover = true;
-      perbaruiKursor();
-    });
-    petunjukEl.addEventListener('mouseleave', function () {
-      petunjukHover = false;
-      perbaruiKursor();
     });
     panggung.appendChild(petunjukEl);
 
@@ -1275,13 +1210,11 @@
     }
 
     dialogTerbuka = true;
-    petunjukHover = false;
     if (root) {
       root.classList.add('nq-tampil');
       root.setAttribute('aria-hidden', 'false');
     }
     if (petunjukEl) petunjukEl.classList.remove('nq-dekat');
-    perbaruiKursor();
     lepasTombol();
     return true;
   }
@@ -1316,7 +1249,6 @@
       root.classList.remove('nq-tampil');
       root.setAttribute('aria-hidden', 'true');
     }
-    perbaruiKursor();
     lepasTombol();
 
     if (!selesai || !t) return;
@@ -1615,8 +1547,6 @@
       root.setAttribute('aria-hidden', 'true');
     }
     if (petunjukEl) petunjukEl.classList.remove('nq-dekat');
-    petunjukHover = false;
-    perbaruiKursor();
     hapusNpc();
     lokasiNpc = null;
   }
@@ -1642,8 +1572,6 @@
         root.setAttribute('aria-hidden', 'true');
       }
       if (petunjukEl) petunjukEl.classList.remove('nq-dekat');
-      petunjukHover = false;
-      perbaruiKursor();
       hapusNpc();
       lokasiNpc = null;
       return;
@@ -1666,13 +1594,6 @@
       root.classList.toggle('nq-sibuk', sedangGantiHari);
     }
     if (petunjukEl) petunjukEl.classList.toggle('nq-dekat', bisa);
-    if (!bisa && petunjukHover) {
-      petunjukHover = false;
-      perbaruiKursor();
-    }
-    // Cadangan: kalau game berhenti melangkah (dialog mempause game), kait
-    // renderAndStep tidak berjalan, jadi kursor gambar dirawat dari sini.
-    if (kursorAktif) rawatKursor();
   }
 
   /* ---------------------------------------------------------------- per frame */
@@ -1687,7 +1608,6 @@
     if (!siapFrame) return;
     letakkan();
     letakPetunjuk();
-    if (kursorAktif) rawatKursor();
   }
 
   // Kait dipasang pada renderAndStep milik game, bukan pada requestAnimationFrame
@@ -1886,16 +1806,8 @@
       return !!(tiraiEl && tiraiEl.classList.contains('nq-tirai-tutup'));
     },
     kursorGame: function () {
-      var tampak = false;
-      for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-        var daftar = ambil(OBJEK_KURSOR[i]);
-        for (var j = 0; j < daftar.length; j++) {
-          try {
-            if (daftar[j].isVisible()) tampak = true;
-          } catch (e) {}
-        }
-      }
-      return tampak;
+      // Kursor kustom sudah dihapus; tidak ada kursor gambar game yang tampil.
+      return false;
     },
     debug: function () {
       return {
@@ -1915,14 +1827,7 @@
     },
     toast: function () { return !!(toastEl && toastEl.classList.contains('nq-tampil')); },
     promptBawaan: function () {
-      // Prompt F lama (Prezz_F) sudah dihapus dari proyek. Fungsi ini tetap ada
-      // supaya uji bisa memastikan objeknya tidak pernah tampil lagi.
-      var daftar = ambil(PROMPT_BAWAAN);
-      for (var i = 0; i < daftar.length; i++) {
-        try {
-          if (daftar[i].isVisible()) return true;
-        } catch (e) {}
-      }
+      // Prompt F lama sudah dihapus dari proyek, jadi tidak pernah tampil.
       return false;
     },
     promptTerkunci: function () { return 0; },

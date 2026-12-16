@@ -83,7 +83,6 @@
   var qdDaftarEl = null;
   var qdKakiEl = null;
   var detailTerbuka = false;
-  var hoverQuest = false;
 
   var sedangTampil = false;
   var jejakSembunyi = [];
@@ -228,14 +227,6 @@
       try { questEl.blur(); } catch (err) {}
       toggleDetail();
     });
-    questEl.addEventListener('mouseenter', function () {
-      hoverQuest = true;
-      perbaruiKursor();
-    });
-    questEl.addEventListener('mouseleave', function () {
-      hoverQuest = false;
-      perbaruiKursor();
-    });
     panggung.appendChild(questEl);
 
     // ---- panel detail quest ----
@@ -366,7 +357,6 @@
     detailEl.classList.add('jh-qd-tampil');
     detailEl.setAttribute('aria-hidden', 'false');
     if (questEl) questEl.setAttribute('aria-expanded', 'true');
-    perbaruiKursor();
     return true;
   }
 
@@ -376,75 +366,12 @@
     detailEl.classList.remove('jh-qd-tampil');
     detailEl.setAttribute('aria-hidden', 'true');
     if (questEl) questEl.setAttribute('aria-expanded', 'false');
-    perbaruiKursor();
     return true;
   }
 
   function toggleDetail() {
     if (detailTerbuka) return tutupDetail();
     return bukaDetail();
-  }
-
-  /* ---------------------------------------------------------------- kursor */
-
-  // Sama seperti menu/npc-quest.js dan menu/kota-papan.js: game menggambar
-  // kursornya sendiri di dalam kanvas, sedangkan plakat quest dan panel detail
-  // adalah HTML di atasnya. Selama penunjuk berada di atas plakat/panel, kursor
-  // gambar disembunyikan dan kursor asli dipakai supaya tidak "tenggelam".
-  var OBJEK_KURSOR = ['cursor'];
-  var kursorAktif = false;
-
-  function kanvasEl() {
-    var g = game();
-    try {
-      return g && g.getRenderer && g.getRenderer().getCanvas
-        ? g.getRenderer().getCanvas() : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function kursorPerlu() {
-    return detailTerbuka || hoverQuest;
-  }
-
-  function rawatKursor() {
-    for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-      var daftar = ambil(OBJEK_KURSOR[i]);
-      for (var j = 0; j < daftar.length; j++) {
-        try {
-          if (daftar[j].isVisible()) daftar[j].hide(true);
-        } catch (e) {}
-      }
-    }
-    var k = kanvasEl();
-    if (k && k.style.cursor !== 'default') k.style.cursor = 'default';
-  }
-
-  function pulihkanKursor() {
-    for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-      var daftar = ambil(OBJEK_KURSOR[i]);
-      for (var j = 0; j < daftar.length; j++) {
-        try {
-          daftar[j].hide(false);
-        } catch (e) {}
-      }
-    }
-    var k = kanvasEl();
-    if (k) k.style.cursor = '';
-  }
-
-  function perbaruiKursor() {
-    var perlu = kursorPerlu();
-    if (perlu === kursorAktif) return;
-    kursorAktif = perlu;
-    if (perlu) rawatKursor();
-    else pulihkanKursor();
-  }
-
-  function lupakanHover() {
-    hoverQuest = false;
-    perbaruiKursor();
   }
 
   /* ------------------------------------------------------ sembunyikan HUD */
@@ -671,8 +598,6 @@
   function sembunyi() {
     if (root) root.classList.remove('jh-tampil');
     tutupDetail();
-    hoverQuest = false;
-    perbaruiKursor();
     kembalikanAsli();
     sedangTampil = false;
   }
@@ -700,17 +625,10 @@
       // detailnya juga harus ikut ditutup supaya tidak menggantung.
       if (root && root.classList.contains('jh-redup')) {
         if (detailTerbuka) tutupDetail();
-        if (hoverQuest) {
-          hoverQuest = false;
-          perbaruiKursor();
-        }
       }
       // Status warga bisa berubah saat panel terbuka (habis debat), jadi
       // isinya disegarkan tiap putaran.
       if (detailTerbuka) isiDetail();
-      // hideCursor() milik game menulis "none" ke kanvas tiap frame; tulis
-      // ulang dari sini sebagai cadangan.
-      if (kursorAktif) rawatKursor();
     } else if (sedangTampil) {
       sembunyi();
     }

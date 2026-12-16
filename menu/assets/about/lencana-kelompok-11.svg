@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" role="img" aria-label="Lencana Kelompok 11">
+  <circle cx="130" cy="130" r="122" fill="#FFD267"/>
+  <circle cx="130" cy="130" r="122" fill="none" stroke="#161C29" stroke-width="8"/>
+  <circle cx="130" cy="130" r="104" fill="#161C29"/>
+  <circle cx="130" cy="130" r="94" fill="none" stroke="#FFFCF2" stroke-width="2" stroke-dasharray="3 8" opacity="0.65"/>
+  <!-- daun kiri -->
+  <path d="M76 92 C50 108 46 142 58 166 C82 158 96 132 92 102 C86 96 82 94 76 92 Z" fill="#63c9a0"/>
+  <path d="M60 160 C68 136 78 118 88 102" fill="none" stroke="#161C29" stroke-width="4" stroke-linecap="round"/>
+  <!-- daun kanan -->
+  <path d="M184 92 C210 108 214 142 202 166 C178 158 164 132 168 102 C174 96 178 94 184 92 Z" fill="#D9243C"/>
+  <path d="M200 160 C192 136 182 118 172 102" fill="none" stroke="#161C29" stroke-width="4" stroke-linecap="round"/>
+  <!-- angka 11 -->
+  <text x="130" y="154" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="92" font-weight="900" fill="#FFD267">11</text>
+  <!-- teks kelompok -->
+  <text x="130" y="196" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3.5" fill="#FFFCF2">KELOMPOK</text>
+  <circle cx="130" cy="70" r="8" fill="#FFFCF2"/>
+</svg>

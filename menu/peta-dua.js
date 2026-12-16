@@ -61,16 +61,6 @@
     'NPC4': { x: 7700, y: 1040 }
   };
 
-  // Kerumunan pengganti di Siteba: objek Enpisi_* (Utama + 3 tambahan).
-  var KERUMUNAN = ['Enpisi_Utama', 'Enpisi_Addition1', 'Enpisi_Addition2', 'Enpisi_Addition3'];
-
-  // Balon obrolan kerumunan ("numpang lewat, mas/mba") yang mengikuti NPC
-  // terdekat. code4.js memunculkannya hanya lewat opacity dan jarak, bukan
-  // lewat show/hide, jadi balon tetap tampil di titik NPC lama walaupun
-  // sprite NPC-nya sudah disembunyikan. Ikat balon ini ke kerumunan: ikut
-  // hilang di Siteba, normal lagi di peta lain.
-  var BALON_NPC = ['Nama_enpisi', 'Pesan_kesan_enpisi', 'numpang_lewat_mas_mba'];
-
   // Toleransi piksel saat memeriksa posisi tepi.
   var TOLERANSI = 8;
 
@@ -374,45 +364,12 @@
   // - Galih & Arum ditampilkan sendiri oleh code4.js lewat titik "Galih Pagi",
   //   "Arum Siang", dst. Begitu syarat lokasinya diganti ke "Bazar", mereka
   //   otomatis muncul di sana dan tidak pernah muncul lagi di Siteba.
-  // - Kerumunan Enpisi_* ditaruh code4.js di titik NPC1..NPC4 dan tidak pernah
-  //   dipanggil show/hide olehnya, jadi kita atur sendiri: kosong di Siteba,
-  //   tampil di Bazar. Di kota lain (Padang, Batusangkar, ...) mereka tetap
-  //   seperti aslinya karena game memakainya juga di sana. Karena itu parameter
-  //   fungsi ini lokasi, bukan sekadar "sedang di Bazar".
   function aturNpc(lokasi) {
     var diSiteba = lokasi === LOKASI_ASAL;
-    KERUMUNAN.forEach(function (nama) {
-      var daftar = ambil(nama);
-      for (var i = 0; i < daftar.length; i++) {
-        if (diSiteba) sembunyi(daftar[i]); else tampak(daftar[i]);
-      }
-    });
-    BALON_NPC.forEach(function (nama) {
-      var daftar = ambil(nama);
-      for (var i = 0; i < daftar.length; i++) {
-        if (diSiteba) sembunyi(daftar[i]); else tampak(daftar[i]);
-      }
-    });
     if (!diSiteba) return;
     ['Galih', 'Arum'].forEach(function (nama) {
       var daftar = ambil(nama);
       for (var i = 0; i < daftar.length; i++) sembunyi(daftar[i]);
-    });
-  }
-
-  // code4.js masih bisa memunculkan balon lagi di Siteba (misalnya lewat alur
-  // mini debat yang memanggil show pada balon, atau setelah scene dibuat
-  // ulang). Karena balon tidak punya pasangan NPC lagi di Siteba, di sana
-  // balon dipastikan tetap tersembunyi setiap putaran pemeriksaan.
-  function jagaBalon(lokasi) {
-    if (lokasi !== LOKASI_ASAL) return;
-    BALON_NPC.forEach(function (nama) {
-      var daftar = ambil(nama);
-      for (var i = 0; i < daftar.length; i++) {
-        try {
-          if (daftar[i].isVisible()) sembunyi(daftar[i]);
-        } catch (e) {}
-      }
     });
   }
 
@@ -472,11 +429,7 @@
     if (!front || !front.getPointX) return;
     var pasangan = [
       ['Galih', 'Galih Pagi'],
-      ['Arum', 'Arum Siang'],
-      ['Enpisi_Utama', 'NPC1'],
-      ['Enpisi_Addition1', 'NPC2'],
-      ['Enpisi_Addition2', 'NPC3'],
-      ['Enpisi_Addition3', 'NPC4']
+      ['Arum', 'Arum Siang']
     ];
     pasangan.forEach(function (baris) {
       var daftar = ambil(baris[0]);
@@ -577,13 +530,11 @@
       bazarTerakhir = bazar;
       aturLapisan(bazar);
     }
-    // Kerumunan diatur menurut lokasi, bukan cuma Bazar, supaya kota lain
-    // (Padang, Batusangkar, ...) tetap mendapat kerumunan seperti aslinya.
+    // NPC kota pertama (Galih & Arum) disembunyikan saat pemain di Siteba.
     if (lokasi !== lokasiNpcTerakhir) {
       lokasiNpcTerakhir = lokasi;
       aturNpc(lokasi);
     }
-    jagaBalon(lokasi);
     if (siapGambar && pastikanAnimasi(front) && bazar) {
       if (angkaVarScene(sc, 4) !== GESER_MAKS) setAngkaVarScene(sc, 4, GESER_MAKS);
       var namaAnimasi = '';

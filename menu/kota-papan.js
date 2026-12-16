@@ -156,77 +156,6 @@
     }
   }
 
-  /* ---------------------------------------------------------------- kursor */
-
-  // Sama seperti menu/npc-quest.js: game menyembunyikan kursor asli
-  // (`hideCursor` di code4.js) dan menggambar kursornya sendiri di dalam
-  // kanvas, sedangkan overlay HTML selalu di atas kanvas. Tanpa penanganan ini,
-  // saat penunjuk berada di atas papan atau panel, kursornya "tenggelam" di
-  // bawah GUI — tombolnya terasa tidak bisa diklik. Selama GUI kita disinggahi
-  // (atau panel terbuka), objek `cursor` disembunyikan dan kursor asli dipakai.
-  var OBJEK_KURSOR = ['cursor'];
-  var kursorAktif = false;
-  var hoverPapan = false;
-  var hoverPanel = false;
-
-  function kanvas() {
-    var g = game();
-    try {
-      return g && g.getRenderer && g.getRenderer().getCanvas
-        ? g.getRenderer().getCanvas() : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function kursorPerlu() {
-    return panelTerbuka || hoverPapan || hoverPanel;
-  }
-
-  function rawatKursor() {
-    for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-      var daftar = ambil(OBJEK_KURSOR[i]);
-      for (var j = 0; j < daftar.length; j++) {
-        try {
-          if (daftar[j].isVisible()) daftar[j].hide(true);
-        } catch (e) {}
-      }
-    }
-    var k = kanvas();
-    // hideCursor() milik game menulis "none" ke kanvas tiap frame; nilai kita
-    // ditulis sesudah renderAndStep, jadi bertahan sampai frame berikutnya.
-    if (k && k.style.cursor !== 'default') k.style.cursor = 'default';
-  }
-
-  function pulihkanKursor() {
-    for (var i = 0; i < OBJEK_KURSOR.length; i++) {
-      var daftar = ambil(OBJEK_KURSOR[i]);
-      for (var j = 0; j < daftar.length; j++) {
-        try {
-          daftar[j].hide(false);
-        } catch (e) {}
-      }
-    }
-    var k = kanvas();
-    if (k) k.style.cursor = '';
-  }
-
-  function perbaruiKursor() {
-    var perlu = kursorPerlu();
-    if (perlu === kursorAktif) return;
-    kursorAktif = perlu;
-    if (perlu) rawatKursor();
-    else pulihkanKursor();
-  }
-
-  // Panel ditutup / papan disembunyikan: jangan sampai keadaan hover lama
-  // membuat kursor tertahan dalam mode "native".
-  function lupakanHover() {
-    hoverPapan = false;
-    hoverPanel = false;
-    perbaruiKursor();
-  }
-
   function variabelGlobal(nama) {
     var g = game();
     try {
@@ -363,14 +292,6 @@
     papanEl.addEventListener('click', function () {
       bukaPanel();
     });
-    papanEl.addEventListener('mouseenter', function () {
-      hoverPapan = true;
-      perbaruiKursor();
-    });
-    papanEl.addEventListener('mouseleave', function () {
-      hoverPapan = false;
-      perbaruiKursor();
-    });
 
     panggungPapan.appendChild(papanEl);
     akarPapan.appendChild(panggungPapan);
@@ -394,14 +315,6 @@
     kotakPanel.setAttribute('role', 'dialog');
     kotakPanel.setAttribute('aria-modal', 'true');
     kotakPanel.setAttribute('aria-label', 'Papan kota: bangun fasilitas');
-    kotakPanel.addEventListener('mouseenter', function () {
-      hoverPanel = true;
-      perbaruiKursor();
-    });
-    kotakPanel.addEventListener('mouseleave', function () {
-      hoverPanel = false;
-      perbaruiKursor();
-    });
 
     // ---- kepala ----
     var atas = el('div', 'kp-atas');
@@ -608,12 +521,6 @@
     var bisa = dekatPapan && !dialogTerbuka() && !panelTerbuka;
     papanEl.classList.toggle('kp-aktif', bisa);
     petunjukEl.classList.toggle('kp-dekat', bisa);
-    // Papan berhenti bisa diklik (Kevin menjauh / dialog terbuka): lepaskan
-    // keadaan hover supaya kursor gambar game tidak tertahan tersembunyi.
-    if (!bisa && hoverPapan) {
-      hoverPapan = false;
-      perbaruiKursor();
-    }
 
     // Kevin berjalan di belakang papan (papan ini overlay di atas kanvas), jadi
     // papannya dibuat sedikit tembus pandang saat itu.
@@ -634,7 +541,6 @@
   function bingkai() {
     if (!siapFrame) return;
     letakPapan();
-    if (kursorAktif) rawatKursor();
   }
 
   // Kait dipasang sesudah renderAndStep milik game (lihat catatan di
@@ -730,8 +636,6 @@
     } catch (e) {
       mempause = false;
     }
-    hoverPapan = false;
-    perbaruiKursor();
     lepasTombol();
   }
 
@@ -752,7 +656,6 @@
       } catch (e) {}
       mempause = false;
     }
-    lupakanHover();
     lepasTombol();
   }
 
@@ -764,6 +667,31 @@
     pesanTimer = window.setTimeout(function () {
       if (pesanEl) pesanEl.classList.remove('kp-tampil');
     }, 2200);
+  }
+
+  // Catat fasilitas yang baru berdiri ke backend laporan dampak. Fire and
+  // forget: kegagalan jaringan tidak mengganggu permainan.
+  function catatFasilitasLaporan(f) {
+    try {
+      var api = window.__jejakApi;
+      if (!api || typeof api.catatFasilitas !== 'function' || !f) return;
+      var hari = 1;
+      try {
+        if (typeof api.hariSekarang === 'function') {
+          var h = api.hariSekarang();
+          if (h >= 1 && h <= 3) hari = h;
+        }
+      } catch (e) { /* noop */ }
+      api.catatFasilitas({
+        eventId: 'facility-' + f.kunci,
+        facilityKey: f.kunci,
+        facilityName: f.nama,
+        facilityLocation: lokasiSekarang() || LOKASI_PAPAN[0] || 'Siteba',
+        constructionDay: hari
+      });
+    } catch (e) {
+      console.warn('[GalagakPapan] Gagal mencatat fasilitas ke server:', e);
+    }
   }
 
   function bangun(kunci) {
@@ -781,6 +709,7 @@
     data.koin -= f.harga;
     data.dibangun[kunci] = true;
     simpan();
+    catatFasilitasLaporan(f);
     perbaruiPanel();
     perbaruiSlot();
     tampilPesan(f.nama.toUpperCase() + ' BERDIRI!');
@@ -822,7 +751,6 @@
     tampilPapan = false;
     dekatPapan = false;
     siapFrame = false;
-    lupakanHover();
   }
 
   function periksa() {
@@ -848,8 +776,6 @@
     }
     ukur();
     perbaruiPapan();
-    // Cadangan: panel mempause game, jadi kait renderAndStep tidak berjalan.
-    if (kursorAktif) rawatKursor();
   }
 
   /* --------------------------------------------------------------- keyboard */

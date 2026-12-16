@@ -32,6 +32,9 @@
   var root = null;
   var panggung = null;
   var kartuEl = null;
+  var kepalaEl = null;
+  var isiEl = null;
+  var sampingEl = null;
   var capEl = null;
   var labelEl = null;
   var judulEl = null;
@@ -207,26 +210,38 @@
 
     kartuEl = el('div', 'je-kartu');
 
+    // Kartu dua kolom: judul + cerita di kiri, nilai + catatan + tombol di
+    // kanan. Dengan begitu tombol Kembali selalu muat di panggung 1920x1080
+    // dan tidak pernah terpotong di bawah layar.
+    kepalaEl = el('div', 'je-kepala');
+    kartuEl.appendChild(kepalaEl);
+
     capEl = el('div', 'je-cap');
-    kartuEl.appendChild(capEl);
+    kepalaEl.appendChild(capEl);
 
     labelEl = el('div', 'je-label');
-    kartuEl.appendChild(labelEl);
+    kepalaEl.appendChild(labelEl);
 
     judulEl = el('div', 'je-judul');
-    kartuEl.appendChild(judulEl);
+    kepalaEl.appendChild(judulEl);
 
     subEl = el('div', 'je-sub');
-    kartuEl.appendChild(subEl);
+    kepalaEl.appendChild(subEl);
+
+    isiEl = el('div', 'je-isi');
+    kartuEl.appendChild(isiEl);
 
     ceritaEl = el('div', 'je-cerita');
-    kartuEl.appendChild(ceritaEl);
+    isiEl.appendChild(ceritaEl);
+
+    sampingEl = el('aside', 'je-samping');
+    isiEl.appendChild(sampingEl);
 
     nilaiEl = el('div', 'je-nilai');
-    kartuEl.appendChild(nilaiEl);
+    sampingEl.appendChild(nilaiEl);
 
     catatanEl = el('div', 'je-catatan');
-    kartuEl.appendChild(catatanEl);
+    sampingEl.appendChild(catatanEl);
 
     var aksi = el('div', 'je-aksi');
     tombolEl = el('button', 'je-tombol');
@@ -239,10 +254,10 @@
         e.stopPropagation();
       }
       try { tombolEl.blur(); } catch (err) {}
-      keMenu();
+      bukaLaporanSetelahMenu();
     });
     aksi.appendChild(tombolEl);
-    kartuEl.appendChild(aksi);
+    sampingEl.appendChild(aksi);
 
     panggung.appendChild(kartuEl);
     root.appendChild(panggung);
@@ -262,6 +277,23 @@
     root.style.left = kotak.left + 'px';
     root.style.top = kotak.top + 'px';
     root.style.transform = 'scale(' + skala + ')';
+  }
+
+  // Jaga kartu selalu muat di panggung 1080 px: kalau karena pemuatan font atau
+  // panjang teks kartu melewati batas, aktifkan tata letak rapat lalu kecilkan
+  // kartu seperlunya sebagai cadangan terakhir.
+  function sesuaikanTinggi() {
+    if (!root || !kartuEl || !terbuka) return;
+    root.classList.remove('je-rapat');
+    kartuEl.style.zoom = '';
+    var tinggi = kartuEl.offsetHeight;
+    if (tinggi > 1012) {
+      root.classList.add('je-rapat');
+      tinggi = kartuEl.offsetHeight;
+    }
+    if (tinggi > 1012) {
+      kartuEl.style.zoom = String(Math.max(0.7, Math.floor((1000 / tinggi) * 1000) / 1000));
+    }
   }
 
   function barisNilai(nama, nilai, ket, utama) {
@@ -326,6 +358,25 @@
     }
   }
 
+  // Kirim hasil akhir ke backend laporan dampak (idempoten per sesi). Hanya
+  // dipanggil dari alur permainan nyata (bukan pratinjau/uji tampil()).
+  function kirimHasilAkhir(n) {
+    try {
+      var api = window.__jejakApi;
+      if (!api || typeof api.simpanHasilAkhir !== 'function') return;
+      var isi = n.jenis === 'baik' ? isiBaik() : isiBuruk();
+      api.simpanHasilAkhir({
+        endingCode: n.jenis,
+        endingName: isi.judul,
+        endingDescription: isi.sub,
+        finalScore: Math.round(Number(n.nilai) * 100) / 100,
+        completedDays: 3
+      });
+    } catch (e) {
+      console.warn('[GalagakEnding] Gagal mengirim hasil akhir ke server:', e);
+    }
+  }
+
   /* --------------------------------------------------------------- tampil */
 
   // Menampilkan layar akhir. `pilihan` boleh kosong: kalau begitu angkanya
@@ -339,6 +390,7 @@
     jenisSekarang = n.jenis;
     nilaiSekarang = n;
     isiKartu(n);
+    if (!pilihan) kirimHasilAkhir(n);
 
     terbuka = true;
     sedangTutup = false;
@@ -359,6 +411,10 @@
 
     root.setAttribute('aria-hidden', 'false');
     root.classList.add('je-tampil');
+    sesuaikanTinggi();
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { sesuaikanTinggi(); });
+    }
     // Paksa reflow supaya transisi kartu benar-benar berjalan dari keadaan awal.
     void kartuEl.offsetHeight;
     root.classList.add('je-kartu-tampil');
@@ -377,6 +433,32 @@
     root.classList.remove('je-kartu-tampil');
     root.classList.remove('je-tampil');
     root.setAttribute('aria-hidden', 'true');
+    return true;
+  }
+
+  // Tombol Kembali: pindah ke menu utama seperti sebelumnya, lalu buka
+  // Laporan Dampak Lingkungan di atas menu. Tombol di laporan yang menutupnya
+  // (dan memastikan menu utama tetap aktif).
+  function bukaLaporanSetelahMenu() {
+    var pindah = keMenu();
+    if (!pindah) return false;
+    var laporan = window.__jejakLaporan;
+    if (!laporan || typeof laporan.buka !== 'function') return true;
+    window.setTimeout(function () {
+      try {
+        laporan.buka({
+          onKembali: function () {
+            try {
+              if (window.__galagakMenu && window.__galagakMenu.keMenu) {
+                window.__galagakMenu.keMenu();
+              }
+            } catch (e) { /* noop */ }
+          }
+        });
+      } catch (e) {
+        console.warn('[GalagakEnding] Gagal membuka laporan dampak:', e);
+      }
+    }, 340);
     return true;
   }
 
@@ -426,6 +508,7 @@
     tampil: tampil,
     tutup: tutup,
     keMenu: keMenu,
+    bukaLaporan: bukaLaporanSetelahMenu,
     // Untuk pengujian: hitung tanpa menyentuh layar.
     pratinjau: function (pilihan) { return hitung(pilihan); }
   };

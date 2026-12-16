@@ -14,11 +14,8 @@
   src: url("Lugati%20RGLR.otf") format("opentype");
   font-display: swap;
 }
-@font-face {
-  font-family: "GD Pilsen";
-  src: url("PilsenPlakat.ttf") format("truetype");
-  font-display: swap;
-}
+/* FONT DIHAPUS (berkas sudah tidak ada): PilsenPlakat.ttf */
+
 @font-face {
   font-family: "GD Gomarice";
   src: url("gomarice_no_continue.ttf") format("truetype");

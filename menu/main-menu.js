@@ -6,7 +6,8 @@
    2. Scene Main_Menu bawaan GDevelop tetap berjalan di belakang, tapi tidak
       terlihat karena overlay menutupi seluruh layar.
    3. Tombol di sini menjalankan aksi yang sama dengan tombol aslinya:
-      Mulai Game -> scene "Ingame Eksplor" (progres direset)
+      Mulai Game -> cutscene pembuka (menu/opening.js) -> scene "Ingame Eksplor"
+                    (progres direset)
       Lanjutkan  -> muat simpanan lalu scene "Ingame Eksplor"
                     (hanya tampil kalau pemain pernah menyimpan)
       Pengaturan -> panel volume + layar penuh
@@ -52,9 +53,15 @@
   var nilaiVolume = null;
   var tombolLayarPenuh = null;
   var tombolLanjut = null;
+  var audioKlik = null;
+  var jumlahKlik = 0;
 
   var sedangTampil = false;
   var sedangPindah = false;
+  // true selama cutscene pembuka (menu/opening.js) mengambil alih layar:
+  // overlay menu disembunyikan dan tidak boleh muncul sendiri walau scene
+  // GDevelop masih Main_Menu.
+  var diPembuka = false;
   var volume = 100;
 
   // Daftar isi simpanan, diambil dari tombol "Continue" bawaan (code11.js).
@@ -335,6 +342,20 @@
 
     document.body.appendChild(root);
 
+    // Suara klik untuk semua tombol di overlay menu utama (termasuk panel
+    // Pengaturan, layar perpisahan, dan tombol di dalam lapisan). Dipasang
+    // di fase capture supaya bunyi klik terdengar sebelum aksi tombol jalan.
+    root.addEventListener('click', function (e) {
+      var node = e && e.target;
+      while (node && node !== root) {
+        if (node.tagName === 'BUTTON' && !node.disabled) {
+          putarKlik();
+          break;
+        }
+        node = node.parentNode;
+      }
+    }, true);
+
     window.addEventListener('resize', ukur);
     document.addEventListener('fullscreenchange', perbaruiLayarPenuh);
     document.addEventListener('keydown', function (e) {
@@ -489,6 +510,38 @@
       try {
         gdjs.evtTools.sound.setGlobalVolume(sc, volume);
       } catch (e) {}
+    }
+  }
+
+  // Suara klik tombol menu. Memakai berkas efek suara game yang sudah ada
+  // (klick-84928_XZxZHDkK.mp3) lewat elemen <audio> sendiri supaya tidak
+  // bergantung pada channel suara GDJS, dan volumenya mengikuti pengaturan
+  // Volume game yang sama dengan slider di panel Pengaturan.
+  function putarKlik() {
+    if (!audioKlik) {
+      try {
+        audioKlik = new window.Audio('klick-84928_XZxZHDkK.mp3');
+        audioKlik.preload = 'auto';
+        audioKlik.setAttribute('data-suara', 'klik-menu');
+        audioKlik.style.display = 'none';
+        if (document.body) document.body.appendChild(audioKlik);
+      } catch (e) {
+        audioKlik = null;
+        return false;
+      }
+    }
+    try {
+      try { audioKlik.pause(); } catch (e0) {}
+      try { audioKlik.currentTime = 0; } catch (e1) {}
+      audioKlik.volume = Math.max(0, Math.min(1, bacaVolume() / 100));
+      jumlahKlik++;
+      var hasil = audioKlik.play();
+      if (hasil && typeof hasil.catch === 'function') {
+        hasil.catch(function () {});
+      }
+      return true;
+    } catch (e2) {
+      return false;
     }
   }
 
@@ -712,12 +765,20 @@
   // 8052 x 1080) selesai dimuat dan digambar — bisa 1 detik, bisa 15 detik.
   // Yang dipinjam dari modul itu justru intinya: satu penjaga agar permintaan
   // kedua diabaikan. Di sini penjaga itu bernama `sedangPindah`.
-  function pindahScene(nama) {
+  function pindahScene(nama, setelah) {
+    function lepasCutsceneGagal() {
+      try {
+        if (window.__galagakOpening && window.__galagakOpening.batal) {
+          window.__galagakOpening.batal();
+        }
+      } catch (e) {}
+    }
     var sc = sceneAktif();
-    if (!sc) return;
+    if (!sc) { lepasCutsceneGagal(); return; }
     var stack = game.getSceneStack && game.getSceneStack();
     if (!stack || !stack.replace) {
       console.error('[Menu] SceneStack tidak tersedia; tidak bisa pindah ke ' + nama);
+      lepasCutsceneGagal();
       return;
     }
 
@@ -736,22 +797,43 @@
           root.classList.remove('jm-memuat');
           root.classList.remove('jm-pudar');
           sedangPindah = false;
+          // Kalau pindah gagal di tengah cutscene pembuka, lepaskan lapisan
+          // cutscene supaya pemain tidak terjebak layar hitam.
+          lepasCutsceneGagal();
           return;
         }
         tungguFramePertama(nama, 260, function () {
           lepasTirai(function () {
             sembunyi();
             sedangPindah = false;
+            if (typeof setelah === 'function') {
+              try {
+                setelah();
+              } catch (e) {
+                console.error('[Menu] callback pindahScene gagal:', e);
+              }
+            }
           });
         });
       });
     });
   }
 
-  function mulaiGame() {
-    var sc = sceneAktif();
-    if (!sc) return;
+  // Permainan baru = sesi laporan dampak baru. ID pemain anonim dibuat ulang
+  // supaya riwayat permainan sebelumnya tidak tercampur dengan permainan ini.
+  function mulaiSesiLaporanBaru() {
+    try {
+      if (window.__jejakLaporan && window.__jejakLaporan.tutup) window.__jejakLaporan.tutup();
+      if (window.__jejakApi && window.__jejakApi.mulaiSesiBaru) window.__jejakApi.mulaiSesiBaru();
+    } catch (e) {
+      /* modul laporan belum siap; bukan masalah */
+    }
+  }
 
+  // Isi "Mulai Game": reset progres lalu pindah ke kota. Dipisah dari
+  // mulaiGame() supaya bisa dipanggil setelah cutscene pembuka selesai,
+  // dan dipakai mulaiLangsung() kalau cutscene dilewati.
+  function masukGameBaru() {
     // Meniru tombol "Newgame" bawaan (code11.js), dengan satu beda: pemain
     // langsung muncul di kota, bukan di kamar pembuka. Lihat KOTA_AWAL.
     aturBoolean('Udah_Kelar_Tutorialnya', false);
@@ -783,7 +865,58 @@
     }
 
     tentukanLokasi();
-    pindahScene('Ingame Eksplor');
+    pindahScene('Ingame Eksplor', function () {
+      // Gameplay sudah tergambar di belakang lapisan hitam cutscene; pudarkan
+      // lapisan itu supaya pemain masuk ke kota dengan transisi halus.
+      try {
+        if (window.__galagakOpening && window.__galagakOpening.selesaiTransisi) {
+          window.__galagakOpening.selesaiTransisi();
+        }
+      } catch (e) {}
+    });
+  }
+
+  function mulaiGame() {
+    var sc = sceneAktif();
+    if (!sc) return;
+
+    // Abaikan panggilan ganda (mis. klik/API terpanggil dua kali) selama
+    // cutscene pembuka masih berjalan atau kota sedang dimuat di baliknya.
+    if (diPembuka || (window.__galagakOpening && window.__galagakOpening.aktif &&
+        window.__galagakOpening.aktif())) return;
+
+    mulaiSesiLaporanBaru();
+
+    // Cutscene pembuka (menu/opening.js) berjalan sebelum gameplay hari 1.
+    // Kalau modulnya tidak ada, langsung masuk seperti sebelumnya.
+    var pembuka = window.__galagakOpening;
+    if (pembuka && typeof pembuka.mulai === 'function') {
+      diPembuka = true;
+      sedangPindah = true;
+      sembunyi();
+      var jalan = pembuka.mulai({
+        onSelesai: function () {
+          // Cutscene sudah hitam penuh; muat kota di baliknya lalu pudarkan.
+          diPembuka = false;
+          masukGameBaru();
+        }
+      });
+      if (jalan !== false) return;
+      diPembuka = false;
+      sedangPindah = false;
+      if (!sedangTampil) tampil();
+    }
+
+    masukGameBaru();
+  }
+
+  // Sama seperti mulaiGame() tetapi tanpa cutscene pembuka. Dipakai pengujian
+  // otomatis dan sebagai jalur cadangan.
+  function mulaiLangsung() {
+    var sc = sceneAktif();
+    if (!sc) return;
+    mulaiSesiLaporanBaru();
+    masukGameBaru();
   }
 
   // Masuk ke kota setelah simpanan siap. Dipakai dua jalur lanjutkanGame():
@@ -910,7 +1043,9 @@
   function periksa() {
     var nama = namaScene();
     if (nama === 'Main_Menu') {
-      if (!sedangTampil) tampil();
+      // Jangan munculkan menu saat cutscene pembuka aktif atau saat aset
+      // tujuan sedang dimuat di balik lapisan hitam cutscene.
+      if (!sedangTampil && !sedangPindah && !diPembuka) tampil();
     } else if (sedangTampil && !sedangPindah) {
       // Selama transisi dari menu ke scene lain, penyingkapan overlay diurus
       // pindahScene(): menunggu scene tujuan benar-benar sudah digambar.
@@ -924,6 +1059,8 @@
     scene: namaScene,
     adaSimpanan: adaSimpanan,
     mulai: mulaiGame,
+    // Langsung ke kota tanpa cutscene pembuka (untuk pengujian/cadangan).
+    mulaiLangsung: mulaiLangsung,
     lanjutkan: lanjutkanGame,
     // Kembali ke menu utama dari layar lain (dipakai menu/ending.js). Berbeda
     // dengan pindahScene(): menu tujuan sudah punya aset siap dan tidak perlu
@@ -947,10 +1084,12 @@
     pengaturanTerbuka: function () {
       return !!(lapisPengaturan && lapisPengaturan.classList.contains('jm-tampil'));
     },
-    volume: bacaVolume
+    volume: bacaVolume,
+    putarKlik: putarKlik,
+    jumlahKlik: function () { return jumlahKlik; }
   };
 
-  // Scene pertama ("opening") belum punya Main_Menu, jadi cukup periksa berkala.
+  // Overlay hanya tampil saat scene aktif Main_Menu; periksa berkala.
   window.setInterval(periksa, 150);
   periksa();
 })();

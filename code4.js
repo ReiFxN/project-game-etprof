@@ -22736,7 +22736,7 @@ if (isConditionTrue_0) {
 
 };gdjs.Ingame_32EksplorCode.asyncCallback171240708 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
-{gdjs.evtTools.runtimeScene.pushScene(runtimeScene, "Nongkrong_Imaji");
+{/* MINIGAME DIHAPUS: pushScene("Nongkrong_Imaji") dimatikan (scene sudah tidak ada di proyek). */
 }
 
 { //Subevents
@@ -23994,7 +23994,7 @@ let isConditionTrue_0 = false;
 
 };gdjs.Ingame_32EksplorCode.asyncCallback171274908 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
-{gdjs.evtTools.runtimeScene.pushScene(runtimeScene, "Minigames_Travel");
+{/* MINIGAME DIHAPUS: pushScene("Minigames_Travel") dimatikan (scene sudah tidak ada di proyek). */
 }
 gdjs.Ingame_32EksplorCode.localVariables.length = 0;
 }
@@ -30927,7 +30927,7 @@ for (var i = 0, k = 0, l = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.l
 }
 gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.length = k;
 if (isConditionTrue_0) {
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Minigame Saklar", true);
+{/* MINIGAME DIHAPUS: replaceScene("Minigame Saklar") dimatikan (scene sudah tidak ada di proyek). */
 }
 }
 
@@ -30950,7 +30950,7 @@ for (var i = 0, k = 0, l = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.l
 }
 gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.length = k;
 if (isConditionTrue_0) {
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Minigame Donor", true);
+{/* MINIGAME DIHAPUS: replaceScene("Minigame Donor") dimatikan (scene sudah tidak ada di proyek). */
 }
 }
 
@@ -30973,7 +30973,7 @@ for (var i = 0, k = 0, l = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.l
 }
 gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.length = k;
 if (isConditionTrue_0) {
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Typing minigame", true);
+{/* MINIGAME DIHAPUS: replaceScene("Typing minigame") dimatikan (scene sudah tidak ada di proyek). */
 }
 }
 
@@ -30996,7 +30996,7 @@ for (var i = 0, k = 0, l = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.l
 }
 gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects6.length = k;
 if (isConditionTrue_0) {
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Minigame Sampah", true);
+{/* MINIGAME DIHAPUS: replaceScene("Minigame Sampah") dimatikan (scene sudah tidak ada di proyek). */
 }
 }
 
@@ -31354,7 +31354,7 @@ if (isConditionTrue_0) {
 
 };gdjs.Ingame_32EksplorCode.asyncCallback172780076 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
-{gdjs.evtTools.runtimeScene.pushScene(runtimeScene, "Penukar_Tukar");
+{/* MINIGAME DIHAPUS: pushScene("Penukar_Tukar") dimatikan (scene sudah tidak ada di proyek). */
 }
 gdjs.Ingame_32EksplorCode.localVariables.length = 0;
 }
@@ -31803,7 +31803,7 @@ gdjs.Ingame_32EksplorCode.mapOfGDgdjs_9546Ingame_959532EksplorCode_9546GDGalaObj
 gdjs.Ingame_32EksplorCode.mapOfGDgdjs_9546Ingame_959532EksplorCode_9546GDPameranObjects2Objects = Hashtable.newFrom({"Pameran": gdjs.Ingame_32EksplorCode.GDPameranObjects2});
 gdjs.Ingame_32EksplorCode.asyncCallback155056612 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
-{gdjs.evtTools.runtimeScene.pushScene(runtimeScene, "Pameran");
+{/* MINIGAME DIHAPUS: pushScene("Pameran") dimatikan (scene sudah tidak ada di proyek). */
 }
 gdjs.Ingame_32EksplorCode.localVariables.length = 0;
 }

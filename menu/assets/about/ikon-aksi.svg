@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Ikon aksi">
+  <circle cx="48" cy="48" r="44" fill="#D9243C" stroke="#161C29" stroke-width="6"/>
+  <path d="M48 74 C30 66 20 52 24 34 C42 36 54 48 48 74 Z" fill="#63c9a0" stroke="#161C29" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48 74 C52 54 64 42 76 40 C78 56 66 68 48 74 Z" fill="#FFD267" stroke="#161C29" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M34 46 C42 54 46 62 48 72" fill="none" stroke="#161C29" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 72 C54 60 62 52 70 48" fill="none" stroke="#161C29" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="28" cy="72" r="8" fill="#FFFCF2" stroke="#161C29" stroke-width="4"/>
+</svg>

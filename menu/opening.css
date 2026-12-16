@@ -1,0 +1,367 @@
+/* ============================================================================
+   opening.css — cutscene pembuka JEJAK (sebelum gameplay hari 1).
+
+   Dipakai menu/opening.js. Menutupi seluruh kanvas game dengan latar hitam
+   penuh dan panggung desain 1920 x 1080 yang diskalakan mengikuti kotak
+   kanvas (pola yang sama dengan menu/game-hud.css dan menu/ending.css).
+
+   Tiga jenis tampilan:
+     .op-teks-layar  layar hitam + narasi di tengah (Scene 1 & 4)
+     .op-gambar      ilustrasi 16:9 dengan letterbox hitam atas-bawah
+     .op-dialog      gelembung bicara + papan nama merah, meniru dialog
+                     bawaan game (letterbox, gelembung putih bergaris tebal,
+                     aksen merah, papan nama miring)
+     .op-subtitle    subtitle narator di dalam bilah letterbox bawah
+
+   Penting: gambar ilustrasi TIDAK boleh diberi teks permanen. Semua narasi,
+   subtitle, dan dialog dirender sebagai elemen UI di sini. Gambar memakai
+   object-fit: cover supaya rasio aslinya (1672 x 941) tidak pernah melar.
+   Bilah letterbox UI (120 px atas, 150 px bawah) sekaligus menutup bilah hitam
+   yang sudah menyatu di dalam berkas gambar sumber.
+
+   Palet mengikuti desain JEJAK:
+     tinta #161C29 · krem #FFFCF2 · merah #D9243C · biru #1E37BA · kuning #FFD267
+   ========================================================================== */
+
+#jejak-opening {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  z-index: 2147483150;
+  display: none;
+  overflow: hidden;
+  background: #000000;
+  cursor: default;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#jejak-opening.op-tampil {
+  display: block;
+}
+
+/* Kelas ini hanya dipakai saat memudar memperlihatkan gameplay; transisi
+   sengaja dipasang di kelas (bukan di #jejak-opening) supaya pembukaan
+   berikutnya langsung tampil hitam tanpa berkedip. */
+#jejak-opening.op-menutup {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 720ms ease;
+}
+
+#jejak-opening .op-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+/* ------------------------------------------------------------- ilustrasi */
+
+#jejak-opening .op-gambar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 800ms ease;
+  pointer-events: none;
+  will-change: opacity, transform;
+  -webkit-user-drag: none;
+}
+
+#jejak-opening .op-gambar.op-gambar-tampil {
+  opacity: 1;
+}
+
+/* Gerak kamera pelan (Ken Burns). Hanya skala seragam, jadi rasio gambar
+   tetap terjaga. */
+#jejak-opening .op-gambar.op-gerak {
+  animation: op-kenburns 18s ease-out both;
+}
+
+@keyframes op-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+/* --------------------------------------------------------------- letterbox */
+
+#jejak-opening .op-letterbox {
+  position: absolute;
+  left: 0;
+  width: 1920px;
+  background: #000000;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#jejak-opening .op-letterbox.op-atas {
+  top: 0;
+  height: 120px;
+}
+
+#jejak-opening .op-letterbox.op-bawah {
+  bottom: 0;
+  height: 150px;
+}
+
+/* --------------------------------------------------------- narasi layar penuh */
+
+#jejak-opening .op-teks-layar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 220px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 750ms ease, transform 750ms ease;
+  pointer-events: none;
+}
+
+#jejak-opening .op-teks-layar.op-teks-tampil {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#jejak-opening .op-teks-bungkus {
+  max-width: 1420px;
+}
+
+#jejak-opening .op-teks-label {
+  display: none;
+  margin-bottom: 28px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  color: #FFD267;
+}
+
+#jejak-opening .op-teks-layar.op-monolog .op-teks-label {
+  display: block;
+}
+
+#jejak-opening .op-teks-isi {
+  margin: 0;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 46px;
+  line-height: 1.55;
+  letter-spacing: 0.2px;
+  color: #FFFCF2;
+}
+
+#jejak-opening .op-teks-layar.op-monolog .op-teks-isi {
+  font-style: italic;
+  font-size: 50px;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------ subtitle narator (gambar) */
+
+#jejak-opening .op-subtitle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1920px;
+  height: 150px;
+  box-sizing: border-box;
+  padding: 0 150px;
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 420ms ease, transform 420ms ease;
+  pointer-events: none;
+}
+
+#jejak-opening .op-subtitle.op-sub-tampil {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#jejak-opening .op-sub-judul {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  color: #FFD267;
+}
+
+#jejak-opening .op-sub-teks {
+  margin: 0;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 35px;
+  line-height: 1.3;
+  color: #FFFCF2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* -------------------------------------------- dialog karakter (gaya game) */
+
+#jejak-opening .op-dialog {
+  position: absolute;
+  left: 230px;
+  right: 230px;
+  bottom: 86px;
+  z-index: 22;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#jejak-opening .op-dialog.op-dialog-tampil {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#jejak-opening .op-gelembung {
+  position: relative;
+  min-height: 168px;
+  box-sizing: border-box;
+  padding: 40px 54px 32px;
+  background: #FFFCF2;
+  border: 5px solid #0B0E15;
+  border-radius: 2px;
+  box-shadow: 12px 12px 0 #D9243C;
+}
+
+#jejak-opening .op-nama {
+  position: absolute;
+  left: 28px;
+  top: -30px;
+  z-index: 2;
+  display: inline-block;
+  padding: 9px 34px 9px 28px;
+  background: #D9243C;
+  border: 4px solid #0B0E15;
+  box-shadow: 5px 5px 0 rgba(11, 14, 21, 0.4);
+  transform: skewX(-10deg);
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  color: #FFFCF2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#jejak-opening .op-nama span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+#jejak-opening .op-dialog-teks {
+  margin: 0;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 34px;
+  line-height: 1.45;
+  letter-spacing: 0.1px;
+  color: #161C29;
+}
+
+/* Sisa huruf yang belum diketik tetap memakan tempat (tidak terlihat) supaya
+   gelembung tidak berubah tinggi selama animasi ketik-per-karakter. */
+#jejak-opening .op-sisa {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------- petunjuk & tombol */
+
+#jejak-opening .op-petunjuk {
+  position: absolute;
+  right: 48px;
+  bottom: 20px;
+  z-index: 25;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgba(255, 252, 242, 0.58);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+#jejak-opening .op-petunjuk.op-petunjuk-tampil {
+  opacity: 1;
+}
+
+#jejak-opening .op-lewati {
+  position: absolute;
+  right: 44px;
+  top: 38px;
+  z-index: 70;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 11px 24px;
+  background: rgba(5, 11, 20, 0.35);
+  border: 2px solid rgba(255, 252, 242, 0.4);
+  border-radius: 999px;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(255, 252, 242, 0.78);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+#jejak-opening .op-lewati:hover,
+#jejak-opening .op-lewati:focus-visible {
+  background: rgba(217, 36, 60, 0.88);
+  border-color: #FFFCF2;
+  color: #FFFCF2;
+  outline: none;
+}
+
+#jejak-opening .op-lewati:focus-visible {
+  box-shadow: 0 0 0 4px rgba(255, 210, 103, 0.75);
+}
+
+/* --------------------------------------------------------- tirai / transisi */
+
+#jejak-opening .op-tirai {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 60;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 460ms ease;
+}
+
+#jejak-opening .op-tirai.op-tirai-tutup {
+  opacity: 1;
+}

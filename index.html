@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8"/>
@@ -30,7 +30,10 @@
 	</style>
     <!-- Libs and GDJS core files : -->
 		<script src="libs/jshashtable.js" crossorigin="anonymous"></script>
-	<script src="logger.js" crossorigin="anonymous"></script>
+<script>
+/* Pengganti logger.js (berkas logger.js dihapus user): definisi minimal gdjs.Logger agar engine tetap jalan. */
+var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:console.error};class g{constructor(){this.discardedConsoleGroups=new Set}discardGroup(r){this.discardedConsoleGroups.add(r)}enableGroup(r){this.discardedConsoleGroups.delete(r)}log(r,n,u="info",d=!0){if(this.discardedConsoleGroups.has(r))return;(i[u]||i.info)(`[${r}] ${n}`)}}const s=new g;let e=s;function o(t){return t.reduce((r,n)=>r+n.toString(),"")}class a{constructor(r){this.enabled=!0;this.group=r}log(...r){!this.enabled||e.log(this.group,o(r),"info")}info(...r){!this.enabled||e.log(this.group,o(r),"info")}warn(...r){!this.enabled||e.log(this.group,o(r),"warning")}error(...r){!this.enabled||e.log(this.group,o(r),"error")}enable(r){return this.enabled=r,this}static getDefaultConsoleLoggerOutput(){return s}static getLoggerOutput(){return e}static setLoggerOutput(r){e=r}}l.Logger=a})(gdjs||(gdjs={}));
+</script>
 	<script src="gd.js" crossorigin="anonymous"></script>
 	<script src="libs/rbush.js" crossorigin="anonymous"></script>
 	<script src="AsyncTasksManager.js" crossorigin="anonymous"></script>
@@ -59,8 +62,7 @@
 	<script src="runtimebehavior.js" crossorigin="anonymous"></script>
 	<script src="SpriteAnimator.js" crossorigin="anonymous"></script>
 	<script src="spriteruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="affinetransformation.js" crossorigin="anonymous"></script>
-	<script src="CustomRuntimeObjectInstanceContainer.js" crossorigin="anonymous"></script>
+		<script src="CustomRuntimeObjectInstanceContainer.js" crossorigin="anonymous"></script>
 	<script src="CustomRuntimeObject.js" crossorigin="anonymous"></script>
 	<script src="CustomRuntimeObject2D.js" crossorigin="anonymous"></script>
 	<script src="indexeddb.js" crossorigin="anonymous"></script>
@@ -92,103 +94,6 @@
 	<script src="howler-sound-manager/howler-sound-manager.js" crossorigin="anonymous"></script>
 	<script src="fontfaceobserver-font-manager/fontfaceobserver.js" crossorigin="anonymous"></script>
 	<script src="fontfaceobserver-font-manager/fontfaceobserver-font-manager.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__animationsystem__animationbehavior.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__animationsystem__animationfinished-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__animationsystem__doorisopen-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__appendall-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__concatenate-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__fillnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__flatten-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalappendall-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalconcatenate-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalfillnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalflatten-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalhasnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalhasstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalindexof-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalindexofstr-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalinsertat-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globaljoin-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globallastindexof-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globallastindexofstr-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalmean-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalmedian-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalmin-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalpop-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalpopnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalpopstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalrandomnumberinarray-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalrandomstringinarray-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalreverse-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalshift-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalshiftnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalshiftstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalshuffle-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalslice-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalsort-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalsplice-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalsplitstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__globalsum-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__hasnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__hasstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__indexof-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__indexofstr-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__insertat-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__join-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__lastindexof-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__lastindexofstr-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__max-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__mean-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__median-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__min-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectappendall-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectconcatenate-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectfillnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectflatten-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objecthasnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objecthasstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectindexof-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectindexofstr-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectinsertat-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectjoin-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectlastindexof-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectlastindexofstr-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectmean-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectmedian-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectmin-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectpop-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectpopnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectpopstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectrandomnumberinarray-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectrandomstringinarray-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectreverse-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectshift-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectshiftnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectshiftstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectshuffle-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectslice-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectsort-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectsplice-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectsplitstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__objectsum-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__pop-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__popnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__popstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__randomnumberinarray-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__randomstringinarray-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__reverse-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__shift-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__shiftnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__shiftstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__shuffle-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__slice-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__sort-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__splice-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__splitstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__arraytools__sum-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__autotyping__autotyping.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__buttonstates__buttonanimationname.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__buttonstates__buttonfsm.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__buttonstates__buttonscaletween.js" crossorigin="anonymous"></script>
@@ -228,140 +133,15 @@
 	<script src="gdjs-evtsext__camerashake__shakecamera-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__camerashake__startshaking-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__camerashake__stopshaking-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerazoom__zoomwithanchor-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerazoom__zoomwithspeed-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerazoom__zoomwithspeedandanchor-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__choose__randomnumber-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__choose__randomstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__absolutescrollspeed-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__configureedgescrollcamera-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__drawedgescrollingborder-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__enableedgescrollcamera-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__iscamerascrolling-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__iscamerascrollingdown-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__iscamerascrollingleft-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__iscamerascrollingright-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__iscamerascrollingup-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__onsceneloaded-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__onscenepreevents-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__speedx-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__edgescrollcamera__speedy-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__flash__colortint-func.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__flash__flashcolor.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__flash__flasheffect.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__flash__istinted-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__flash__togglecolortint-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__flash__togglevisibility-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__mousehelper__cursor.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__shakeobject__shakeobject_positionangle.js" crossorigin="anonymous"></script>
 	<script src="gdjs-evtsext__shakeobject__shakeobject_positionanglescale.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__sinemovement__sinemovement.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__additemauto-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__addnamedslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__convertgridpositiontoslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__convertslottogridcolumn-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__convertslottogridrow-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__copyfromjson-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__deletegridslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__deletenamedslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__deleteslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__doesnamedslotexist-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__doesslotexist-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__doesspaceexists-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__fillednamedslots-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__filledslots-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__firstemptyslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__firstitemslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__firstitemslotavailable-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__griditemname-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__gridslotcount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__gridslotmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__hasemptynamedslots-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__hasemptyslots-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__hasgridslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__hasnamedslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__hasslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isgridslotfilled-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isgridslotfull-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isgridslotunlimited-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isnamedslotfilled-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isnamedslotfull-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isnamedslotunlimited-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isslotfilled-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isslotfull-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isslotinboundaries-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isslotpositioningrid-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isslotunlimited-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__isspacegrid-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__movegridslottogridslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__movenamedslottonamedslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__movenamedslottoslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__moveslottonamedslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__moveslottoslot-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__namedslotcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__namedslotcount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__namedslotitemname-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__namedslotmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__namedslotpropertycount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__namedslottextcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__numberofgridslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__numberofnamedslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__numberofslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__remainingnamedslots-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__remainingslots-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__removegridslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__removenamedslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__removeslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotcount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotempty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotitem-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotpropertynumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotpropertytext-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setgridslotunlimited-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotcount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotempty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotitem-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotpropertynumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotpropertytext-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslottextcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setnamedslotunlimited-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotcount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotempty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotitem-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotpropertynumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotpropertytext-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslottextcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setslotunlimited-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setspacegridsize-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__setspacesize-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__slotcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__slotcount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__slotitemname-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__slotmax-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__slotpropertycount-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__slottextcontent-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__sortslotsbyproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__spacegridheight-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__spacegridwidth-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__spacenamedslotsize-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__spaceslotsize-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__sumnamedslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__sumslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__textofgridslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__textofnamedslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__textofslotproperty-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__slotsystem__tojson-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__sway__sway.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__threedflip__threedflip.js" crossorigin="anonymous"></script>
 	<script src="Extensions/BBText/bbtextruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
 	<script src="Extensions/BBText/bbtextruntimeobject.js" crossorigin="anonymous"></script>
 	<script src="Extensions/BBText/pixi-multistyle-text/dist/pixi-multistyle-text.umd.js" crossorigin="anonymous"></script>
-	<script src="Extensions/DebuggerTools/debuggertools.js" crossorigin="anonymous"></script>
 	<script src="Extensions/DialogueTree/bondage.js/dist/bondage.min.js" crossorigin="anonymous"></script>
 	<script src="Extensions/DialogueTree/dialoguetools.js" crossorigin="anonymous"></script>
 	<script src="Extensions/DraggableBehavior/draggableruntimebehavior.js" crossorigin="anonymous"></script>
@@ -378,8 +158,6 @@
 	<script src="Extensions/SpatialSound/spatialsoundtools.js" crossorigin="anonymous"></script>
 	<script src="Extensions/TextObject/textruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
 	<script src="Extensions/TextObject/textruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TiledSpriteObject/tiledspriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TiledSpriteObject/tiledspriteruntimeobject.js" crossorigin="anonymous"></script>
 	<script src="Extensions/TweenBehavior/TweenManager.js" crossorigin="anonymous"></script>
 	<script src="Extensions/TweenBehavior/tweenruntimebehavior.js" crossorigin="anonymous"></script>
 	<script src="object-capabilities/AnimatableBehavior.js" crossorigin="anonymous"></script>
@@ -389,52 +167,24 @@
 	<script src="object-capabilities/ResizableBehavior.js" crossorigin="anonymous"></script>
 	<script src="object-capabilities/ScalableBehavior.js" crossorigin="anonymous"></script>
 	<script src="object-capabilities/TextContainerBehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/3D/AmbientLight.js" crossorigin="anonymous"></script>
-	<script src="Extensions/3D/DirectionalLight.js" crossorigin="anonymous"></script>
-	<script src="Extensions/3D/HemisphereLight.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/adjustment-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/black-and-white-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/blending-mode-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/brightness-pixi-filter.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/crt-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/drop-shadow-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/godray-pixi-filter.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/kawase-blur-pixi-filter.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/light-night-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/outline-pixi-filter.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-adjustment.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/pixi-filters/filter-crt.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/pixi-filters/filter-drop-shadow.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/pixi-filters/filter-godray.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-kawase-blur.js" crossorigin="anonymous"></script>
+<script src="Extensions/Effects/pixi-filters/filter-drop-shadow.js" crossorigin="anonymous"></script>
+	<script src="Extensions/Effects/pixi-filters/filter-godray.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-outline.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/pixi-filters/filter-zoom-blur.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/zoom-blur-pixi-filter.js" crossorigin="anonymous"></script>
-	<script src="code0.js" crossorigin="anonymous"></script>
-	<script src="code1.js" crossorigin="anonymous"></script>
-	<script src="code2.js" crossorigin="anonymous"></script>
 	<script src="code4.js" crossorigin="anonymous"></script>
-	<script src="code5.js" crossorigin="anonymous"></script>
-	<script src="code6.js" crossorigin="anonymous"></script>
-	<script src="code7.js" crossorigin="anonymous"></script>
 	<script src="code8.js" crossorigin="anonymous"></script>
 	<script src="code9.js" crossorigin="anonymous"></script>
-	<script src="code10.js" crossorigin="anonymous"></script>
 	<script src="code11.js" crossorigin="anonymous"></script>
-	<script src="code12.js" crossorigin="anonymous"></script>
 	<script src="code13.js" crossorigin="anonymous"></script>
-	<script src="code14.js" crossorigin="anonymous"></script>
 	<script src="code15.js" crossorigin="anonymous"></script>
-	<script src="code16.js" crossorigin="anonymous"></script>
-	<script src="code17.js" crossorigin="anonymous"></script>
-	<script src="code18.js" crossorigin="anonymous"></script>
-	<script src="code19.js" crossorigin="anonymous"></script>
-	<script src="code20.js" crossorigin="anonymous"></script>
-	<script src="code21.js" crossorigin="anonymous"></script>
-	<script src="code22.js" crossorigin="anonymous"></script>
-	<script src="code23.js" crossorigin="anonymous"></script>
-	<script src="code24.js" crossorigin="anonymous"></script>
-	<script src="code25.js" crossorigin="anonymous"></script>
 	<script src="code26.js" crossorigin="anonymous"></script>
 	<script src="data.js" crossorigin="anonymous"></script>
 
@@ -452,6 +202,12 @@
 	<link rel="stylesheet" href="menu/npc-quest.css">
 	<!-- Layar akhir cerita hari 3 (ending baik / buruk) -->
 	<link rel="stylesheet" href="menu/ending.css">
+	<!-- Cutscene pembuka JEJAK (sebelum gameplay hari 1) -->
+	<link rel="stylesheet" href="menu/opening.css">
+	<!-- Laporan dampak lingkungan setelah ending -->
+	<link rel="stylesheet" href="menu/laporan-dampak.css">
+	<!-- Halaman Tentang Game JEJAK (menggantikan tampilan scene About) -->
+	<link rel="stylesheet" href="menu/about.css">
 </head>
 <body>
 
@@ -459,6 +215,13 @@
 	<script>
 
     (function() {
+        // Kursor kustom fitur sudah dihapus: game tidak lagi menyembunyikan
+        // kursor asli browser (hideCursor mengubah kanvas menjadi cursor:none)
+        // dan objek "cursor" sudah dicabut dari data.js. Kedua fungsi tetap
+        // didefinisikan sebagai no-op supaya kode event lama tidak error.
+        gdjs.evtTools.input.hideCursor = function() {};
+        gdjs.evtTools.input.showCursor = function() {};
+
         //Initialization
         var game = new gdjs.RuntimeGame(gdjs.projectData, {});
         // Expose untuk overlay debat konfrontasi.
@@ -491,13 +254,24 @@
 	<!-- Isi debat untuk tiga warga pemberi quest pertama (bukan bagian 13 babak
 	     cerita), diserahkan ke debate.js lewat opsi `data`. -->
 	<script src="menu/debat-warga.js"></script>
+	<!-- Pencatatan laporan dampak lingkungan (backend Express + MySQL).
+	     jejak-api.js mengirim event secara non-blocking; argumen.js menentukan
+	     jenis argumen dari teks pilihan pemain. -->
+	<script src="shared/argumen.js"></script>
+	<script src="menu/jejak-api.js"></script>
 	<script src="debate.js"></script>
 	<!-- Modul hasil belajar dari teman-teman (jalan-karakter + scene-save).
 	     Logikanya dipakai, bukan tampilannya: transisi.js = tirai + penjaga
 	     klik ganda, simpan-game.js = simpanan berlapis (versi + migrasi). -->
 	<script src="menu/transisi.js"></script>
 	<script src="menu/simpan-game.js"></script>
+	<!-- Cutscene pembuka (dipicu tombol Mulai Game di menu utama). -->
+	<script src="menu/opening.js"></script>
+	<!-- Musik latar per suasana: menu, keliling kota, debat, ending/laporan. -->
+	<script src="menu/musik.js"></script>
 	<script src="menu/main-menu.js"></script>
+	<!-- Halaman Tentang Game JEJAK (tujuan game + kredit Kelompok 11). -->
+	<script src="menu/about.js"></script>
 	<script src="menu/kota-papan.js"></script>
 	<script src="menu/peta-dua.js"></script>
 	<!-- Dialog warga memakai objek dialog bawaan game (letterbox + potret +
@@ -507,6 +281,8 @@
 	<!-- Layar akhir cerita (hari 3): nilai debat + pembangunan Papan Kota
 	     menentukan ending baik atau buruk. -->
 	<script src="menu/ending.js"></script>
+	<!-- Halaman Laporan Dampak Lingkungan (dibuka dari tombol Kembali ending) -->
+	<script src="menu/laporan-dampak.js"></script>
 	<script src="menu/game-hud.js"></script>
 </body>
 </html>

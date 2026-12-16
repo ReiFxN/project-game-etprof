@@ -1,0 +1,497 @@
+/* ============================================================================
+   about.css — halaman "Tentang Game" JEJAK (scene About).
+
+   Menggantikan seluruh tampilan scene About bawaan GDevelop: latar, ilustrasi,
+   ikon, lencana, dan tipografinya dibuat sendiri untuk JEJAK. Panggung desain
+   1920 x 1080 diskalakan mengikuti kotak kanvas, sama seperti layar ending,
+   cutscene pembuka, dan Laporan Dampak.
+
+   Palet:
+     tinta #161C29 · krem #FFFCF2 · merah #D9243C · biru #1E37BA · kuning #FFD267
+   ========================================================================== */
+
+#jejak-about {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  z-index: 2147482990; /* di bawah menu utama (3000) agar tirai menu menutupnya saat transisi */
+  display: none;
+  overflow: hidden;
+  background: #08101c;
+  color: #FFFCF2;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#jejak-about.ab-tampil {
+  display: block;
+}
+
+#jejak-about *,
+#jejak-about *::before,
+#jejak-about *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------- latar belakang */
+
+#jejak-about .ab-panggung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  padding: 38px 68px 34px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(30, 55, 186, 0.42), transparent 38%),
+    radial-gradient(circle at 6% 96%, rgba(217, 36, 60, 0.24), transparent 42%),
+    radial-gradient(circle at 55% 42%, rgba(255, 210, 103, 0.08), transparent 46%),
+    linear-gradient(160deg, #0a1422 0%, #08101c 55%, #0b1420 100%);
+}
+
+#jejak-about .ab-latar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#jejak-about .ab-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 252, 242, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 252, 242, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 78%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 78%);
+}
+
+#jejak-about .ab-orb {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 210, 103, 0.22);
+}
+
+#jejak-about .ab-orb-1 {
+  width: 560px;
+  height: 560px;
+  right: -180px;
+  top: -190px;
+}
+
+#jejak-about .ab-orb-2 {
+  width: 360px;
+  height: 360px;
+  left: -130px;
+  bottom: -150px;
+  border-color: rgba(99, 201, 160, 0.18);
+}
+
+#jejak-about .ab-tebaran {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  transform: rotate(24deg);
+  background: #FFD267;
+  opacity: 0.75;
+}
+
+#jejak-about .ab-tebaran-1 { left: 52%; top: 10%; }
+#jejak-about .ab-tebaran-2 { left: 44px; top: 46%; background: #D9243C; width: 10px; height: 10px; opacity: 0.7; }
+#jejak-about .ab-tebaran-3 { right: 46px; top: 62%; background: #63c9a0; width: 12px; height: 12px; opacity: 0.65; }
+
+/* --------------------------------------------------------------------- kepala */
+
+#jejak-about .ab-kepala {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+}
+
+#jejak-about .ab-merek {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#jejak-about .ab-cap {
+  width: 62px;
+  height: 62px;
+  display: block;
+}
+
+#jejak-about .ab-merek-teks {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+#jejak-about .ab-merek-nama {
+  font-family: 'JEJAK Anton', 'Arial Black', Impact, sans-serif;
+  font-size: 42px;
+  letter-spacing: 2px;
+  color: #FFFCF2;
+}
+
+#jejak-about .ab-merek-sub {
+  margin-top: 6px;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3.2px;
+  color: #FFD267;
+}
+
+#jejak-about .ab-kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 26px;
+  border: 3px solid #FFFCF2;
+  border-radius: 999px;
+  background: rgba(255, 252, 242, 0.06);
+  color: #FFFCF2;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease, border-color 140ms ease;
+}
+
+#jejak-about .ab-kembali:hover,
+#jejak-about .ab-kembali:focus-visible {
+  background: #FFD267;
+  border-color: #FFD267;
+  color: #161C29;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+#jejak-about .ab-kembali:active {
+  transform: translateY(1px);
+}
+
+#jejak-about .ab-kembali-panah {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------- utama */
+
+#jejak-about .ab-utama {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1022px 1fr;
+  gap: 58px;
+  align-items: center;
+  padding: 18px 0 22px;
+}
+
+#jejak-about .ab-kiri {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+#jejak-about .ab-eyebrow {
+  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2.6px;
+  color: #FFD267;
+}
+
+#jejak-about .ab-eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: #D9243C;
+}
+
+#jejak-about .ab-judul {
+  margin: 0 0 20px;
+  max-width: 980px;
+  font-size: 54px;
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  color: #FFFCF2;
+}
+
+#jejak-about .ab-judul em {
+  font-family: 'JEJAK Inter', 'JEJAK Inter Tegak', sans-serif;
+  font-style: italic;
+  color: #FFD267;
+}
+
+/* kartu tujuan */
+#jejak-about .ab-tujuan {
+  position: relative;
+  width: 100%;
+  padding: 22px 30px 24px;
+  margin-bottom: 20px;
+  background: #FFD267;
+  color: #161C29;
+  border: 5px solid #161C29;
+  border-radius: 22px;
+  box-shadow: 10px 10px 0 #D9243C;
+}
+
+#jejak-about .ab-tujuan-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #161C29;
+  color: #FFD267;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+#jejak-about .ab-tujuan-teks {
+  margin: 0 0 8px;
+  font-size: 34px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #161C29;
+}
+
+#jejak-about .ab-tujuan-ket {
+  margin: 0;
+  max-width: 920px;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.42;
+  font-weight: 500;
+  color: #2a2f3a;
+}
+
+/* tiga pilar */
+#jejak-about .ab-pilar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+#jejak-about .ab-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 176px;
+  padding: 16px 18px 16px;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 252, 242, 0.18);
+  background: rgba(255, 252, 242, 0.055);
+}
+
+#jejak-about .ab-kartu img {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+
+#jejak-about .ab-kartu h3 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #FFFCF2;
+}
+
+#jejak-about .ab-kartu p {
+  margin: 0;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.36;
+  font-weight: 500;
+  color: #b9cbd9;
+}
+
+/* kanan: ilustrasi + catatan */
+#jejak-about .ab-kanan {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+#jejak-about .ab-ilustrasi {
+  margin: 0;
+  padding: 16px 16px 14px;
+  border-radius: 30px;
+  background: #0f2136;
+  border: 3px solid rgba(255, 252, 242, 0.16);
+  box-shadow: 12px 12px 0 rgba(30, 55, 186, 0.55);
+  transform: rotate(1.1deg);
+}
+
+#jejak-about .ab-ilustrasi img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+#jejak-about .ab-ilustrasi figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px 2px;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 1.1px;
+  color: #a6c5d2;
+  text-transform: uppercase;
+}
+
+#jejak-about .ab-ilustrasi figcaption::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #63c9a0;
+  box-shadow: 0 0 0 4px rgba(99, 201, 160, 0.18);
+}
+
+#jejak-about .ab-catatan {
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 252, 242, 0.065);
+  border: 2px solid rgba(255, 252, 242, 0.13);
+}
+
+#jejak-about .ab-catatan p {
+  margin: 0 0 12px;
+  font-family: 'JEJAK Inter', 'JEJAK Inter Tegak', sans-serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #FFFCF2;
+}
+
+#jejak-about .ab-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#jejak-about .ab-tag span {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 210, 103, 0.55);
+  color: #FFD267;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* ----------------------------------------------------------------------- kaki */
+
+#jejak-about .ab-kaki {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 98px;
+  padding: 0 28px 0 22px;
+  border-radius: 22px;
+  border: 3px solid rgba(255, 252, 242, 0.16);
+  background: linear-gradient(90deg, rgba(217, 36, 60, 0.22), rgba(15, 33, 54, 0.92) 38%, rgba(15, 33, 54, 0.92) 68%, rgba(30, 55, 186, 0.32));
+}
+
+#jejak-about .ab-kredit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+#jejak-about .ab-lencana {
+  width: 72px;
+  height: 72px;
+  display: block;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.28));
+}
+
+#jejak-about .ab-kredit-teks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#jejak-about .ab-kredit-label {
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2.4px;
+  color: #a6c5d2;
+}
+
+#jejak-about .ab-kredit-nama {
+  font-size: 31px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: #FFFCF2;
+}
+
+#jejak-about .ab-kaki-kanan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JEJAK Mono', 'Consolas', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  color: #b9cbd9;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+#jejak-about .ab-kaki-kanan::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  transform: rotate(24deg);
+  background: #FFD267;
+}

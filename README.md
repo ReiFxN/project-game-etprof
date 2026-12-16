@@ -10,19 +10,48 @@ Tidak ada kode game yang ditulis ulang. Mesin GDevelop (GDJS) yang sudah ada di 
 
 ## Menjalankan
 
-Cara termudah: klik dua kali **`start.cmd`**. Skrip itu menyalakan server lokal lalu
-membuka browser otomatis.
-
-Atau lewat terminal (butuh Node.js, tanpa dependency apa pun):
+Sajikan folder ini lewat server HTTP statis apa pun, misalnya dengan Node.js:
 
 ```bash
-node serve.js 8080
+npx serve . -l 8080
+```
+
+atau dengan Python:
+
+```bash
+python -m http.server 8080
 ```
 
 Lalu buka <http://localhost:8080/>.
 
-> **Jangan** membuka `index.html` lewat `file://` — game memuat ~4.000 aset via `fetch`,
+> **Jangan** membuka `index.html` lewat `file://` - game memuat aset lewat `fetch`,
 > yang diblokir protokol file. Harus lewat HTTP.
+
+### Backend Laporan Dampak Lingkungan (opsional)
+
+Game tetap bisa dimainkan penuh tanpa backend. Untuk mengaktifkan pencatatan
+riwayat dan halaman **Laporan Dampak Lingkungan**, jalankan backend Express + MySQL
+di folder `backend/`:
+
+```bash
+cd backend
+cp .env.example .env      # sesuaikan DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME
+npm install
+npm run migrate           # membuat database + 5 tabel
+npm start                 # http://localhost:3000
+```
+
+Buka game lewat HTTP statis seperti biasa (misalnya port 8080). Klien API di
+`menu/jejak-api.js` otomatis memakai host yang sama dengan port `3000` untuk
+`localhost`/`127.0.0.1`. Untuk alamat lain, isi `window.JEJAK_API_BASE` atau
+`<meta name="jejak-api-base" content="...">` sebelum `jejak-api.js` dimuat.
+
+- Semua pengiriman bersifat *fire-and-forget*: backend mati atau lambat tidak
+  memblokir debat, pembangunan fasilitas, maupun ending (hanya `console.warn`).
+- Identitas pemain anonim dibuat otomatis di `localStorage` (`jejak-player-id`),
+  tanpa login. Menekan **Mulai Game** membuat sesi anonim baru.
+- Hasil akhir disimpan sementara di `localStorage` (`jejak-hasil-akhir`) lalu
+  dikirim ulang oleh halaman laporan bila pengiriman pertama gagal.
 
 ### Hosting statis
 
@@ -30,8 +59,8 @@ Folder ini bisa diunggah apa adanya ke Netlify, Vercel, Cloudflare Pages, GitHub
 S3 + CloudFront, nginx, dan sejenisnya. Tidak butuh backend, tidak butuh header khusus
 (tidak ada `SharedArrayBuffer`, jadi **COOP/COEP tidak diperlukan**).
 
-Yang penting: server harus mengirim **gzip/brotli** untuk `.js`. `serve.js` sudah
-melakukannya otomatis (JS turun dari 47 MB menjadi 4,6 MB saat dikirim).
+Yang penting: server sebaiknya mengirim **gzip/brotli** untuk `.js` (ukuran JS turun
+drastis saat dikirim).
 
 ---
 
@@ -47,14 +76,18 @@ melakukannya otomatis (JS turun dari 47 MB menjadi 4,6 MB saat dikirim).
 | **Total di disk** | **246,8 MB** |
 | **Terunduh saat start** | **±6,5 MB** (531 request) |
 
+> Angka tabel di atas adalah hasil optimasi port awal. Setelah pembersihan Tahap 1-6
+> (lihat *Pembersihan Tahap 6* di bawah), folder ini tinggal **±250 berkas / ±25 MB**
+> dengan 56 resource game + aset menu.
+
 Aset tiap scene dimuat **on demand** (`sceneResourcesPreloading: "at-scene-load"`),
 jadi halaman awal ringan dan scene lain menyusul saat dimainkan.
 
 ### Penyesuaian untuk build web
 
 - Tombol **START** langsung masuk ke scene `Ingame Eksplor` (karakter bisa bergerak
-  kiri/kanan), melewati `Bridging_Scene` dan `Cutscene` pembuka. Perubahan hanya di
-  `code11.js`; salinan aslinya ada di `code11.js.bak`.
+  kiri/kanan), melewati `Bridging_Scene` dan `Cutscene` pembuka. Scene pembuka lama
+  sudah dihapus pada Tahap 1-5; `code11.js` disesuaikan supaya `Newgame` memilih kota awal.
 - Menu utama diganti desain **JEJAK** sebagai overlay HTML/CSS (lihat bagian
   di bawah). Scene `Main_Menu` asli tetap berjalan di belakang layar.
 - Kota pertama hanya punya **papan kota dan Pak Rusdi**, warga pemberi quest
@@ -68,7 +101,8 @@ jadi halaman awal ringan dan scene lain menyusul saat dimainkan.
 - Di jendela yang bukan 16:9, game tetap 1920×1080 dan dipusatkan dengan letterbox
   (bar hitam simetris), tidak diregangkan.
 - Pertarungan kartu diganti **debat konfrontasi** bergaya Ace Attorney (lihat bagian
-  di bawah). Scene tarung asli tetap utuh sebagai fallback.
+  di bawah). Scene tarung asli (`confront scene`) dan `Cutscene_Sukses` sudah dihapus
+  pada Tahap 6 karena tidak pernah dimuat lagi.
 - Telemetri GDevelop dimatikan lewat `game.enableMetrics(false)` di `index.html`.
 
 ---
@@ -88,10 +122,11 @@ diubah, jadi tidak perlu export ulang proyek GDevelop.
   Isinya memuat 59 kunci simpanan yang sama dengan tombol `Continue` bawaan, tetapi
   dipetakan lewat **nama variabel** — versi lama memakai nomor urut dan salah
   menaruh `Udah_Kelar_Tutorialnya` ke `Kelar_Tutorial_Angka`.
-- **Mulai Game** meniru `Newgame`: `Udah_Kelar_Tutorialnya` dan `Ending` direset,
+- **Mulai Game** memutar **cutscene pembuka** (lihat *Cutscene pembuka*) lebih dulu,
+  baru setelah itu meniru `Newgame`: `Udah_Kelar_Tutorialnya` dan `Ending` direset,
   lalu `Location_Now` ditentukan dari `Sekarang_dimana` (lihat *Titik awal permainan*).
 - **Lanjutkan** tidak menyentuh `Location_Now`; pemain melanjutkan persis di lokasi
-  simpanannya.
+  simpanannya, tanpa melewati cutscene pembuka.
 - **Pengaturan**: slider volume menulis langsung ke `setGlobalVolume` (tidak disimpan),
   plus tombol layar penuh. `Esc` menutup panel.
 - **Keluar** menghentikan render loop, mematikan audio, lalu menampilkan layar
@@ -129,6 +164,191 @@ Catatan teknis penting:
   tombol dan navigasi meredup (`jm-memuat` + kursor tunggu) selama aset dimuat, lalu
   isi menu memudar ke latar gelap tepat sebelum scene diganti — jadi yang terlihat
   menu yang meredup sejenak, bukan layar kosong atau menu lama.
+
+### Cutscene pembuka (sebelum hari 1)
+
+`menu/opening.js` + `menu/opening.css` menampilkan cutscene pembuka **setelah pemain
+menekan Mulai Game dan sebelum gameplay hari 1 dimulai**. Cutscene berjalan saat scene
+GDevelop masih `Main_Menu` (tidak ada mekanik game yang berjalan), lalu setelah selesai
+baru scene berganti ke `Ingame Eksplor`. Pemain yang memilih **Lanjutkan** tidak
+melewati cutscene ini.
+
+Alur lima scene (urutan dan naskah Scene 1-4 persis seperti naskah resmi; dialog Kepala
+Desa di Scene 5 ditulis untuk menyampaikan misi pertama):
+
+| # | Jenis | Latar | Isi |
+| --- | --- | --- | --- |
+| 1 | Teks layar hitam | — | 4 paragraf narasi tentang festival tahunan, Rangga menjadi volunteer, dan masalah sampah yang dianggap sepele |
+| 2 | Gambar | `menu/assets/opening/01-rangga-menuju-festival.png` | Subtitle narator ("Hari ini, aku sedang dalam perjalanan...") lalu dialog Rangga ("Sepertinya persiapannya sudah hampir selesai...") |
+| 3 | Gambar | `menu/assets/opening/02-sungai-tercemar.png` | Subtitle narator tentang sungai penuh sampah, lalu dua baris dialog Rangga ("...Hah? Sejak kapan..." / "Padahal festival akan segera dimulai.") |
+| 4 | Teks layar hitam | — | 2 paragraf narasi ("Mungkin sebagian orang menganggap...") lalu monolog Rangga ("Apakah mereka tidak menyadari...") dengan label `RANGGA · MONOLOG` |
+| 5 | Gambar | `menu/assets/opening/03-kepala-desa.png` | Dialog Kepala Desa dan Rangga: Kepala Desa meminta Rangga mencari tahu penyebab pencemaran sungai dan menemukan solusinya sebelum festival, lalu layar pudar ke gameplay |
+
+Tampilan:
+
+- Teks layar hitam tampil di tengah layar dengan fade in/out dan maju otomatis setelah
+  jeda baca (bisa dipercepat dengan klik / Spasi / Enter / panah kanan).
+- Scene gambar memakai **letterbox sinematik** buatan UI (bilah hitam atas 120 px dan
+  bawah 150 px pada panggung desain 1920x1080). Gambar sumber (1672x941 / 1671x941)
+  dipakai apa adanya lewat `object-fit: cover` sehingga rasionya tidak pernah melar,
+  dan bilah hitam bawaan yang sudah menyatu di berkas gambar tertutup oleh letterbox UI.
+  Tidak ada teks permanen yang ditempel ke berkas gambar: subtitle (`NARATOR`) dan
+  dialog semuanya elemen HTML/CSS di atas gambar.
+- Subtitle narator tampil di bilah bawah; dialog karakter memakai gelembung krem
+  bergaris tinta dengan papan nama merah miring (gaya dialog game JEJAK), efek ketik
+  per karakter, dan menunggu pemain untuk lanjut.
+- Perpindahan antar-scene memudar ke hitam lalu memudar masuk lagi. Setelah scene
+  terakhir, layar menghitam, aset kota dimuat di balik lapisan hitam, lalu lapisan
+  cutscene memudar memperlihatkan gameplay yang sudah siap (memakai callback
+  `pindahScene(nama, setelah)` di `menu/main-menu.js`).
+- Kontrol: klik di mana saja / Spasi / Enter / panah kanan untuk lanjut atau
+  menyelesaikan ketikan; tombol **Lewati ▸** di kanan atas atau `Esc` untuk melewati
+  seluruh cutscene. Input ditahan selama cutscene agar tidak bocor ke kanvas.
+
+Integrasi dengan menu utama (`menu/main-menu.js`):
+
+- `mulaiGame()` membuat sesi laporan dampak baru, menyembunyikan menu, lalu memanggil
+  `window.__galagakOpening.mulai({ onSelesai })`. Selama cutscene `diPembuka = true`
+  sehingga `periksa()` tidak memunculkan kembali menu walau scene masih `Main_Menu`.
+- `onSelesai` menjalankan reset permainan baru (`Udah_Kelar_Tutorialnya`, `Ending`,
+  `__galagakPapan.reset`, `__galagakQuest.reset`, `__galagakSimpan.mulaiBaru`,
+  `tentukanLokasi()`) lalu `pindahScene('Ingame Eksplor', setelah)`. Callback `setelah`
+  memanggil `__galagakOpening.selesaiTransisi()` untuk memudarkan lapisan hitam.
+- Kalau perpindahan scene gagal, lapisan cutscene dilepas (`batal()`) supaya pemain
+  tidak terjebak layar hitam.
+- Untuk pengujian/cadangan tersedia `__galagakMenu.mulaiLangsung()` yang langsung
+  masuk ke kota tanpa cutscene (tidak dipakai tombol Mulai Game).
+- API uji `window.__galagakOpening`: `mulai({onSelesai})`, `lewati()`, `maju()`,
+  `aktif()`, `status()` (`scene`, `baris`, `fase`, `teks`, `ketikSelesai`,
+  `transisi`, `sudahAkhir`), `skrip()`, `selesaiTransisi()`, `batal()`.
+
+Berkas gambar cutscene adalah salinan langsung dari tiga ilustrasi yang diberikan
+(`6fdd1cfa-….png`, `c26d49bb-….png`, `8c5ab0f7-….png`) dengan nama yang mudah dibaca:
+
+```
+menu/assets/opening/01-rangga-menuju-festival.png   (1672x941)
+menu/assets/opening/02-sungai-tercemar.png          (1671x941)
+menu/assets/opening/03-kepala-desa.png              (1672x941)
+```
+
+### Musik latar per suasana
+
+`menu/musik.js` (dimuat di `index.html` sebelum `menu/main-menu.js`) memutar satu lagu
+latar yang berganti mengikuti suasana permainan. Empat lagu yang diberikan pemilik
+proyek disalin apa adanya (byte-identik, SHA-256 sama) ke `menu/assets/audio/`:
+
+| Suasana | Berkas di repo | Berkas asli (`D:\Data Azka\`) | Durasi |
+| --- | --- | --- | --- |
+| Menu utama (`Main_Menu`, panel Pengaturan, scene `About`, cutscene pembuka, dan tirai pemuatan kota) | `menu/assets/audio/musik-menu.mp3` (16,8 MB) | `Keita Haga - 月姫：re (SPOTISAVER).mp3` | ±415 dtk |
+| Keliling kota (`Ingame Eksplor`, termasuk peta Bazar; juga `Phase` dan `Ganti Hari`) | `menu/assets/audio/musik-kota.mp3` (5,0 MB) | `メインテーマ／冬_spotdown.org.mp3` | ±168 dtk |
+| Debat konfrontasi (overlay debat terbuka) | `menu/assets/audio/musik-debat.mp3` (2,9 MB) | `KATE - 窮地／herald (SPOTISAVER).mp3` | ±70 dtk |
+| Layar ending hari 3 **dan** Laporan Dampak Lingkungan | `menu/assets/audio/musik-akhir.mp3` (15,3 MB) | `Toby Fox - Undertale (SPOTISAVER).mp3` | ±382 dtk |
+
+Cara kerja:
+
+- Modul memantau keadaan tiap 120 ms (`scene` aktif lewat `SceneStack`, overlay menu,
+  cutscene pembuka, debat, ending, laporan) lalu memilih satu konteks dengan urutan
+  prioritas: **ending/laporan > debat > jeda > menu/cutscene/About > kota**.
+- Tiap lagu memakai elemen `<audio>` sendiri (`loop = true`), dibuat **malas** saat
+  suasananya pertama kali dipakai (jadi membuka menu tidak mengunduh ketiga lagu lain).
+  Berpindah suasana **memudarkan lagu lama sampai hening lalu menghentikannya** (fade
+  out 380 ms, dikembalikan ke posisi 0), baru **lagu baru mulai dari volume 0 dan
+  memudar masuk** ke volume penuh (620 ms) - lihat *Fade out lalu fade in*.
+  Pengecualian: dari layar ending ke Laporan Dampak Lingkungan konteksnya tetap
+  `akhir`, jadi lagu Undertale **berlanjut tanpa restart**; setelah laporan ditutup
+  dan kembali ke menu, lagu menu memudar masuk seperti transisi lain.
+- Scene `pause` tidak memakai trek JEJAK: musik kota **memudar keluar dulu** (380 ms)
+  lalu **dijeda di posisinya** sementara musik jeda bawaan (`musicpaus.mp3`,
+  channel 0) tetap berbunyi seperti sebelumnya; keluar dari pause memudarkan musik
+  kota masuk lagi dari posisi tadi. Laporan yang dibuka saat pause tetap memakai lagu
+  ending.
+- **Musik lama tidak tumpang tindih.** `gdjs.evtTools.sound.playMusicOnChannel`
+  dibungkus supaya mengabaikan lagu lokasi lama di `code4.js` (`Siteba [music]2.mp3`,
+  `Kattib.mp3`, `Pasar Raya.mp3`, `Rumah.mp3`, dan lagu lokasi lain), `QnA.mp3` (About), lagu konfrontasi lama
+  `konfffforrrrrtttnn.mp3` (`code11.js`), dan lagu ending lama
+  `Different Heaven - Safe & Sound [NCS Release]2.mp3` + sirene tornado (`code13.js`).
+  Efek suara (`playSound`), suara ambience kota, dan `musicpaus.mp3` tidak disentuh.
+  GDJS masih ikut memuat (preload) berkas audio lama saat scene dibuka, tetapi tidak
+  satu pun Howl-nya pernah dibuat/diputar. Sisa musik bawaan di channel 0 yang muncul
+  saat suasana JEJAK aktif (mis. `musicpaus` yang belum berhenti) dihentikan.
+- **Volume** mengikuti pengaturan Volume game yang sama dengan slider di panel
+  Pengaturan (`gdjs.evtTools.sound.setGlobalVolume`, 0-100), dikalikan volume dasar
+  `0.7` (jadi Volume 100% → 0.7; 40% → 0.28).
+- **Autoplay browser**: bila `play()` ditolak sebelum ada interaksi (`NotAllowedError`),
+  modul menandai `menungguGestur` dan mencoba lagi pada gestur pertama (klik, sentuh,
+  atau tombol keyboard) - tanpa reload dan tanpa dianggap galat.
+- API uji `window.__galagakMusik`: `status()` (`konteks`, `diinginkan`, `sasaran`,
+  `menungguGestur`, `volumeGlobal`, `volumeDasar`, `fadeMs{keluar,masuk}`,
+  `transisi{jenis,kunci,pending,durasi,awal}` atau `null`,
+  `trek{menu,kota,debat,akhir}` dengan `file`, `asli`, `dibuat`, `main`, `jeda`,
+  `currentTime`, `duration`, `readyState`, `volume`, `loop`, `src`, `galat`),
+  `konteks()`, `hitungKonteks()`, `daftar()`, `volume()`, `putarUlang()`.
+
+### Fade out lalu fade in (perpindahan lagu)
+
+Di dalam `menu/musik.js`, perpindahan antar trek tidak lagi memotong lagu secara
+mendadak. Modul memakai mesin keadaan (`sasaran`, `transisi`) yang dimajukan lewat
+`requestAnimationFrame` (dengan pengaman `tick()` 120 ms bila frame tertunda):
+
+1. **Fade out** - lagu lama tetap berbunyi sambil volumenya turun linear dari volume
+   saat itu ke 0 selama `FADE_KELUAR = 380` ms. Setelah mencapai 0, lagu lama
+   di-`pause()`, `currentTime`-nya dikembalikan ke 0, dan volumenya direset.
+2. **Fade in** - baru setelah itu lagu baru di-`play()` dari posisi 0 dengan volume 0,
+   lalu naik linear sampai volume sasaran (`0.7 x Volume game / 100`) selama
+   `FADE_MASUK = 620` ms. Tidak pernah ada dua trek latar berbunyi bersamaan.
+
+- Saat konteks berganti ke `pause` (`sasaran = null`), trek kota memudar keluar dulu
+  lalu **dijeda di posisinya** (bukan direset); selama jeda tidak ada penulisan volume
+  ke trek kota dan `musicpaus.mp3` bawaan tetap berbunyi. Keluar pause memulai lagi
+  trek kota dari posisi tadi dengan fade in dari 0.
+- Bila sasaran berubah kembali ke lagu lama di tengah fade out (mis. pause dibatalkan
+  cepat), fade out dibatalkan dan volume naik lagi ke penuh tanpa memulai ulang lagu.
+- Transisi ending -> Laporan Dampak tetap tanpa fade karena konteksnya tidak berubah
+  (`akhir`); `musicpaus` tidak dibersihkan saat `sasaran === null`.
+- `status().transisi` melaporkan `jenis` (`'keluar'` / `'masuk'`), `kunci` trek,
+  `pending` (sasaran), `durasi`, dan `awal`.
+
+### Suara klik tombol menu
+
+`menu/main-menu.js` memakai satu elemen `<audio data-suara="klik-menu">` berisi
+`klick-84928_XZxZHDkK.mp3` yang dipakai ulang untuk semua tombol di dalam
+`#jejak-menu`:
+
+- Pendengar `click` fase *capture* di akar `#jejak-menu` memutar bunyi klik untuk
+  setiap `BUTTON` yang aktif (tidak `disabled`): **Mulai Game**, **Lanjutkan**,
+  **Pengaturan**, **Tentang Game**, **Keluar**, **Tutup**, **Aktifkan** (layar penuh),
+  **Main lagi**, dan tombol **Kembali ke Menu** di halaman About (memanggil
+  `__galagakMenu.putarKlik()` secara eksplisit).
+- Setiap klik menghentikan bunyi sebelumnya (`pause()` + `currentTime = 0`) lalu
+  memainkannya lagi, dengan volume `Volume game / 100` (mengikuti slider Pengaturan;
+  berbeda dari musik latar yang memakai faktor dasar 0,7).
+- Karena berbunyi di dalam gestur klik pengguna, bunyi klik tidak melanggar kebijakan
+  autoplay browser dan tidak mengganggu mekanisme `menungguGestur` musik latar.
+- API uji: `window.__galagakMenu.putarKlik()` dan `window.__galagakMenu.jumlahKlik()`
+  (penghitung berapa kali bunyi klik diputar).
+
+### Halaman Tentang Game (buatan sendiri)
+
+Scene GDevelop `About` kini ditutupi overlay HTML buatan sendiri: `menu/about.js` +
+`menu/about.css` + enam aset SVG orisinal di `menu/assets/about/` (`ilustrasi-kota-iklim.svg`,
+`ikon-kesadaran.svg`, `ikon-iklim.svg`, `ikon-aksi.svg`, `lencana-kelompok-11.svg`,
+`cap-jejak.svg`). Tidak ada lagi aset/visual About lama yang terlihat.
+
+- `#jejak-about` (`z-index: 2147482990`, di atas kanvas dan di bawah overlay menu
+  utama `3000` agar transisi tirai menu mulus) berlatar opak `#08101c` dan mengikuti
+  persis kotak kanvas. Panggung desain 1920x1080 diskalakan proporsional ke ukuran
+  kanvas, sehingga tidak ada bagian yang meluber.
+- Isi: judul **Tentang Game**, pernyataan tujuan game
+  *"Membangun kesadaran masyarakat tentang iklim di sekitarnya."*, penjelasan singkat
+  peran cerita/debat/keputusan pemain, tiga kartu **Kesadaran / Iklim / Aksi**,
+  ilustrasi kota iklim orisinal, dan kredit **"Dibuat oleh Kelompok 11"** di panel
+  bawah.
+- Tombol **Kembali ke Menu** dan tombol `Esc` kembali ke `Main_Menu`; overlay About
+  baru ditutup setelah scene bukan `About` dan menu utama tampil lagi. Musik menu
+  berlanjut tanpa restart/fade selama About, dan lagu `QnA.mp3` lama tetap dicegat.
+- API uji `window.__galagakAbout`: `terbuka()`, `tampil()`, `sembunyi()`, `kembali()`,
+  `status()` (`tujuan`, `kredit`, `adaTujuan`, `adaKredit`, `aset[{src,alt,dimuat}]`,
+  `daftarAset`, `tombolKembali`).
 
 ### Titik awal permainan
 
@@ -177,8 +397,8 @@ komposit menurut tabel di atas.
   melebar ke 1690 (variabel scene `kasih_angka2` diubah event) — di situlah ujung peta
   dan perpindahan ke Bazar. Jadi panorama bagian lanjutan sekarang benar-benar
   terlihat, bukan sekadar cadangan.
-- `Siteba2.png` (dipakai `Event_Nongkrong` dan `tutotrial`) **tidak** ikut diganti,
-  karena scene nongkrong masih memakai latar panorama yang lain.
+- Gambar latar lain (`Event_Nongkrong`, `tutotrial`, dll.) tidak ikut diganti; scene
+  lamanya sudah dihapus pada Tahap 1-5.
 - Peta kedua (**Bazar**) memakai mekanisme yang sama dengan panorama 8052×1080 —
   lihat bagian *Peta kedua: Bazar*.
 
@@ -217,8 +437,8 @@ acuan frame itu untuk pembanding visual.
   bawahnya: judul quest, objektif berjalan, dan status tiap warga tahap ini
   (*Belum* / *Sudah* / *Gagal*) plus sisa warga yang harus dicari. Panel hanya
   informasi (game tidak dipause), ditutup lewat tombol ×, `Esc`, atau klik di
-  luar panel. Selama panel atau plakat disinggahi kursor, kursor gambar game
-  disembunyikan supaya penunjuk tidak "tenggelam" di bawah HTML.
+  luar panel. Kursor yang terlihat di sini adalah kursor asli browser (lihat
+  *Kursor* di bagian Catatan teknis).
 - Saat dialog game terbuka (`Pesan_kesan`, `Ikut_mini`, `Tolak_mini`, atau
   `dialognya_dialog` milik dialog bawaan), HUD diredupkan — plakat quest dan
   tombol aksi menyelinap keluar karena letterbox menutupi sudut kiri atas - dan
@@ -280,13 +500,11 @@ Berkas: `menu/kota-papan.js` (logika) dan `menu/kota-papan.css` (tampilan).
   ulang. **Mulai Game mereset** koin dan seluruh bangunan; Lanjutkan tidak.
 - Papan dibuat sedikit tembus pandang (`kp-belakang`) saat Kevin berjalan tepat di
   belakangnya, karena overlay HTML selalu di atas kanvas.
-- **Kursor asli dipakai saat penunjuk di atas papan/panel.** Game menyembunyikan
-  kursor asli dan menggambar kursornya sendiri di dalam kanvas, sedangkan overlay
-  HTML selalu di atas kanvas — jadi kursor gambar itu "tenggelam" di bawah papan
-  dan panel, dan tombolnya terasa tidak bisa diklik. Selama pointer berada di papan
-  atau panel terbuka, objek `cursor` disembunyikan dan gaya kanvas dikembalikan ke
-  `default`; setelah pointer menjauh, kursor gambar dipulihkan. Perbaikan yang sama
-  dipakai dialog warga (`menu/npc-quest.js`).
+- **Kursor native di atas papan/panel.** Kursor gambar bawaan game sudah dihapus;
+  yang dipakai selalu kursor asli browser, jadi tidak ada lagi kursor yang
+  "tenggelam" di bawah overlay HTML maupun perawatan sembunyikan/pulihkan
+  `cursor` saat pointer berada di papan atau panel. `window.__galagakPapan` tidak
+  lagi menyimpan keadaan kursor.
 - **Bangunan tampil sebagai slot berwarna di papan**, bukan objek baru di dunia.
   Menambah sprite ke dalam scene butuh berkas proyek GDevelop, yang tidak ada di
   mesin ini; jadi hasil pembangunan ditandai di papan (slot menyala + centang) dan
@@ -329,15 +547,11 @@ Berkas: `menu/peta-dua.js` (logika), `menu/peta-dua.css` (tirai + petunjuk), dan
   kembali. Pengecekannya dilakukan tiap 120 ms dan diulang saat scene dibuat ulang
   (mis. "Lanjutkan"), jadi peta kedua tetap benar walau `Location_Now` sudah
   `Bazar` sebelum scene sempat berjalan.
-- **NPC kota pertama ikut pindah ke Bazar.** Galih dan Arum (dulu muncul di Siteba
-  menurut `Phase`) sekarang berdiri di bazar, sedangkan Siteba kosong dari karakter.
-  Caranya: animasi `Bazar` diberi titik pijakan dengan
-  nama yang sama seperti titik panorama Siteba (`Galih Pagi`, `Arum Siang`,
-  `Arum Sore`, `Galih Malam`), lalu syarat lokasi pada empat blok NPC
-  di `code4.js` diganti dari `"Siteba"` menjadi `"Bazar"`. Logika gerak, jarak
-  dialog 200 px, dan isi dialog tidak disentuh — `Front.getPointX(nama titik)`
-  otomatis menaruh mereka di posisi bazar. Kerumunan `Enpisi_*` dan `Sahana`
-  sudah dihapus dari scene, jadi hanya NPC debat itu yang tampil.
+- **NPC legacy sudah dihapus.** Galih dan Arum (NPC debat lama) beserta 11 NPC lama
+  lain dan objek `*_Bust`/`Muka_*`-nya dicabut dari `Ingame Eksplor` pada Tahap 6.
+  `peta-dua.js` dan `code4.js` tetap aman karena memakai array/loop yang mengembalikan
+  daftar kosong. Yang tampil di kota/Bazar sekarang hanya NPC quest `NPQuest`
+  (dibuat runtime oleh `menu/npc-quest.js`).
 - **Balon obrolan kerumunan ikut dihapus.** `code4.js` dulu memunculkan balon
   *"numpang lewat, mas/mba"* (`Nama_enpisi`, `Pesan_kesan_enpisi`,
   `numpang_lewat_mas_mba`) di atas NPC terdekat. Karena kerumunannya sudah tidak
@@ -493,14 +707,12 @@ pertama. Orang-orang yang harus ditanya tinggal di peta kedua (Bazar). Berkas:
   `Kevin.z − 1`, lalu urutannya disegarkan tiap frame (kedua setter langsung
   berhenti kalau nilainya sama, jadi tidak ada biaya render). Hasilnya, saat Kevin
   berdiri menimpa warga, Kevin yang tampak di depan.
-- **Kursor di atas GUI.** Game menyembunyikan kursor asli (`hideCursor`) dan
-  menggambar kursornya sendiri di dalam kanvas, sedangkan overlay HTML selalu di
-  atas kanvas — akibatnya kursor gambar hilang di balik pil/dialog dan terasa
-  seperti "GUI menutupi kursor". Selama dialog terbuka (atau pil disinggahi),
-  objek `cursor` disembunyikan, gaya kanvas dikembalikan ke `default`, dan kursor
-  asli dipakai lagi; setelah dialog ditutup, kursor gambar dipulihkan. Perawatan
-  ini juga dijalankan dari pemeriksaan 120 ms karena game berhenti melangkah saat
-  dipause (kait `renderAndStep` tidak jalan).
+- **Kursor native di mana-mana.** Objek global `cursor` beserta kelima instance-nya
+  sudah dibuang dari `data.js` dan `hideCursor`/`showCursor` di-override menjadi
+  no-op di `index.html`, jadi kanvas tidak pernah menyembunyikan kursor asli dan
+  tidak ada lagi kursor gambar yang hilang di balik pil/dialog. Modul
+  `menu/npc-quest.js` mempertahankan `kursorGame()` (sekarang selalu `false`) dan
+  `kursorAktif` (`false`) hanya untuk kompatibilitas pengujian.
 - **Ikut panorama tiap frame, bukan tiap pemeriksaan.** Panorama bergeser 60 kali
   per detik, sedangkan pemeriksaan keadaan hanya 120 ms sekali; kalau posisi warga
   ikut dihitung di situ, warga (dan pil "F Bicara"-nya) melompat beberapa piksel
@@ -669,7 +881,8 @@ dalam meyakinkan para Kanti"* dan seluruh obrolan `F` lama (`Prezz_F`,
 
 Semua transisi ke `confront scene`, `confront_Campaign`, dan `Tutorial_confront`
 dicegat oleh `debate.js`, lalu dimainkan sebagai debat interaktif. Scene tarung
-aslinya tidak dimuat, tetapi file dan event-nya tetap ada bila overlay dinonaktifkan.
+aslinya (`confront scene`) dan `Cutscene_Sukses` sudah dihapus pada Tahap 6; berkas
+`code0.js` dan `code10.js` dipindahkan ke `_sampah-repo-game/stage6/`.
 
 - Lawan tampil full-frame bersama Kevin, memakai portrait dan background asli game.
 - Dua meter: **KEPERCAYAAN** dan **KEPEDULIAN** (target per lawan). Jawaban kuat
@@ -741,6 +954,14 @@ Hari 3 ditutup layar ending, bukan pergantian hari. Berkas: `menu/ending.js`
   `Ending` disetel `true` seperti tombol Newgame. Setelah itu warga quest **tidak
   dibuat lagi** (`pastikanNpc()` berhenti saat `selesai()`), jadi Pak Rusdi tidak
   muncul kembali di Bazar bila pemain melanjutkan dari menu.
+- **Tata letak kartu dua kolom** supaya seluruh kartu (termasuk tombol **Kembali**)
+  selalu muat di panggung 1920×1080 dan tidak terpotong ke bawah layar: judul,
+  subjudul, dan cerita di kolom kiri; nilai debat/papan/akhir, catatan kuning, dan
+  tombol di kolom kanan. `sesuaikanTinggi()` di `ending.js` menjadi pengaman: bila
+  karena font atau panjang teks kartu melebihi ±1012 px, kelas `.je-rapat`
+  diaktifkan (ukuran lebih rapat), lalu sebagai cadangan terakhir kartu diperkecil
+  dengan `zoom`. Diuji pada 1280×720, 1920×1080, dan 1024×768 (non-16:9): kartu utuh
+  di dalam kanvas, tombol Kembali terlihat penuh dan bisa diklik.
 - `Kembali` melepas pause lebih dulu, lalu memanggil
   `window.__galagakMenu.keMenu()` (`SceneStack.replace('Main_Menu', false)`),
   dengan cadangan `replace` langsung kalau menu belum siap.
@@ -748,6 +969,97 @@ Hari 3 ditutup layar ending, bukan pergantian hari. Berkas: `menu/ending.js`
   `.jenis()`, `.terbuka()`, `.tampil()`, `.tutup()`, `.keMenu()`, dan
   `.pratinjau(pilihan)` (menghitung tanpa menampilkan layar; menerima
   `{ debat: [{ benar, jawab }], papan: { dibangun: [...], total } }`).
+- Saat ending tampil pada alur permainan nyata, hasil akhir dikirim sekali ke
+  backend (`POST /api/game/finish`, idempoten per sesi). Tombol **Kembali**
+  tetap memindahkan scene ke `Main_Menu` seperti sebelumnya, lalu membuka
+  **Laporan Dampak Lingkungan** di atas menu. `window.__galagakEnding.bukaLaporan()`
+  tersedia untuk memanggil alur yang sama secara langsung.
+
+---
+
+## Laporan Dampak Lingkungan
+
+Halaman laporan muncul sebagai overlay setelah pemain menekan **Kembali** di
+layar ending hari 3. Tampilan memakai palet dan tipografi JEJAK
+(`menu/laporan-dampak.css` + `menu/laporan-dampak.js`), dengan tombol
+**Kembali ke Menu Utama**.
+
+Isi laporan (semua dihitung dari data permainan yang tersimpan di database,
+bukan angka contoh):
+
+- **Nama dan deskripsi ending**, nilai akhir, serta jumlah hari selesai.
+- **Ringkasan perjalanan**: warga yang berhasil diyakinkan, total debat warga,
+  fasilitas yang dibangun, hari selesai, jawaban tepat, dan total ronde.
+- **Pemakaian argumen**: porsi *Evidence* (Bukti), *Consequence* (Konsekuensi),
+  *Empathy* (Empati), dan *Listen* (Mendengar) beserta jumlah dan persentasenya.
+  Jenis argumen ditentukan dari teks pilihan pemain oleh `shared/argumen.js`
+  (dipakai bersama browser dan backend), tanpa mengubah dialog debat.
+- **Riwayat keputusan**: NPC, teks argumen yang dipilih, jenis argumen, hari,
+  dan hasil debatnya (*Sepakat* / *Belum Sepakat*).
+- **Evaluasi** (0-100, tanpa pengukuran tambahan di luar mekanika game):
+  - **Social Awareness** = `55% × (warga diyakinkan / 6) + 45% × porsi argumen Empati + Mendengar`.
+  - **Real Actions** = `75% × (fasilitas dibangun / 3) + 25% × (hari selesai / 3)`.
+  - **Environmental Responsibility** = `60% × (jawaban tepat / total jawaban) + 40% × (fasilitas dibangun / 3)`
+    (komponen debat sama dengan rumus nilai akhir di `ending.js`).
+- **Kalimat penutup** persis:
+  `Your journey may have ended, but the traces you leave behind will continue.`
+- **Yang Masih Kurang — Kenapa Ending-nya Buruk?** (khusus ending buruk,
+  `ending.code === 'buruk'`; pada ending baik blok ini tidak ditampilkan). Isinya
+  dihitung backend di `susunLaporan()` sebagai field `shortcomings` (bernilai
+  `null` untuk ending baik):
+  - **Ringkasan nilai akhir** dari `game_results.final_score` dibandingkan ambang
+    ending baik 60, misalnya *"Nilai akhirmu 40/100, masih kurang 20 poin dari
+    ambang ending baik (60)."*
+  - **Komponen debat** (hanya muncul bila nilai debat < 60): `100 × jawaban tepat /
+    total jawaban` dari `debate_history`, jumlah jawaban meleset, jumlah warga
+    yang belum diyakinkan, dan **nama warga** yang belum sepakat atau belum pernah
+    diajak debat (`belum diajak debat` / `debat belum sepakat; x/y jawaban tepat`)
+    dari 6 warga (Pak Agus, Bang Remi, Rian, Tatang, Mamak Mamak, Ilham).
+  - **Komponen papan** (hanya muncul bila nilai papan < 60): `100 × fasilitas
+    dibangun / 3` dari `facility_history`, nama fasilitas yang sudah dibangun, dan
+    nama fasilitas yang belum dibangun (Papan Larangan, Pembersihan Daur Ulang,
+    Tempat Pembuangan Baru). Komponen yang nilainya sudah ≥ 60 tidak disalahkan.
+  - **Catatan tambahan** dari `player_decisions`: jumlah argumen lemah (`weak` /
+    Ditolak) dan argumen cukup (`okay` / Cukup), serta porsi argumen Empati +
+    Mendengar yang rendah (< 40%) dari klasifikasi teks argumen (`shared/argumen.js`).
+  - Tiap komponen membawa `kode`, `judul`, `nilai`, `ringkas`, `rincian`, `saran`,
+    dan angka pendukung; `menu/laporan-dampak.js` merendernya sebagai
+    `.jl-kekurangan` (lencana `YANG MASIH KURANG`, kartu skor, daftar rincian,
+    saran kuning, dan catatan tambahan) memakai `data.shortcomings` dari
+    `GET /api/report/:playerId`.
+
+### Backend dan database
+
+Berkas: `backend/` (Express 4 + `mysql2`), skema `backend/src/schema.sql`.
+Lima tabel: `game_sessions` (induk, `player_id` unik), `debate_history`,
+`player_decisions`, `facility_history`, dan `game_results` (satu per sesi).
+Semua tabel anak memakai `session_id` dengan foreign key `ON DELETE CASCADE`.
+
+| Metode | Endpoint | Fungsi |
+|---|---|---|
+| `GET` | `/api/health` | Cek kesehatan layanan |
+| `POST` | `/api/decisions` | Catat argumen yang dipilih pemain |
+| `POST` | `/api/debates` | Catat hasil debat (menang/kalah, jawaban tepat) |
+| `POST` | `/api/facilities` | Catat fasilitas yang dibangun |
+| `POST` | `/api/game/finish` | Catat ending + rekap akhir |
+| `GET` | `/api/report/:playerId` | Laporan lengkap hasil agregasi database |
+
+- Validasi ketat + kode galat konsisten (`VALIDATION_ERROR`, `INVALID_JSON`,
+  `SESSION_NOT_FOUND`, `NOT_FOUND`).
+- Idempoten: `event_id` unik per sesi, `facility_key` unik per sesi, satu
+  `game_results` per sesi, dan satu debat warga per `(sesi, npc, hari)`.
+  Pengiriman ulang mengembalikan `200 { duplicate: true }` tanpa menggandakan data.
+- Statistik akhir di `game_results` dihitung backend dari baris
+  `debate_history` dan `facility_history` yang benar-benar tersimpan.
+- `npm test` di `backend/` menjalankan 55 pemeriksaan integrasi terhadap
+  MySQL/MariaDB yang sedang aktif (termasuk `shortcomings` untuk ending buruk dan
+  `null` untuk ending baik).
+
+Modul frontend: `menu/jejak-api.js` (klien API anonim, antrean + retry singkat),
+`shared/argumen.js` (klasifikasi jenis argumen), `menu/laporan-dampak.js` +
+`menu/laporan-dampak.css`. Pencatatan dipasang di `debate.js` (pilihan argumen
+dan hasil debat), `menu/kota-papan.js` (fasilitas), `menu/main-menu.js` (sesi
+baru), dan `menu/ending.js` (hasil akhir + pembukaan laporan).
 
 ---
 
@@ -756,7 +1068,7 @@ Hari 3 ditutup layar ending, bukan pergantian hari. Berkas: `menu/ending.js`
 ```
 index.html              # bootstrap GDJS: new gdjs.RuntimeGame(...)
 data.js                 # project data (scene, objek, resource) — sumber kebenaran
-code0..26.js            # logika event per scene (UTF-8; code11.js disesuaikan untuk START)
+code4,8,9,11,13,15,26.js # logika event scene yang tersisa (UTF-8; code11.js disesuaikan untuk START)
 debate.css              # tampilan overlay debat konfrontasi
 debate-data.js          # skenario, pilihan, target tiap lawan
 debate.js               # mesin debat + penjegatan scene tarung
@@ -775,24 +1087,35 @@ menu/debat-warga.js     # isi debat tiap warga quest (tipe Warga)
 menu/debat-tambahan.js  # ronde tambahan lawan cerita supaya tiap debat 5 ronde
 menu/ending.css         # tampilan layar ending hari 3 (baik / buruk)
 menu/ending.js          # logika nilai debat + papan dan layar ending
+menu/opening.css        # tampilan cutscene pembuka (teks, gambar + letterbox, dialog)
+menu/opening.js         # alur cutscene pembuka sebelum hari 1 + API ujinya
+menu/musik.js           # musik latar per suasana (menu, kota, debat, ending + laporan) + fade out/in
+menu/about.css          # tampilan halaman Tentang Game buatan sendiri
+menu/about.js           # overlay scene About: tujuan game + kredit Kelompok 11
+menu/jejak-api.js       # klien API laporan dampak (ID anonim, antrean, retry)
+menu/laporan-dampak.css # tampilan Laporan Dampak Lingkungan
+menu/laporan-dampak.js  # logika + render Laporan Dampak Lingkungan
+shared/argumen.js       # klasifikasi jenis argumen (browser + backend)
+backend/                # REST API Express + MySQL (schema.sql, src/, test/)
 menu/transisi.js        # tirai pindah layar + penjaga klik ganda (modul scene-save)
 menu/simpan-game.js     # simpanan berlapis 4 slot, versi + migrasi (modul scene-save)
 menu/assets/            # gambar, SVG, dan font dari Figma
 menu/assets/gui/        # aset HUD gameplay (Figma 27:2) + acuan render + ikon koin
 menu/assets/kota/       # panorama latar kota (Figma 18:2 dan 30:2) + bahan mentahnya
+menu/assets/opening/    # 3 ilustrasi cutscene pembuka (tanpa teks permanen)
+menu/assets/about/      # 6 SVG orisinal halaman Tentang Game (ilustrasi, ikon, lencana, cap)
+menu/assets/audio/      # 4 lagu latar JEJAK (musik-menu, musik-kota, musik-debat, musik-akhir)
 gd.js, runtimegame.js, scenestack.js, ...
 libs/, pixi-renderers/, Extensions/, events-tools/, splash/
 *.webp, *.m4a, *.mp3, *.wav, *.ogg, *.otf
-serve.js                # server statis + gzip (dev / VPS)
-start.cmd               # klik dua kali: nyalakan server + buka browser
 manifest.webmanifest
 ```
 
-26 scene: `opening`, `Main_Menu`, `Bridging_Scene`, `Cutscene`, `Phase`,
-`Ingame Eksplor`, `Tutorial`, `pause`, minigame (`Minigame Sampah`, `Minigame Donor`,
-`Minigame Saklar`, `Typing minigame`, `Minigame Travel`), `Campaign Mode`,
-`Pameran`, `Nongkrong_*`, `Penukar_Tukar`, `Ganti Hari`, `Ending`, `About`, dll.
-(`Maps Page` sudah dihapus — lihat *Fitur yang dihapus: peta dan statistik*.)
+7 scene aktif: `Main_Menu`, `About`, `Ingame Eksplor`, `Phase`, `Ganti Hari`, `pause`,
+dan `Ending`.
+Scene lama (minigame, `Campaign Mode`, `Pameran`, `Nongkrong_*`, `Penukar_Tukar`,
+`Maps Page`, `confront scene`, `Cutscene_Sukses`, `opening`, dll.) sudah dihapus.
+Alur kamar pembuka tidak dipakai lagi (pemain baru langsung mulai di kota).
 
 ---
 
@@ -804,8 +1127,7 @@ manifest.webmanifest
 - **Tanpa splash pembuka.** Titik awal boot (`firstLayout` di `data.js`) adalah
   `Main_Menu`, bukan scene `opening`, jadi menu langsung muncul (±2 detik) tanpa
   rangkaian logo Gemastik → Balatrologi → JEJAK yang dulu memakan ±16 detik.
-  Scene `opening` sendiri **tidak dihapus** — masih utuh di proyek kalau nanti mau
-  dipakai lagi; cukup kembalikan `firstLayout` ke `"opening"`.
+  Scene `opening` sudah dihapus; `firstLayout` sekarang `"Main_Menu"`.
 - Splash GDevelop dan progress bar bawaan engine juga dimatikan lewat
   `properties.loadingScreen` (`showGDevelopSplash: false`, `showProgressBar: false`,
   `minDuration: 0`) di `data.js`. Di berkas yang sama, `minDuration` yang tadinya 2
@@ -814,15 +1136,46 @@ manifest.webmanifest
   kiri atas scene `Main_Menu` asli.
 - Telemetri GDevelop (`api.gdevelop-app.com/analytics`) sudah dimatikan lewat
   `game.enableMetrics(false)` di `index.html`.
-- Audio baru berbunyi setelah interaksi pertama (kebijakan autoplay browser) — normal.
+- Audio baru berbunyi setelah interaksi pertama (kebijakan autoplay browser) - normal.
+- **Kursor.** Fitur kursor gambar bawaan game dihapus: objek global `cursor` dan
+  kelima instance-nya (Ingame Eksplor ×2, Main_Menu, pause, About) tidak ada lagi
+  di `data.js`; `gdjs.evtTools.input.hideCursor`/`showCursor` di-override menjadi
+  no-op di `index.html` sehingga kursor asli browser tidak pernah disembunyikan.
+  `menu/game-hud.js`, `menu/kota-papan.js`, dan `menu/npc-quest.js` tidak lagi
+  melacak hover untuk kursor; `kursorGame()` tetap ada dan mengembalikan `false`.
+  Aturan CSS `cursor: pointer/default/wait/not-allowed` (kursor native) tidak
+  berubah.
 
-### Aset yang tidak tersedia sejak awal
+### Aset dan pembersihan Tahap 6
 
-Beberapa nama file muncul sebagai resource di `data.js` tetapi **tidak dipakai oleh scene
-atau objek mana pun** (sudah dicek satu per satu): `Katib.png`, `Untitled302_20250406181223.png`,
-`Screenshot 2025-04-28 141549.png`, delapan file `Untitled416_*.png`, dan
-`audiomass-output (1)2.mp3`. Karena tidak direferensikan, tidak ada dampak visual maupun
-gameplay — ini memang kondisi export aslinya.
+Resource di `data.js` sekarang berjumlah **294 entri** dan semuanya ada di disk.
+Selain 56 entri yang tersisa setelah Tahap 6, 173 tekstur yang terhapus tidak
+sengaja sudah dipulihkan dari `HEAD` git (`82f8e2d`) beserta entri
+`usedResources`-nya, lalu dilanjutkan dengan 65 resource lain yang masih hilang
+(usedResources, potret/animasi warga, tekstur `identity_cont`/`Rain`/
+`Question_Box`, font `demibold.ttf`, dan berkas suara yang dirujuk `code*.js`)
+serta 27 aset statis debat (`background*.png`, potret warga, `Gala0.png`,
+`Franchise-Free-Bold.otf`; `debate.js` mencoba `.webp` lalu `.png`).
+`ruang eksibition [Recovered]-04.webp3.webp` (tombol jawaban About) tidak ada di
+git `HEAD`, jadi disalin dari build lama `D:\Data Azka\_sampah-build-dist-lama\`.
+Cadangan `data.js` dan daftar rollback ada di `D:\Data Azka\_sampah-repo-game\`
+(`pemulihan-gui-*`). Frame kursor (`cursor.png`, `NewSprite49.png`, `Kursor.png`)
+sengaja tidak dipulihkan karena fitur kursor gambar sudah dihapus. Pada
+Tahap 6 (lihat `D:\Data Azka\LAPORAN-HAPUS-FITUR.md`) dibuang:
+
+- 2 layout mati (`confront scene`, `Cutscene_Sukses`) + `code0.js` (7,4 MB) dan
+  `code10.js`; 202 skrip `gdjs-evtsext__*` yang tidak dipakai; ekstensi 3D dan
+  filter efek yang tidak digunakan (`filter-kawase-blur.js` tetap dipertahankan
+  karena dibutuhkan `filter-drop-shadow.js`);
+- 21 objek global mati dan 59 objek lokal mati di `Ingame Eksplor` (NPC lama,
+  `*_Bust`/`Muka_*`, UI arketipe, objek ruang lama) beserta 67 instance-nya;
+- 293 resource yang berkasnya sudah tidak ada (dibuang dari `data.js`) dan 24
+  resource yatim di disk (3 font, 15 audio, 6 gambar tak terpakai).
+
+Semua berkas yang dipindahkan ada di `D:\Data Azka\_sampah-repo-game\stage6\`
+(`berkas\` + `cadangan\data.js`, `cadangan\index.html`, `manifest-stage6.json`).
+Event lama di `code4.js` yang menyebut objek terhapus dibiarkan karena
+`getObjects()` mengembalikan array kosong (aman tanpa error).
 
 Enam tekstur partikel (Sparks, Rain, Smoke, Explosion3, CartoonSmoke, LightGlow) punya
 `origin` URL di `asset-resources.gdevelop.io`, tetapi file lokalnya ikut ter-export dan
@@ -831,6 +1184,148 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
 ---
 
 ## Status verifikasi
+
+> Catatan: butir-butir di bawah adalah riwayat pengujian tiap tahap. Kondisi akhir
+> (Tahap 6 + Laporan Dampak + Cutscene Pembuka + Musik Latar + Suara Klik/Fade +
+> Tentang Game Buatan Sendiri): 7 scene (`Main_Menu`, `About`,
+> `Ingame Eksplor`, `Phase`, `Ganti Hari`, `pause`, `Ending`), 56 resource (ditambah
+> 3 ilustrasi cutscene pembuka di `menu/assets/opening/` dan 6 SVG About orisinal di
+> `menu/assets/about/`), semuanya ada di disk.
+> `test-splash` 11/11, `test-awal` 20/20, `test-cepat` 7/7, putaran penuh
+> `main-penuh-repo.js` EXIT=0 sampai ending *"Festival yang bernapas"* lalu Kembali
+> ke `Ingame Eksplor`, `verif-gui2.js` dan `verif-gui3.js` EXIT=0 (HUD, papan, pause,
+> dialog, debat, ending, Phase, Ganti Hari tanpa tekstur invalid), uji backend
+> `npm test` 55/55, uji integrasi browser Laporan Dampak (`test-laporan.js`) 65/65
+> termasuk saat backend dimatikan, uji cutscene pembuka (`verif-opening.js`) 61/61,
+> uji alur alami cutscene (`verif-opening2.js`) 24/24, uji perbaikan ending +
+> kekurangan ending buruk (`verif-perbaikan.js`) 62/62, uji musik latar
+> (`verif-musik.js`) 72/72, uji musik pada kebijakan autoplay ketat
+> (`verif-musik-autoplay.js`) 13/13, dan uji permintaan lanjutan
+> (`verif-klik-about.js`) 89/89 (suara klik tombol menu, fade out/in musik,
+> halaman Tentang Game buatan sendiri).
+
+- Suara klik menu, fade out/in musik, dan halaman Tentang Game diuji 89/89
+  (`verif-klik-about.js`, port 8091, 1280x720):
+  - **Suara klik**: tombol Pengaturan, Tutup, Layar penuh, Tentang Game, Keluar,
+    Main lagi, dan tombol Kembali di About memutar `klick-84928_XZxZHDkK.mp3`
+    (`data-suara="klik-menu"`, `paused=false`, tanpa galat); volume mengikuti
+    Volume game (100% -> 1.0, 40% -> 0.4); `__galagakMenu.jumlahKlik()` naik
+    tepat 1 tiap klik; panel Pengaturan/layar perpisahan tetap berfungsi.
+  - **Fade out/in**: transisi menu -> kota, kota -> pause, lanjut pause, dan
+    kota -> menu direkam per 25 ms. Volume trek lama turun bertahap 0,7 -> 0
+    (linear, tanpa dua trek berbunyi bersamaan), trek lama di-`pause()` dan
+    `currentTime` kembali 0 sebelum trek baru mulai; trek baru mulai dari
+    volume ~0,004 lalu naik bertahap sampai 0,7; `status().transisi` berganti
+    `'keluar'` -> `'masuk'`. Pause: kota memudar 0,7 -> 0 lalu dijeda di
+    posisinya (tidak maju selama 700 ms), `musicpaus.mp3` tetap berbunyi;
+    keluar pause: kota mulai lagi dari volume 0 pada posisi yang sama lalu maju.
+  - **Tentang Game**: klik Tentang Game -> scene `About`, overlay `#jejak-about`
+    tampil penuh (rect = kanvas, 11 titik uji tertutup, latar opak `#08101c`,
+    `z-index: 2147482990`), teks tujuan *"Membangun kesadaran masyarakat tentang
+    iklim di sekitarnya."* dan kredit *"Dibuat oleh Kelompok 11"* ada persis,
+    6/6 aset SVG `menu/assets/about/` termuat (200) tanpa aset lama, tidak ada
+    overflow; `QnA.mp3` lama tidak berbunyi; musik menu berlanjut tanpa
+    restart/fade; tombol Kembali dan `Esc` kembali ke `Main_Menu` (overlay
+    tertutup, menu tampil, musik menu tetap berlanjut). Tangkapan layar:
+    `D:\Data Azka\_uji-shots\musik\klik-about-*.jpg`.
+  - Semua regresi lama lulus ulang pada port 8091: `verif-musik.js` 72/72,
+    `verif-musik-autoplay.js` 13/13, `test-awal.js` 20/20, `test-cepat.js` 7/7,
+    `verif-opening.js` 61/61, `test-laporan.js` 65/65, `verif-perbaikan.js`
+    62/62, `verif-gui2.js` EXIT=0, `verif-gui3.js` EXIT=0. (Dua skrip pertama
+    lulus setelah diberi argumen port 8091; nilai bawaan 8090 adalah salinan
+    lama.)
+
+- Musik latar diuji 72/72 (`verif-musik.js`, port 8091). Menu utama memutar
+  `musik-menu.mp3` (loop; hanya trek menu yang dibuat dan berbunyi; volume 0,7 pada
+  Volume 100% menjadi 0,28 saat Volume game diubah ke 40%). Cutscene pembuka
+  meneruskan lagu menu tanpa restart; setelah lapisan cutscene dan tirai pemuatan
+  ditutup, konteks berganti ke kota (`musik-kota.mp3`) dan hanya trek kota yang
+  berbunyi. Lagu lokasi lama (`Siteba [music]2.mp3`, dll.), lagu konfrontasi lama
+  (`konfffforrrrrtttnn.mp3`), dan lagu ending lama (Different Heaven + sirene) tidak
+  berbunyi - Howler tidak memutar satu pun Howl musik lama, dan panggilan langsung
+  `gdjs.evtTools.sound.playMusicOnChannel(sc, 'Siteba [music]2.mp3', 0, ...)`
+  dicegat (channel 0 tetap kosong); berkas lama hanya ikut preload GDJS. Membuka
+  debat warga mengganti ke `musik-debat.mp3` dan menutupnya mengembalikan trek kota;
+  ending memutar `musik-akhir.mp3` (Undertale), tombol Kembali ke laporan
+  meneruskan lagu yang sama tanpa restart (posisi berjalan maju), dan menutup
+  laporan mengembalikan trek menu. Scene pause memutar `musicpaus.mp3` bawaan sambil
+  menjeda trek kota di posisinya (posisi tidak maju selama pause); setelah keluar
+  pause, trek kota lanjut dari posisi itu (bukan mulai dari 0) dan Howler tidak lagi
+  memutar `musicpaus`. Keempat trek diminta dengan status 200, tidak ada elemen
+  `<audio>` liar, 0 error/warn modul. Tangkapan layar: `D:\Data Azka\_uji-shots\musik\`.
+- `verif-musik-autoplay.js` 13/13 dengan `--autoplay-policy=document-user-activation-required`:
+  sebelum ada gestur `play()` ditolak (`menungguGestur = true`, trek tidak berbunyi,
+  bukan galat), klik mouse nyata (CDP) langsung memulai musik menu tanpa reload, dan
+  setelah muat ulang gestur tombol keyboard juga memulai musik menu.
+- Catatan harness: pemeriksaan "konteks = kota" dan "keluar pause" sempat gagal
+  karena urutan transisi SwiftShader (cutscene baru menutup ±8 detik setelah scene
+  `Ingame Eksplor` aktif) dan karena `popScene` dari luar frame dibuang
+  `renderAndStep`; harness diperbaiki menunggu `__galagakOpening.aktif() === false`
+  dan memanggil `SceneStack.pop()` langsung. Saat menguji keluar pause terungkap dua
+  hal: `isMusicOnChannelPlaying()` GDJS tetap `true` selama Howl dimuat (jadi tidak
+  boleh dipakai untuk menentukan perlu-tidaknya `stop()`), dan Howler HTML5 memutar
+  ulang otomatis lagu ber-loop lewat handler `ended` ketika node dihentikan. Karena
+  itu `buangMusikKanal()` di `menu/musik.js` menetralkan `play()` pembungkus
+  HowlerSound, mematikan loop Howl (`_sounds[i]._loop = false` + `howl.loop(false)`),
+  lalu menghentikan Howl dan mengosongkan slot `_musics[kanal]`; setelah keluar pause
+  `musicpaus.mp3` berhenti total (tidak ada Howl aktif) dan tidak memicu muat ulang.
+
+- Perbaikan layar ending & kekurangan ending buruk diuji 62/62 (`verif-perbaikan.js`):
+  kartu ending baik dan buruk (kasus terpanjang dengan dua paragraf catatan) utuh di
+  dalam kanvas pada 1280×720, 1920×1080, dan 1024×768; tombol **Kembali** terlihat
+  penuh, berada di dalam kartu, dan bisa diklik; tata letak normal sudah muat tanpa
+  fallback `.je-rapat` (kartu baik 80% tinggi layar di 1280×720, kartu buruk 75%).
+  Alur nyata ending buruk (3 debat warga: 1 sepakat, 2 belum; 11 argumen dengan 6
+  `weak`; 1 fasilitas) tercatat di database lalu laporan menampilkan blok
+  **Yang Masih Kurang**: ringkasan nilai akhir sama dengan backend, dua kartu
+  komponen (debat 45/100, papan 33/100) dengan nama Bang Remi, Rian, Tatang, Mamak
+  Mamak, Ilham, jawaban 5/11 tepat, fasilitas yang belum dibangun, saran, dan dua
+  catatan tambahan — semuanya cocok dengan `data.shortcomings` dari
+  `GET /api/report/:playerId`. Backend `npm test` 55/55 (pemain baik `shortcomings`
+  `null`; pemain buruk dengan dua komponen kurang; pemain buruk karena debat saja
+  tidak menyalahkan papan yang lengkap). Laporan ending baik tetap lolos
+  (`test-laporan.js` 65/65) dan `verif-gui3.js` tetap tanpa tekstur invalid.
+
+- Cutscene pembuka diuji 61/61 (`verif-opening.js` pada 1280x720): naskah 12 baris wajib
+  ada persis dan berurutan; klik Mulai Game memunculkan overlay cutscene di atas kanvas
+  sementara menu utama tersembunyi dan scene masih `Main_Menu`; Scene 1 & 4 tampil di
+  layar hitam penuh tanpa gambar; Scene 2, 3, 5 memuat ilustrasi yang benar dengan
+  `object-fit: cover` (rasio 1,7768 vs kotak 1,7778 - tidak terdistorsi), letterbox UI
+  menutupi bilah hitam bawaan gambar, subtitle berada di bilah bawah, dialog memakai
+  papan nama pembicara dan teks lengkap; maju dengan Spasi, klik, dan API; `Lewati ▸`
+  maupun `Esc` melewati seluruh cutscene lalu memudar ke `Ingame Eksplor` (kanvas kota
+  terisi, HUD tampil, tidak ada tekstur invalid, tanpa permintaan gagal); kembali ke
+  menu lalu Mulai Game memutar ulang cutscene dari awal; `mulaiLangsung()` masuk kota
+  tanpa cutscene. Tangkapan layar tiap scene ada di `D:\Data Azka\_uji-shots\opening\`.
+
+- Cutscene pembuka diuji ulang secara alami (`verif-opening2.js`, 24/24): narasi layar
+  hitam maju otomatis tanpa input setelah jeda baca ±6,8 detik; seluruh 18 baris dari
+  5 scene tampil berurutan tanpa `lewati()`, teks di layar cocok dengan naskah untuk
+  ke-18 baris, dan papan nama ke-9 dialog sesuai pembicara (`Rangga`, `Kepala Desa`);
+  baris terakhir menutup overlay dan masuk `Ingame Eksplor` dengan kanvas kota terisi
+  serta HUD tampil; memilih Mulai Game lagi dari menu memutar ulang cutscene dari
+  Scene 1 baris 1; panggilan ganda `mulaiGame()` diabaikan; pada jendela non-16:9
+  (1024x768) overlay pas dengan kotak kanvas (bukan seluruh jendela) dan panggung
+  1920x1080 tetap 16:9.
+
+- Regresi lama dijalankan ulang setelah cutscene ditambahkan (harness di luar repo
+  disesuaikan: `test-awal`, `test-cepat`, `main-penuh-repo` melewati cutscene lewat
+  `__galagakOpening.lewati()`; `test-laporan`, `verif-gui2`, `verif-gui3`, `diag-ui`
+  memakai `__galagakMenu.mulaiLangsung()`): `test-splash` 11/11, `test-cepat` 7/7,
+  `test-awal` 20/20, `verif-gui2` EXIT=0 (HUD, papan kota, pause tampil; tanpa request
+  gagal), `verif-gui3` EXIT=0 (dialog, debat, ending, Phase, Ganti Hari, Ingame tanpa
+  tekstur invalid), `test-laporan` 65/65, `main-penuh-repo.js` EXIT=0 (ending
+  *"Festival yang bernapas"* lalu kembali ke `Ingame Eksplor`), backend `npm test`
+  43/43.
+
+- Laporan Dampak Lingkungan diuji ujung-ke-ujung (`test-laporan.js`, 65/65):
+  mulai game membuat ID pemain anonim baru; 3 fasilitas, 6 debat warga (30 argumen),
+  dan 30 keputusan tercatat nyata di MariaDB/MySQL; tombol Kembali ending membuka
+  laporan di atas `Main_Menu`; laporan menampilkan ending, 4 kartu ringkasan,
+  persentase Evidence/Consequence/Empathy/Listen, 30 baris riwayat keputusan,
+  3 evaluasi, dan kalimat penutup persis; tombol laporan kembali ke menu utama;
+  Mulai Game berikutnya membuat sesi baru tanpa menimpa laporan lama; backend mati
+  tidak memblokir permainan maupun menimbulkan error modul.
 
 - 26 scene dimuat lengkap (semua resource yang dipakai tersedia di disk).
 - Alur `Main_Menu → START → Ingame Eksplor` langsung masuk gameplay,
@@ -875,8 +1370,8 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
   dalam jangkauan saat pemain muncul, petunjuk `E · BUKA PAPAN` muncul, panel terbuka
   lewat tombol E maupun klik papan, game dipause selama panel terbuka dan lanjut lagi
   setelah ditutup (Esc maupun E — tanpa memicu menu jeda game atau dialog NPC, dan
-  tombol E tidak tertinggal dalam keadaan tertekan), **kursor gambar game
-  disembunyikan dan kursor asli dipakai selama panel terbuka lalu dipulihkan lagi**,
+  tombol E tidak tertinggal dalam keadaan tertekan), kursor native tetap terlihat
+  selama panel terbuka (kursor gambar game sudah dihapus),
   tombol terkunci saat koin kurang, pembelian memotong saldo dan menandai slot/kartu,
   menang debat cerita menambah 20 koin, LATIHAN DEBAT (Simulasi, bisa diulang) tidak
   memberi koin, papan hilang di kota lain, dan saldo bertahan setelah halaman dimuat
@@ -908,8 +1403,8 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
   klik itu tidak tercatat di `InputManager` game, **dialog memakai objek bawaan
   game** (letterbox, papan
   nama + profesi, potret *bust* di layer `Yuser Interfes` z 114, teks diketik
-  bertahap) dan tidak ada lagi kotak dialog HTML, **kursor gambar game
-  disembunyikan dan kursor asli dipakai selama dialog** lalu dipulihkan lagi, `F`
+  bertahap) dan tidak ada lagi kotak dialog HTML, kursor native tetap terlihat
+  selama dialog (kursor gambar game sudah dihapus), `F`
   membuka dialog dan memberi quest *"Cari tahu bagaimana sampah bisa mencemari
   sungai"* dengan penghitung HUD `0/3`, jalan terus ke kanan memindahkan pemain ke
   Bazar tempat **ketiga warga muncul setinggi warga** (Pak Rusdi tidak ikut),

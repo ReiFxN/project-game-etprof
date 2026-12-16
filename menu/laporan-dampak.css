@@ -1,0 +1,802 @@
+/* ============================================================================
+   laporan-dampak.css - halaman Laporan Dampak Lingkungan JEJAK.
+
+   Palet sama dengan menu utama dan ending:
+     tinta #161C29, krem #FFFCF2, merah #D9243C, biru #1E37BA, kuning #FFD267
+   ========================================================================== */
+
+#jejak-laporan {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483200;
+  display: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(30, 55, 186, 0.28), transparent 42%),
+    radial-gradient(circle at 88% 6%, rgba(217, 36, 60, 0.2), transparent 38%),
+    #0b0e15;
+  color: #FFFCF2;
+  font-family: 'JEJAK Inter Tegak', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+#jejak-laporan.jl-tampil {
+  display: block;
+}
+
+#jejak-laporan * {
+  box-sizing: border-box;
+}
+
+#jejak-laporan .jl-lembar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 26px 54px;
+}
+
+/* ------------------------------------------------------------------ kepala */
+
+#jejak-laporan .jl-kepala {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 26px;
+  border-bottom: 3px solid rgba(255, 252, 242, 0.16);
+}
+
+#jejak-laporan .jl-logo {
+  width: 132px;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.3));
+}
+
+#jejak-laporan .jl-kepala-teks {
+  min-width: 0;
+}
+
+#jejak-laporan .jl-cap {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.24em;
+  color: #FFD267;
+}
+
+#jejak-laporan .jl-judul {
+  margin: 10px 0 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #FFFCF2;
+}
+
+#jejak-laporan .jl-sub {
+  margin: 14px 0 0;
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(255, 252, 242, 0.72);
+}
+
+/* -------------------------------------------------------------------- isi */
+
+#jejak-laporan .jl-isi {
+  padding-top: 30px;
+}
+
+#jejak-laporan .jl-bagian {
+  margin-top: 40px;
+}
+
+#jejak-laporan .jl-bagian-kepala {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+#jejak-laporan .jl-nomor {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: #D9243C;
+}
+
+#jejak-laporan .jl-bagian-judul {
+  margin: 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #FFFCF2;
+}
+
+#jejak-laporan .jl-bagian-sub {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 252, 242, 0.64);
+}
+
+/* ------------------------------------------------------- kartu ending utama */
+
+#jejak-laporan .jl-ending {
+  position: relative;
+  padding: 34px 38px 32px;
+  background: #FFFCF2;
+  color: #161C29;
+  border: 6px solid #161C29;
+  box-shadow: 12px 12px 0 #D9243C;
+}
+
+#jejak-laporan .jl-ending.jl-buruk {
+  box-shadow: 12px 12px 0 #1E37BA;
+}
+
+#jejak-laporan .jl-ending-lencana {
+  display: inline-block;
+  padding: 8px 18px;
+  background: #D9243C;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+#jejak-laporan .jl-ending.jl-buruk .jl-ending-lencana {
+  background: #1E37BA;
+}
+
+#jejak-laporan .jl-ending-judul {
+  margin: 18px 0 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-ending-desc {
+  margin: 14px 0 0;
+  max-width: 900px;
+  font-size: 22px;
+  line-height: 1.45;
+  font-style: italic;
+  color: #D9243C;
+}
+
+#jejak-laporan .jl-ending.jl-buruk .jl-ending-desc {
+  color: #1E37BA;
+}
+
+#jejak-laporan .jl-ending-skor {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 14px;
+  background: #FFD267;
+  border-left: 6px solid #161C29;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: #161C29;
+}
+
+/* ------------------------------------------------- kekurangan ending buruk */
+
+#jejak-laporan .jl-kekurangan {
+  margin-top: 26px;
+  padding: 30px 34px 32px;
+  background: #FFFCF2;
+  color: #161C29;
+  border: 6px solid #1E37BA;
+  box-shadow: 10px 10px 0 #161C29;
+}
+
+#jejak-laporan .jl-kekurangan-lencana {
+  display: inline-block;
+  padding: 7px 16px;
+  background: #1E37BA;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+#jejak-laporan .jl-kekurangan-judul {
+  margin: 14px 0 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-kekurangan-ringkas {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 9px 15px;
+  background: #FFD267;
+  border-left: 6px solid #161C29;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-kekurangan-daftar {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+#jejak-laporan .jl-kurang {
+  padding: 20px 24px 20px;
+  background: rgba(22, 28, 41, 0.045);
+  border: 3px solid #161C29;
+  border-left: 10px solid #1E37BA;
+}
+
+#jejak-laporan .jl-kurang-atas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+#jejak-laporan .jl-kurang-kiri {
+  min-width: 0;
+}
+
+#jejak-laporan .jl-kurang-label {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  color: #1E37BA;
+}
+
+#jejak-laporan .jl-kurang-judul {
+  margin: 5px 0 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-kurang-ringkas {
+  margin: 7px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(22, 28, 41, 0.82);
+}
+
+#jejak-laporan .jl-kurang-skor {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+}
+
+#jejak-laporan .jl-kurang-angka {
+  font-size: 54px;
+  line-height: 0.9;
+  color: #1E37BA;
+}
+
+#jejak-laporan .jl-kurang-dari {
+  font-size: 18px;
+  color: rgba(22, 28, 41, 0.55);
+}
+
+#jejak-laporan .jl-kurang-rincian {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-kurang-rincian li::marker {
+  color: #D9243C;
+}
+
+#jejak-laporan .jl-kurang-saran {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: #FFD267;
+  border-left: 6px solid #161C29;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-kekurangan-catatan {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 3px solid rgba(22, 28, 41, 0.14);
+}
+
+#jejak-laporan .jl-kekurangan-catatan-judul {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #161C29;
+}
+
+/* ----------------------------------------------------------- statistik kartu */
+
+#jejak-laporan .jl-grid-stat {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#jejak-laporan .jl-kartu-stat {
+  padding: 22px 22px 20px;
+  background: #FFFCF2;
+  color: #161C29;
+  border: 4px solid #161C29;
+  box-shadow: 7px 7px 0 #161C29;
+}
+
+#jejak-laporan .jl-kartu-stat.jl-aksen-merah { box-shadow: 7px 7px 0 #D9243C; }
+#jejak-laporan .jl-kartu-stat.jl-aksen-biru { box-shadow: 7px 7px 0 #1E37BA; }
+#jejak-laporan .jl-kartu-stat.jl-aksen-kuning { box-shadow: 7px 7px 0 #FFD267; }
+
+#jejak-laporan .jl-kartu-label {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.13em;
+  color: rgba(22, 28, 41, 0.64);
+}
+
+#jejak-laporan .jl-kartu-nilai {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#jejak-laporan .jl-kartu-angka {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 54px;
+  line-height: 0.9;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-kartu-ket {
+  font-size: 14px;
+  color: rgba(22, 28, 41, 0.62);
+}
+
+/* ----------------------------------------------------------- statistik argumen */
+
+#jejak-laporan .jl-daftar-args {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#jejak-laporan .jl-arg {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px 16px;
+  padding: 20px 22px;
+  background: #FFFCF2;
+  color: #161C29;
+  border: 4px solid #161C29;
+}
+
+#jejak-laporan .jl-arg-nama {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#jejak-laporan .jl-arg-en {
+  margin-top: 4px;
+  font-size: 14px;
+  color: rgba(22, 28, 41, 0.64);
+}
+
+#jejak-laporan .jl-arg-persen {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-arg-trek {
+  grid-column: 1 / -1;
+  height: 16px;
+  background: rgba(22, 28, 41, 0.12);
+  border: 2px solid #161C29;
+}
+
+#jejak-laporan .jl-arg-isi {
+  height: 100%;
+  min-width: 2px;
+  background: #161C29;
+  transition: width 400ms ease;
+}
+
+#jejak-laporan .jl-arg-evidence .jl-arg-isi { background: #1E37BA; }
+#jejak-laporan .jl-arg-consequence .jl-arg-isi { background: #FFD267; }
+#jejak-laporan .jl-arg-empathy .jl-arg-isi { background: #D9243C; }
+#jejak-laporan .jl-arg-listen .jl-arg-isi { background: #161C29; }
+
+/* ------------------------------------------------------------ riwayat keputusan */
+
+#jejak-laporan .jl-tabel-bungkus {
+  max-height: 460px;
+  overflow: auto;
+  border: 4px solid #161C29;
+  background: #FFFCF2;
+  box-shadow: 8px 8px 0 #FFD267;
+}
+
+#jejak-laporan .jl-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  color: #161C29;
+  font-size: 15px;
+}
+
+#jejak-laporan .jl-tabel thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px 16px;
+  background: #161C29;
+  color: #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+#jejak-laporan .jl-tabel td {
+  padding: 14px 16px;
+  vertical-align: top;
+  border-top: 2px solid rgba(22, 28, 41, 0.12);
+}
+
+#jejak-laporan .jl-tabel tbody tr:nth-child(even) td {
+  background: rgba(22, 28, 41, 0.035);
+}
+
+#jejak-laporan .jl-kol-hari {
+  width: 92px;
+  white-space: nowrap;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(22, 28, 41, 0.7);
+}
+
+#jejak-laporan .jl-kol-warga {
+  width: 170px;
+}
+
+#jejak-laporan .jl-warga-nama {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+#jejak-laporan .jl-ronde {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: rgba(22, 28, 41, 0.6);
+}
+
+#jejak-laporan .jl-kol-argumen {
+  min-width: 280px;
+}
+
+#jejak-laporan .jl-arg-teks {
+  margin: 0;
+  line-height: 1.45;
+}
+
+#jejak-laporan .jl-arg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#jejak-laporan .jl-lencana-jenis,
+#jejak-laporan .jl-lencana-kualitas,
+#jejak-laporan .jl-lencana-hasil {
+  display: inline-block;
+  padding: 4px 9px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  border: 2px solid #161C29;
+  white-space: nowrap;
+}
+
+#jejak-laporan .jl-lencana-evidence { background: #1E37BA; color: #FFFCF2; }
+#jejak-laporan .jl-lencana-consequence { background: #FFD267; color: #161C29; }
+#jejak-laporan .jl-lencana-empathy { background: #D9243C; color: #FFFCF2; }
+#jejak-laporan .jl-lencana-listen { background: #161C29; color: #FFFCF2; }
+#jejak-laporan .jl-lencana-kualitas { background: #FFFCF2; color: #161C29; }
+
+#jejak-laporan .jl-kol-hasil {
+  width: 150px;
+}
+
+#jejak-laporan .jl-h-win { background: #1E37BA; color: #FFFCF2; }
+#jejak-laporan .jl-h-fail { background: #D9243C; color: #FFFCF2; }
+#jejak-laporan .jl-h-pending { background: #FFD267; color: #161C29; }
+
+/* ---------------------------------------------------------------- evaluasi */
+
+#jejak-laporan .jl-grid-eval {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#jejak-laporan .jl-eval {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  background: #FFFCF2;
+  color: #161C29;
+  border: 4px solid #161C29;
+  box-shadow: 8px 8px 0 #161C29;
+}
+
+#jejak-laporan .jl-eval-socialAwareness { box-shadow: 8px 8px 0 #D9243C; }
+#jejak-laporan .jl-eval-realActions { box-shadow: 8px 8px 0 #FFD267; }
+#jejak-laporan .jl-eval-environmentalResponsibility { box-shadow: 8px 8px 0 #1E37BA; }
+
+#jejak-laporan .jl-eval-en {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(22, 28, 41, 0.56);
+}
+
+#jejak-laporan .jl-eval-judul {
+  margin-top: 4px;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+#jejak-laporan .jl-eval-skor {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+#jejak-laporan .jl-eval-angka {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 58px;
+  line-height: 0.9;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-eval-dari {
+  font-size: 18px;
+  color: rgba(22, 28, 41, 0.55);
+}
+
+#jejak-laporan .jl-eval-label {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 5px 10px;
+  background: #FFD267;
+  border: 2px solid #161C29;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#jejak-laporan .jl-eval-trek {
+  margin-top: 14px;
+  height: 14px;
+  background: rgba(22, 28, 41, 0.12);
+  border: 2px solid #161C29;
+}
+
+#jejak-laporan .jl-eval-isi {
+  height: 100%;
+  background: #D9243C;
+  transition: width 400ms ease;
+}
+
+#jejak-laporan .jl-eval-realActions .jl-eval-isi { background: #FFD267; }
+#jejak-laporan .jl-eval-environmentalResponsibility .jl-eval-isi { background: #1E37BA; }
+
+#jejak-laporan .jl-eval-desc {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-eval-basis {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 2px solid rgba(22, 28, 41, 0.12);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(22, 28, 41, 0.68);
+}
+
+/* --------------------------------------------------------------- penutup */
+
+#jejak-laporan .jl-penutup {
+  margin-top: 40px;
+  padding: 34px 38px;
+  background: #161C29;
+  border: 4px solid #FFD267;
+  text-align: center;
+}
+
+#jejak-laporan .jl-penutup-teks {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.45;
+  font-style: italic;
+  color: #FFFCF2;
+}
+
+/* ------------------------------------------------------- keadaan & tombol */
+
+#jejak-laporan .jl-keadaan {
+  padding: 54px 30px;
+  background: #FFFCF2;
+  color: #161C29;
+  border: 4px solid #161C29;
+  text-align: center;
+}
+
+#jejak-laporan .jl-memutar {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 18px;
+  border: 6px solid rgba(22, 28, 41, 0.16);
+  border-top-color: #D9243C;
+  border-radius: 50%;
+  animation: jl-putar 800ms linear infinite;
+}
+
+@keyframes jl-putar {
+  to { transform: rotate(360deg); }
+}
+
+#jejak-laporan .jl-keadaan-teks {
+  margin: 0;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+}
+
+#jejak-laporan .jl-keadaan-ket {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(22, 28, 41, 0.68);
+}
+
+#jejak-laporan .jl-galat-judul {
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D9243C;
+}
+
+#jejak-laporan .jl-tombol-coba {
+  margin-top: 22px;
+}
+
+#jejak-laporan .jl-kosong {
+  margin: 0;
+  padding: 18px 20px;
+  background: rgba(255, 252, 242, 0.08);
+  border-left: 6px solid #FFD267;
+  font-size: 16px;
+  color: rgba(255, 252, 242, 0.8);
+}
+
+#jejak-laporan .jl-kaki {
+  margin-top: 36px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#jejak-laporan .jl-tombol {
+  appearance: none;
+  padding: 17px 30px;
+  background: #D9243C;
+  color: #FFFCF2;
+  border: 4px solid #FFFCF2;
+  font-family: 'JEJAK Anton', 'Arial Narrow', sans-serif;
+  font-size: 23px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+#jejak-laporan .jl-tombol:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 rgba(0, 0, 0, 0.35);
+  background: #FFD267;
+  border-color: #161C29;
+  color: #161C29;
+}
+
+#jejak-laporan .jl-tombol:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+#jejak-laporan .jl-tombol:focus-visible {
+  outline: 4px solid #FFD267;
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------- responsif */
+
+@media (max-width: 960px) {
+  #jejak-laporan .jl-grid-stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #jejak-laporan .jl-grid-eval { grid-template-columns: 1fr; }
+  #jejak-laporan .jl-daftar-args { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  #jejak-laporan .jl-lembar { padding: 24px 14px 40px; }
+  #jejak-laporan .jl-kepala { flex-direction: column; align-items: flex-start; gap: 14px; }
+  #jejak-laporan .jl-logo { width: 96px; }
+  #jejak-laporan .jl-grid-stat { grid-template-columns: 1fr; }
+  #jejak-laporan .jl-ending { padding: 24px 20px; }
+  #jejak-laporan .jl-kekurangan { padding: 22px 18px 22px; }
+  #jejak-laporan .jl-kurang { padding: 16px 16px; }
+  #jejak-laporan .jl-kurang-atas { flex-direction: column; gap: 6px; }
+  #jejak-laporan .jl-kurang-skor { align-self: flex-start; }
+  #jejak-laporan .jl-tabel { font-size: 14px; }
+  #jejak-laporan .jl-kol-hari { width: 74px; }
+  #jejak-laporan .jl-kol-warga { width: 120px; }
+}
