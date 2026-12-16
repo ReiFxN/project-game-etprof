@@ -1,37 +1,3 @@
-/* ============================================================================
-   simpan-game.js — simpanan berlapis untuk game.
-
-   Hasil penggabungan modul "scene-save" milik teman-teman (save.js). Yang
-   dipakai adalah rancangannya, bukan isi `state`-nya:
-
-   - nomor `versi` + `migrasi()`, supaya simpanan lama tidak kehilangan
-     properti baru diam-diam dan tidak membuat halaman error;
-   - `JSON.parse` selalu dibungkus `try`, jadi satu simpanan rusak hanya
-     menghasilkan pesan, bukan halaman mati;
-   - `disimpanPada` ditulis oleh modul ini, bukan pemanggil, supaya tidak ada
-     jalur simpan yang lupa mengisinya;
-   - `terbaru()` memilih slot dengan `disimpanPada` terbesar, jadi tombol
-     Lanjutkan tidak perlu tahu nomor slot;
-   - setiap fungsi mengembalikan `{ ok, ... }`, tidak pernah melempar error.
-
-   Bedanya dengan modul aslinya hanya bentuk `state`. Di modul itu `state`
-   berisi scene/posisiX/bukti/bab. Di sini `state` berisi **potret berkas
-   simpanan GDevelop** (seluruh localStorage berawalan `GDJS_`), jadi satu slot
-   benar-benar memuat seluruh progres permainan — variabel global, array,
-   boolean cerita, dan lokasi — tanpa perlu mendaftar satu per satu.
-
-   Empat slot:
-   - slot 0 khusus simpanan otomatis. Isinya dicerminkan setiap kali game
-     menulis simpanannya sendiri (tombol Simpan di menu jeda), jadi pemain
-     tidak perlu mengingat apa pun.
-   - slot 1-3 untuk simpanan manual. Belum ada tombolnya di UI; sementara bisa
-     dipakai lewat `window.__jejakSimpan.simpan(1)`.
-
-   Catatan: setelah `muat()` dipanggil, berkas mesin ditulis ulang persis
-   seperti saat disimpan. Simpanan otomatis slot 0 sengaja **tidak** ikut
-   ditimpa oleh pemuatan itu, supaya pemain masih bisa kembali.
-   ========================================================================== */
-
 (function () {
   'use strict';
 
