@@ -1,16 +1,3 @@
-/* ============================================================================
-   peta-dua.css — perpindahan antar peta (Siteba <-> Bazar).
-
-   Dua bagian:
-     1. #jejak-peta-tirai     tirai gelap sebentar saat pindah peta.
-     2. #jejak-peta-petunjuk  petunjuk kecil "jalan terus" saat Gala mentok di
-                              ujung peta.
-
-   Semua ukuran memakai piksel desain 1920 x 1080, sama dengan kanvas game.
-   Palet mengikuti desain JEJAK:
-     tinta #161C29 · krem #FFFCF2 · kuning #FFD267
-   ========================================================================== */
-
 #jejak-peta-tirai {
   position: fixed;
   inset: 0;
