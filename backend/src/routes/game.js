@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const { pool, withTransaction } = require('../db');
+const { pool, withTransaction, adalahDuplikat } = require('../db');
 const { asyncHandler, HttpError } = require('../utils/http');
 const V = require('../utils/validasi');
 const { pastikanSesi } = require('../services/sesi');
@@ -120,7 +120,7 @@ router.post('/finish', asyncHandler(async function (req, res) {
       stats: hasil.stats
     });
   } catch (err) {
-    if (err && err.code === 'ER_DUP_ENTRY') {
+    if (adalahDuplikat(err)) {
       const [ada] = await pool.query(
         'SELECT id, ending_code, ending_name, ending_description, final_score, total_debates, ' +
         'persuaded_npcs, total_facilities, completed_days FROM game_results WHERE session_id = ? LIMIT 1',

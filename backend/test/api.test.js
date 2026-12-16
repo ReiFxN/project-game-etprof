@@ -1,7 +1,8 @@
 'use strict';
 
-// Uji integrasi backend JEJAK terhadap database MySQL/MariaDB yang sedang
-// berjalan. Server dijalankan di port acak dalam proses ini.
+// Uji integrasi backend JEJAK terhadap database yang sedang berjalan
+// (MySQL/MariaDB lokal, atau PostgreSQL/Supabase bila DATABASE_URL diisi).
+// Server dijalankan di port acak dalam proses ini.
 //
 // Pemakaian (dari folder backend):
 //   npm test
@@ -452,7 +453,8 @@ async function main() {
   } finally {
     try {
       if (daftarPemain.length) {
-        await pool.query('DELETE FROM game_sessions WHERE player_id IN (?)', [daftarPemain]);
+        const tanda = daftarPemain.map(function () { return '?'; }).join(', ');
+        await pool.query('DELETE FROM game_sessions WHERE player_id IN (' + tanda + ')', daftarPemain);
       }
     } catch (e) {
       console.error('[test] gagal membersihkan data uji:', e.message);

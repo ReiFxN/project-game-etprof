@@ -286,16 +286,13 @@ async function susunLaporan(playerId) {
     ),
     pool.query(
       'SELECT d.id, d.npc_id, d.npc_name, d.game_day, d.round_number, d.argument_type, ' +
-      'd.argument_text, d.quality, d.trust_delta, d.care_delta, d.created_at, ' +
-      "(SELECT dh.result FROM debate_history dh WHERE dh.session_id = d.session_id " +
-      "AND dh.npc_id = d.npc_id AND dh.game_day = d.game_day AND dh.kind = 'warga' " +
-      'ORDER BY dh.id DESC LIMIT 1) AS debate_result ' +
+      'd.argument_text, d.quality, d.trust_delta, d.care_delta, d.created_at ' +
       "FROM player_decisions d WHERE d.session_id = ? AND d.kind = 'warga' " +
       'ORDER BY d.game_day ASC, d.id ASC',
       [sessionId]
     ),
     pool.query(
-      'SELECT npc_id, npc_name, game_day, result, correct_answers, total_answers, rounds, created_at ' +
+      'SELECT id, npc_id, npc_name, game_day, result, correct_answers, total_answers, rounds, created_at ' +
       "FROM debate_history WHERE session_id = ? AND kind = 'warga' ORDER BY game_day ASC, id ASC",
       [sessionId]
     ),
@@ -310,6 +307,15 @@ async function susunLaporan(playerId) {
   const keputusan = keputusanRows[0];
   const debat = debatRows[0];
   const fasilitas = fasilitasRows[0];
+
+  // Hasil debat terakhir per (npc_id, game_day) untuk ditampilkan di tiap
+  // keputusan; dihitung di sini supaya query tidak memakai subquery korelasi.
+  const debatTerakhir = new Map();
+  for (const d of debat) {
+    const kunci = d.npc_id + '|' + d.game_day;
+    const ada = debatTerakhir.get(kunci);
+    if (!ada || Number(d.id) > Number(ada.id)) debatTerakhir.set(kunci, d);
+  }
 
   const counts = { evidence: 0, consequence: 0, empathy: 0, listen: 0 };
   let correctAnswers = 0;
@@ -408,7 +414,10 @@ async function susunLaporan(playerId) {
         quality: d.quality,
         trustDelta: Number(d.trust_delta),
         careDelta: Number(d.care_delta),
-        debateResult: d.debate_result || null
+        debateResult: (function () {
+          const x = debatTerakhir.get(d.npc_id + '|' + d.game_day);
+          return x ? x.result : null;
+        })()
       };
     }),
     debates: debat.map(function (d) {

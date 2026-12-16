@@ -8,8 +8,8 @@ async function mulai() {
   try {
     await pool.query('SELECT 1');
   } catch (err) {
-    console.error('[JEJAK API] Tidak bisa terhubung ke MySQL:', err.message);
-    console.error('[JEJAK API] Periksa DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME di backend/.env');
+    console.error('[JEJAK API] Tidak bisa terhubung ke database:', err.message);
+    console.error('[JEJAK API] Periksa DATABASE_URL (PostgreSQL/Supabase) atau DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME (MySQL) di backend/.env');
     process.exitCode = 1;
     return;
   }

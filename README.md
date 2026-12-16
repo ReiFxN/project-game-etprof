@@ -30,8 +30,13 @@ Lalu buka <http://localhost:8080/>.
 ### Backend Laporan Dampak Lingkungan (opsional)
 
 Game tetap bisa dimainkan penuh tanpa backend. Untuk mengaktifkan pencatatan
-riwayat dan halaman **Laporan Dampak Lingkungan**, jalankan backend Express + MySQL
-di folder `backend/`:
+riwayat dan halaman **Laporan Dampak Lingkungan**, jalankan backend Express di
+folder `backend/`. Backend mendukung dua database:
+
+- **MySQL/MariaDB lokal** (default bila `DATABASE_URL` kosong)
+- **PostgreSQL/Supabase** (aktif otomatis bila `DATABASE_URL` diisi)
+
+#### Menjalankan lokal (MySQL/MariaDB)
 
 ```bash
 cd backend
@@ -45,6 +50,52 @@ Buka game lewat HTTP statis seperti biasa (misalnya port 8080). Klien API di
 `menu/jejak-api.js` otomatis memakai host yang sama dengan port `3000` untuk
 `localhost`/`127.0.0.1`. Untuk alamat lain, isi `window.JEJAK_API_BASE` atau
 `<meta name="jejak-api-base" content="...">` sebelum `jejak-api.js` dimuat.
+
+#### Menjalankan dengan Supabase (PostgreSQL)
+
+1. Buat project di [supabase.com](https://supabase.com), lalu ambil connection
+   string **Transaction pooler** (port `6543`) dari **Project Settings → Database**.
+2. Isi `backend/.env`:
+   ```env
+   DATABASE_URL=postgresql://postgres.<project-ref>:<PASSWORD>@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres
+   CORS_ORIGIN=https://domain-frontend-kamu.vercel.app
+   ```
+3. Jalankan migrasi skema ke Supabase (membuat 5 tabel):
+   ```bash
+   cd backend
+   npm run migrate
+   ```
+   Alternatif: salin isi `backend/src/schema.sql` ke **SQL Editor** Supabase lalu Run.
+4. Uji:
+   ```bash
+   npm start
+   # GET http://localhost:3000/api/health -> {"ok":true,...}
+   ```
+   `npm test` juga bisa dijalankan terhadap Supabase (55 pemeriksaan).
+
+#### Deploy backend ke Vercel (Supabase)
+
+Folder `backend/` sudah menyertakan entry point serverless:
+
+- `backend/api/index.js` — mengekspor aplikasi Express
+- `backend/vercel.json` — mengarahkan semua request ke fungsi `/api`
+
+Langkah di Vercel:
+
+1. **Add New Project** → pilih repo yang sama → **Root Directory** = `backend`.
+2. Tambah Environment Variables:
+   - `DATABASE_URL` = connection string Transaction pooler Supabase (port `6543`)
+   - `CORS_ORIGIN` = `https://domain-frontend-kamu.vercel.app`
+3. Deploy, lalu uji `https://backend-kamu.vercel.app/api/health`.
+4. Di frontend (`index.html`, bagian `<head>`) tambahkan:
+   ```html
+   <meta name="jejak-api-base" content="https://backend-kamu.vercel.app">
+   ```
+   lalu push ulang agar Vercel frontend memakai backend tersebut.
+
+Catatan keamanan: `backend/.env` tidak ikut ter-commit (gitignored); isi
+kredensial hanya di dashboard Vercel. Jangan menaruh `service_role key` Supabase
+di frontend.
 
 - Semua pengiriman bersifat *fire-and-forget*: backend mati atau lambat tidak
   memblokir debat, pembangunan fasilitas, maupun ending (hanya `console.warn`).

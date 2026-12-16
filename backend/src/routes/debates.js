@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const { pool } = require('../db');
+const { pool, adalahDuplikat } = require('../db');
 const { asyncHandler, HttpError } = require('../utils/http');
 const V = require('../utils/validasi');
 const { pastikanSesi } = require('../services/sesi');
@@ -59,7 +59,7 @@ router.post('/', asyncHandler(async function (req, res) {
     );
     return res.status(201).json({ ok: true, id: Number(hasil.insertId), duplicate: false });
   } catch (err) {
-    if (err && err.code === 'ER_DUP_ENTRY') {
+    if (adalahDuplikat(err)) {
       const [ada] = await pool.query(
         'SELECT id FROM debate_history WHERE session_id = ? AND (event_id = ? OR (npc_id = ? AND game_day = ? AND kind = ?)) LIMIT 1',
         [sessionId, eventId, npcId, gameDay, kind]
