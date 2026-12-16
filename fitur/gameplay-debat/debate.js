@@ -1,12 +1,3 @@
-/* ==========================================================================
-   JEJAK — DEBAT KONFRONTASI (engine)
-   Menjalankan debat warga pemberi quest (isi lawan ada di fitur/gameplay-debat/debat-warga.js).
-
-   Cara kerja:
-   1. menu/npc-quest.js memanggil openWarga(id, ...) saat pemain berdebat.
-   2. Game dipause dan overlay debat dibuka.
-   3. Setelah selesai, game dilanjutkan di tempat semula lewat onWin/onFail.
-   ========================================================================== */
 (function () {
   'use strict';
 
