@@ -1,22 +1,3 @@
-/* ============================================================================
-   kota-papan.css — Papan Kota JEJAK.
-
-   Dua bagian:
-     1. #jejak-papan        papan yang berdiri di kota (dunia), ikut bergerak
-                            bersama kamera. Diletakkan di atas kanvas, di bawah
-                            HUD kota.
-     2. #jejak-papan-panel  panel pilihan pembangunan (modal), di atas semua.
-
-   Semua ukuran memakai piksel desain 1920 x 1080, sama dengan kanvas game.
-   Skala ke ukuran layar diatur oleh kota-papan.js lewat transform, mengikuti
-   pola yang sama dengan menu/game-hud.css.
-
-   Palet mengikuti desain JEJAK:
-     tinta #161C29 · krem #FFFCF2 · merah #D9243C · biru #1E37BA · kuning #FFD267
-   ========================================================================== */
-
-/* ------------------------------------------------------------ papan (dunia) */
-
 #jejak-papan {
   position: fixed;
   left: 0;
