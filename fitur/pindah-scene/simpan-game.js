@@ -25,7 +25,7 @@
      menulis simpanannya sendiri (tombol Simpan di menu jeda), jadi pemain
      tidak perlu mengingat apa pun.
    - slot 1-3 untuk simpanan manual. Belum ada tombolnya di UI; sementara bisa
-     dipakai lewat `window.__galagakSimpan.simpan(1)`.
+     dipakai lewat `window.__jejakSimpan.simpan(1)`.
 
    Catatan: setelah `muat()` dipanggil, berkas mesin ditulis ulang persis
    seperti saat disimpan. Simpanan otomatis slot 0 sengaja **tidak** ikut
@@ -35,7 +35,7 @@
 (function () {
   'use strict';
 
-  var AWALAN = 'galagak-save:';   // kunci slot, mis. "galagak-save:0"
+  var AWALAN = 'jejak-save:';   // kunci slot, mis. "jejak-save:0"
   var AWALAN_MESIN = 'GDJS_';     // awalan berkas simpanan GDevelop
   var VERSI = 1;
   var SLOT = [0, 1, 2, 3];
@@ -163,7 +163,7 @@
 
   function variabelGlobal(nama) {
     try {
-      var g = window.__galagakGame;
+      var g = window.__jejakGame;
       if (!g) return null;
       var vars = g.getVariables();
       return vars && vars.has(nama) ? vars.get(nama) : null;
@@ -182,7 +182,7 @@
   // bahwa pemain sedang berada di menu.
   function adeganSekarang() {
     try {
-      var g = window.__galagakGame;
+      var g = window.__jejakGame;
       var stack = g.getSceneStack();
       var daftar = (stack && stack._stack) || [];
       for (var i = daftar.length - 1; i >= 0; i--) {
@@ -204,8 +204,8 @@
 
   function koinSekarang() {
     try {
-      if (window.__galagakPapan && window.__galagakPapan.koin) {
-        return Number(window.__galagakPapan.koin()) || 0;
+      if (window.__jejakPapan && window.__jejakPapan.koin) {
+        return Number(window.__jejakPapan.koin()) || 0;
       }
     } catch (e) {}
     return 0;
@@ -440,7 +440,7 @@
 
   /* ------------------------------------------------------------------ API */
 
-  window.__galagakSimpan = {
+  window.__jejakSimpan = {
     VERSI: VERSI,
     SLOT: SLOT,
     OTOMATIS: OTOMATIS,

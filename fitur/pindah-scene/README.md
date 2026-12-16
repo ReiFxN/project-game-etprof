@@ -7,7 +7,7 @@ Folder ini berisi logika perpindahan layar/peta dan simpanan lokasi pemain.
 | `transisi.js` | Tirai pindah layar dengan penjaga klik ganda (`window.Transisi`). |
 | `peta-dua.js` | Peta kedua Bazar dan perpindahan otomatis Siteba <-> Bazar lewat ujung peta. |
 | `peta-dua.css` | Tirai gelap dan petunjuk arah saat pindah peta. |
-| `simpan-game.js` | Simpanan berlapis 4 slot (versi + migrasi) untuk memuat kembali adegan/lokasi (`window.__galagakSimpan`). |
+| `simpan-game.js` | Simpanan berlapis 4 slot (versi + migrasi) untuk memuat kembali adegan/lokasi (`window.__jejakSimpan`). |
 
 ## Cara pakai
 
@@ -15,14 +15,14 @@ Folder ini berisi logika perpindahan layar/peta dan simpanan lokasi pemain.
   `peta-dua.css`.
 - `peta-dua.js` memakai `window.Transisi.jalankan(...)` untuk menutup tirai,
   mengganti peta saat layar gelap, lalu membukanya kembali.
-- `menu/main-menu.js` memakai `window.__galagakSimpan` untuk tombol Lanjutkan dan
+- `menu/main-menu.js` memakai `window.__jejakSimpan` untuk tombol Lanjutkan dan
   memindahkan scene lewat tirai menu.
 
 ## Uji cepat (console browser)
 
 ```js
-window.__galagakPeta.ke('Bazar');   // pindah peta lewat tirai
-window.__galagakPeta.posisi();
-window.__galagakPeta.ke('Siteba');
-window.__galagakSimpan.info(0);
+window.__jejakPeta.ke('Bazar');   // pindah peta lewat tirai
+window.__jejakPeta.posisi();
+window.__jejakPeta.ke('Siteba');
+window.__jejakSimpan.info(0);
 ```

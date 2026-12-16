@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GALAGAK — DEBAT KONFRONTASI
+   JEJAK — DEBAT KONFRONTASI
    Ace Attorney-style debate overlay. Semua class berawalan "gd-" agar tidak
    bertabrakan dengan UI GDevelop.
    ========================================================================== */
@@ -22,7 +22,7 @@
   font-display: swap;
 }
 
-#galagak-debate {
+#jejak-debate {
   --u: min(1vw, 1.777778vh);
   --paper: #f7ecdf;
   --paper-2: #efe0cf;
@@ -48,15 +48,15 @@
   touch-action: none;
   contain: layout style;
 }
-#galagak-debate.gd-on {
+#jejak-debate.gd-on {
   display: flex;
 }
-#galagak-debate *,
-#galagak-debate *::before,
-#galagak-debate *::after {
+#jejak-debate *,
+#jejak-debate *::before,
+#jejak-debate *::after {
   box-sizing: border-box;
 }
-#galagak-debate img {
+#jejak-debate img {
   -webkit-user-drag: none;
   user-select: none;
 }
@@ -1131,9 +1131,9 @@
   .gd-pressure { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #galagak-debate *,
-  #galagak-debate *::before,
-  #galagak-debate *::after {
+  #jejak-debate *,
+  #jejak-debate *::before,
+  #jejak-debate *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;

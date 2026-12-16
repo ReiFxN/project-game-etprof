@@ -35,7 +35,7 @@
   window.__jejakMenuLoaded = true;
 
   var gdjs = window.gdjs;
-  var game = window.__galagakGame;
+  var game = window.__jejakGame;
 
   if (!gdjs || !game) {
     console.warn('[Menu] Runtime game belum siap; menu JEJAK tidak aktif.');
@@ -175,12 +175,12 @@
   // Berkas "Save_File" hanya dibuat saat pemain benar-benar menyimpan.
   //
   // Sejak fitur/pindah-scene/simpan-game.js dipasang, isi berkas-berkas itu juga disalin ke
-  // slot sendiri ("galagak-save:0..3") bersama versi dan keterangannya. Slot
+  // slot sendiri ("jejak-save:0..3") bersama versi dan keterangannya. Slot
   // tetap sah walaupun berkas GDJS_ sudah terhapus, jadi tombol Lanjutkan
   // harus muncul selama salah satunya masih ada.
   function adaSimpanan() {
     try {
-      if (window.__galagakSimpan && window.__galagakSimpan.terbaru().ok) return true;
+      if (window.__jejakSimpan && window.__jejakSimpan.terbaru().ok) return true;
     } catch (e) {}
     try {
       var mentah = window.localStorage.getItem('GDJS_Save_File');
@@ -697,9 +697,9 @@
     // Untuk pengujian otomatis: alasan tirai dibuka dan berapa lama menunggu.
     function catat(alasan) {
       var kini = window.performance && performance.now ? performance.now() : Date.now();
-      if (!window.__galagakTransisi) window.__galagakTransisi = [];
-      window.__galagakTransisi.push({ scene: nama, alasan: alasan, ms: Math.round(kini - mulai) });
-      if (window.__galagakTransisi.length > 20) window.__galagakTransisi.shift();
+      if (!window.__jejakTransisi) window.__jejakTransisi = [];
+      window.__jejakTransisi.push({ scene: nama, alasan: alasan, ms: Math.round(kini - mulai) });
+      if (window.__jejakTransisi.length > 20) window.__jejakTransisi.shift();
     }
 
     function beres(alasan) {
@@ -768,8 +768,8 @@
   function pindahScene(nama, setelah) {
     function lepasCutsceneGagal() {
       try {
-        if (window.__galagakOpening && window.__galagakOpening.batal) {
-          window.__galagakOpening.batal();
+        if (window.__jejakOpening && window.__jejakOpening.batal) {
+          window.__jejakOpening.batal();
         }
       } catch (e) {}
     }
@@ -842,14 +842,14 @@
     // Permainan baru mulai dari nol: koin papan kota kembali 0 dan semua
     // fasilitas yang pernah dibangun dikosongkan lagi.
     try {
-      if (window.__galagakPapan && window.__galagakPapan.reset) window.__galagakPapan.reset();
+      if (window.__jejakPapan && window.__jejakPapan.reset) window.__jejakPapan.reset();
     } catch (e) {
       /* modul papan kota belum siap; bukan masalah */
     }
 
     // Quest dari warga Siteba juga kembali ke awal (belum diberikan).
     try {
-      if (window.__galagakQuest && window.__galagakQuest.reset) window.__galagakQuest.reset();
+      if (window.__jejakQuest && window.__jejakQuest.reset) window.__jejakQuest.reset();
     } catch (e) {
       /* modul quest belum siap; bukan masalah */
     }
@@ -857,8 +857,8 @@
     // Simpanan lama sengaja tidak dihapus (pemain masih boleh kembali), tetapi
     // cermin otomatis dan penghitung waktu bermain mulai dari nol lagi.
     try {
-      if (window.__galagakSimpan && window.__galagakSimpan.mulaiBaru) {
-        window.__galagakSimpan.mulaiBaru();
+      if (window.__jejakSimpan && window.__jejakSimpan.mulaiBaru) {
+        window.__jejakSimpan.mulaiBaru();
       }
     } catch (e) {
       /* modul simpanan belum siap; bukan masalah */
@@ -869,8 +869,8 @@
       // Gameplay sudah tergambar di belakang lapisan hitam cutscene; pudarkan
       // lapisan itu supaya pemain masuk ke kota dengan transisi halus.
       try {
-        if (window.__galagakOpening && window.__galagakOpening.selesaiTransisi) {
-          window.__galagakOpening.selesaiTransisi();
+        if (window.__jejakOpening && window.__jejakOpening.selesaiTransisi) {
+          window.__jejakOpening.selesaiTransisi();
         }
       } catch (e) {}
     });
@@ -882,14 +882,14 @@
 
     // Abaikan panggilan ganda (mis. klik/API terpanggil dua kali) selama
     // cutscene pembuka masih berjalan atau kota sedang dimuat di baliknya.
-    if (diPembuka || (window.__galagakOpening && window.__galagakOpening.aktif &&
-        window.__galagakOpening.aktif())) return;
+    if (diPembuka || (window.__jejakOpening && window.__jejakOpening.aktif &&
+        window.__jejakOpening.aktif())) return;
 
     mulaiSesiLaporanBaru();
 
     // Cutscene pembuka (menu/opening.js) berjalan sebelum gameplay hari 1.
     // Kalau modulnya tidak ada, langsung masuk seperti sebelumnya.
-    var pembuka = window.__galagakOpening;
+    var pembuka = window.__jejakOpening;
     if (pembuka && typeof pembuka.mulai === 'function') {
       diPembuka = true;
       sedangPindah = true;
@@ -926,8 +926,8 @@
     // sekarang juga — tirai masih menutup layar, jadi tidak ada panorama
     // Siteba yang sempat terlihat sebelum latar bazar siap.
     try {
-      if (window.__galagakPeta && window.__galagakPeta.siapkanSimpanan) {
-        window.__galagakPeta.siapkanSimpanan();
+      if (window.__jejakPeta && window.__jejakPeta.siapkanSimpanan) {
+        window.__jejakPeta.siapkanSimpanan();
       }
     } catch (e) {
       /* modul peta kedua belum siap; bukan masalah */
@@ -946,14 +946,14 @@
     // lalu membacanya persis seperti tombol Continue bawaan.
     var slot = null;
     try {
-      if (window.__galagakSimpan) {
-        var terbaru = window.__galagakSimpan.terbaru();
+      if (window.__jejakSimpan) {
+        var terbaru = window.__jejakSimpan.terbaru();
         if (terbaru.ok) slot = terbaru.slot;
       }
     } catch (e) {}
 
     if (slot !== null) {
-      var hasil = window.__galagakSimpan.muat(slot);
+      var hasil = window.__jejakSimpan.muat(slot);
       if (hasil.ok) {
         if (!muatSimpanan()) {
           console.warn('[Menu] simpanan slot ' + slot + ' dipulihkan, tetapi variabel tidak terbaca.');
@@ -1053,8 +1053,8 @@
     }
   }
 
-  // Untuk pengujian otomatis, mengikuti pola window.__galagakDebate.
-  window.__galagakMenu = {
+  // Untuk pengujian otomatis, mengikuti pola window.__jejakDebate.
+  window.__jejakMenu = {
     tampil: function () { return sedangTampil; },
     scene: namaScene,
     adaSimpanan: adaSimpanan,

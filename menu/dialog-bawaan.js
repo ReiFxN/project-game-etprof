@@ -148,7 +148,7 @@
   /* ---------------------------------------------------------------- utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function sceneAktif() {
@@ -782,7 +782,7 @@
 
   /* ------------------------------------------------------------------- API */
 
-  window.__galagakDialog = {
+  window.__jejakDialog = {
     buka: buka,
     aktif: function () { return aktif; },
     terbuka: function () { return terbuka; },

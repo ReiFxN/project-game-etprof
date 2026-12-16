@@ -184,7 +184,7 @@
 
   function hariSekarang() {
     try {
-      var g = window.__galagakGame;
+      var g = window.__jejakGame;
       var gv = g && g.getVariables && g.getVariables();
       var v = gv && gv.get ? gv.get('Day') : null;
       var n = v && v.getAsNumber ? Math.round(Number(v.getAsNumber())) : 1;

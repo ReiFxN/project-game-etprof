@@ -18,7 +18,7 @@
    - Warga yang debatnya gagal tetap dihitung untuk quest, tetapi ia tidak bisa
      diajak bicara lagi dan koinnya hanya sebagian (sesuai jawaban yang tepat).
    - Status quest disimpan di localStorage, jadi tidak hilang saat halaman
-     dimuat ulang. "Mulai Game" meresetnya lewat window.__galagakQuest.reset().
+     dimuat ulang. "Mulai Game" meresetnya lewat window.__jejakQuest.reset().
 
    Catatan teknis:
    - Warga memakai objek GDevelop khusus quest (NPQuest, satu animasi per warga)
@@ -51,7 +51,7 @@
   var JARAK = 200;
 
   var ID_ROOT = 'jejak-npc';
-  var SIMPAN_KUNCI = 'galagak-quest-v1';
+  var SIMPAN_KUNCI = 'jejak-quest-v1';
 
   // Warga dan tempat tinggalnya. `x` memakai koordinat panorama peta itu
   // (posisi saat Front.x = 0); posisi layarnya x + Front.x.
@@ -379,7 +379,7 @@
   /* ---------------------------------------------------------------- utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function sceneAktif() {
@@ -480,7 +480,7 @@
 
   function papanTerbuka() {
     try {
-      return !!(window.__galagakPapan && window.__galagakPapan.terbuka());
+      return !!(window.__jejakPapan && window.__jejakPapan.terbuka());
     } catch (e) {
       return false;
     }
@@ -488,7 +488,7 @@
 
   function debatAktif() {
     try {
-      var d = window.__galagakDebate;
+      var d = window.__jejakDebate;
       return !!(d && d.state && d.state().active);
     } catch (e) {
       return false;
@@ -963,7 +963,7 @@
 
   // Kursor kustom fitur sudah dihapus: kursor asli browser selalu dipakai,
   // objek "cursor" tidak lagi ada di data.js. Variabel dan API di bawah
-  // dipertahankan agar `window.__galagakQuest` tetap stabil.
+  // dipertahankan agar `window.__jejakQuest` tetap stabil.
   var kursorAktif = false;
 
   /* ------------------------------------------------------------------ dialog */
@@ -1160,7 +1160,7 @@
   // bawah, dan nama + profesi muncul di papan merah — sama seperti dialog
   // Galih - Tukang Fotopopi. Tidak ada overlay HTML lagi untuk dialog.
   function dialogBawaan() {
-    return window.__galagakDialog || null;
+    return window.__jejakDialog || null;
   }
 
   function dialogBawaanAktif() {
@@ -1277,7 +1277,7 @@
   // (fitur/gameplay-debat/debat-warga.js). Menang atau kalah, hasilnya dicatat: warga yang
   // debatnya gagal tidak bisa diajak bicara lagi dan tidak memberi koin penuh.
   function mulaiDebat(t) {
-    var d = window.__galagakDebate;
+    var d = window.__jejakDebate;
     var dibuka = false;
     if (d && d.openWarga) {
       try {
@@ -1420,12 +1420,12 @@
   // Membuka layar akhir cerita (menu/ending.js). Angka debat dan papan dibaca
   // modul itu langsung dari quest + papan kota.
   function bukaEnding() {
-    var e = window.__galagakEnding;
+    var e = window.__jejakEnding;
     if (!e || !e.tampil) return false;
     try {
       return e.tampil() === true;
     } catch (err) {
-      console.warn('[GalagakQuest] Gagal membuka layar ending:', err);
+      console.warn('[JejakQuest] Gagal membuka layar ending:', err);
       return false;
     }
   }
@@ -1653,7 +1653,7 @@
   window.setInterval(periksa, 120);
   mulaiFrame();
 
-  window.__galagakQuest = {
+  window.__jejakQuest = {
     diterima: function () { return data.diterima; },
     selesai: selesai,
     teks: teksQuest,

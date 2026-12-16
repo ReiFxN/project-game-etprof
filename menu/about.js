@@ -12,7 +12,7 @@
      - Kredit: Dibuat oleh Kelompok 11.
      - Tombol "Kembali ke Menu" (atau Esc) kembali ke Main_Menu.
 
-   Untuk pengujian tersedia window.__galagakAbout:
+   Untuk pengujian tersedia window.__jejakAbout:
      terbuka(), tampil(), sembunyi(), kembali(), status().
    ========================================================================== */
 (function () {
@@ -47,7 +47,7 @@
   }
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function sceneSekarang() {
@@ -73,7 +73,7 @@
 
   function menuSiap() {
     try {
-      var m = window.__galagakMenu;
+      var m = window.__jejakMenu;
       return !!(m && typeof m.tampil === 'function' && m.tampil());
     } catch (e) {
       return false;
@@ -245,7 +245,7 @@
 
   function putarKlik() {
     try {
-      var m = window.__galagakMenu;
+      var m = window.__jejakMenu;
       if (m && typeof m.putarKlik === 'function') m.putarKlik();
     } catch (e) {}
   }
@@ -305,7 +305,7 @@
     sedangBalik = true;
     var g = game();
     var pindah = false;
-    var menu = window.__galagakMenu;
+    var menu = window.__jejakMenu;
     try {
       if (menu && typeof menu.keMenu === 'function') {
         pindah = menu.keMenu() !== false;
@@ -357,7 +357,7 @@
     sembunyi();
   }
 
-  window.__galagakAbout = {
+  window.__jejakAbout = {
     terbuka: function () { return terbuka; },
     tampil: tampil,
     sembunyi: sembunyi,

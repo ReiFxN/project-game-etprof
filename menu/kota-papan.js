@@ -47,7 +47,7 @@
   // Koin yang didapat setiap kali memenangkan satu debat.
   var KOIN_MENANG = 20;
 
-  var SIMPAN_KUNCI = 'galagak-papan-v1';
+  var SIMPAN_KUNCI = 'jejak-papan-v1';
 
   // Daftar fasilitas. Harga boleh diubah bebas; urutannya menentukan urutan
   // slot di papan dan urutan kartu di panel.
@@ -128,7 +128,7 @@
   /* ---------------------------------------------------------------- utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function sceneAktif() {
@@ -690,7 +690,7 @@
         constructionDay: hari
       });
     } catch (e) {
-      console.warn('[GalagakPapan] Gagal mencatat fasilitas ke server:', e);
+      console.warn('[JejakPapan] Gagal mencatat fasilitas ke server:', e);
     }
   }
 
@@ -862,7 +862,7 @@
   window.setInterval(periksa, 180);
   mulaiFrame();
 
-  window.__galagakPapan = {
+  window.__jejakPapan = {
     koin: function () { return data.koin; },
     dibangun: function () {
       return FASILITAS.filter(function (f) { return data.dibangun[f.kunci] === true; })

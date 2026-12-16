@@ -6297,7 +6297,7 @@ gdjs.copyArray(runtimeScene.getObjects("Ini_Apa"), gdjs.Main_95MenuCode.GDIni_95
 }
 }
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDIni_9595ApaObjects1.length ;i < len;++i) {
-    gdjs.Main_95MenuCode.GDIni_9595ApaObjects1[i].getBehavior("Text").setText("Tentang Galagak dan hal hal yang berkaitan dengan game ini.");
+    gdjs.Main_95MenuCode.GDIni_9595ApaObjects1[i].getBehavior("Text").setText("Tentang Jejak dan hal hal yang berkaitan dengan game ini.");
 }
 }
 }

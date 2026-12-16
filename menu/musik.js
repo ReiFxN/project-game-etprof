@@ -25,7 +25,7 @@
      ditolak (NotAllowedError), modul menunggu gestur pertama (klik/sentuh/tombol)
      lalu mencoba lagi.
 
-   Untuk pengujian tersedia window.__galagakMusik:
+   Untuk pengujian tersedia window.__jejakMusik:
      status(), konteks(), hitungKonteks(), daftar(), putarUlang(), volume().
    status() juga memuat `transisi` ({jenis: 'keluar'|'masuk', ...} atau null)
    dan `fadeMs` untuk memeriksa proses fade.
@@ -114,7 +114,7 @@
 
   function adegan() {
     try {
-      var g = window.__galagakGame;
+      var g = window.__jejakGame;
       var stack = g && g.getSceneStack && g.getSceneStack();
       var sc = stack && stack.getCurrentScene && stack.getCurrentScene();
       if (!sc) return null;
@@ -135,7 +135,7 @@
 
   function endingTerbuka() {
     try {
-      var e = window.__galagakEnding;
+      var e = window.__jejakEnding;
       return !!(e && typeof e.terbuka === 'function' && e.terbuka());
     } catch (e2) {
       return false;
@@ -144,7 +144,7 @@
 
   function debatAktif() {
     try {
-      var d = window.__galagakDebate;
+      var d = window.__jejakDebate;
       if (!d || typeof d.state !== 'function') return false;
       var s = d.state();
       return !!(s && s.active === true);
@@ -155,7 +155,7 @@
 
   function openingAktif() {
     try {
-      var o = window.__galagakOpening;
+      var o = window.__jejakOpening;
       return !!(o && typeof o.aktif === 'function' && o.aktif());
     } catch (e) {
       return false;
@@ -164,7 +164,7 @@
 
   function menuTampil() {
     try {
-      var m = window.__galagakMenu;
+      var m = window.__jejakMenu;
       return !!(m && typeof m.tampil === 'function' && m.tampil());
     } catch (e) {
       return false;
@@ -174,7 +174,7 @@
   // Menentukan suasana yang sedang berjalan. Urutan prioritas:
   // ending/laporan > debat > pause > menu/cutscene/About > kota/gameplay.
   function hitungKonteks() {
-    if (!window.__galagakGame) return null;
+    if (!window.__jejakGame) return null;
     if (laporanTerbuka() || endingTerbuka()) return 'akhir';
     if (debatAktif()) return 'debat';
 
@@ -193,7 +193,7 @@
 
   function volumeGlobal() {
     try {
-      var g = window.__galagakGame;
+      var g = window.__jejakGame;
       var sm = g && g.getSoundManager && g.getSoundManager();
       if (sm && typeof sm.getGlobalVolume === 'function') {
         var v = Number(sm.getGlobalVolume());
@@ -201,7 +201,7 @@
       }
     } catch (e) {}
     try {
-      var m = window.__galagakMenu;
+      var m = window.__jejakMenu;
       if (m && typeof m.volume === 'function') {
         var v2 = Number(m.volume());
         if (isFinite(v2)) return jepit(v2, 0, 100);
@@ -697,7 +697,7 @@
     tick();
   }
 
-  window.__galagakMusik = {
+  window.__jejakMusik = {
     status: status,
     konteks: function () { return konteks; },
     hitungKonteks: hitungKonteks,

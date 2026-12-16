@@ -23,7 +23,7 @@
      - Narasi & subtitle maju otomatis; dialog karakter menunggu pemain
        (sama seperti dialog bawaan game).
 
-   Untuk pengujian, tersedia window.__galagakOpening:
+   Untuk pengujian, tersedia window.__jejakOpening:
      mulai({onSelesai}), lewati(), maju(), aktif(), status(), skrip(),
      selesaiTransisi(), batal().
    ========================================================================== */
@@ -143,7 +143,7 @@
   /* ----------------------------------------------------------- utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function kanvas() {
@@ -738,7 +738,7 @@
 
   /* --------------------------------------------------------------- ekspor */
 
-  window.__galagakOpening = {
+  window.__jejakOpening = {
     mulai: mulai,
     lewati: lewati,
     maju: maju,

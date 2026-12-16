@@ -1,6 +1,6 @@
 # JEJAK — Web Build
 
-Build web yang bisa dimainkan langsung di browser, hasil port dari game GDevelop **JEJAK** (dulu Galagak)
+Build web yang bisa dimainkan langsung di browser, hasil port dari game GDevelop **JEJAK**
 (export Electron 5.6.261) menuju HTML5/WebGL.
 
 Tidak ada kode game yang ditulis ulang. Mesin GDevelop (GDJS) yang sudah ada di dalam
@@ -169,7 +169,7 @@ diubah, jadi tidak perlu export ulang proyek GDevelop.
   `Campaign` tidak ada di desain, jadi dihapus.
 - **Lanjutkan** hanya muncul kalau pemain pernah menyimpan. Sejak modul teman-teman
   digabungkan, simpanan punya dua lapis (lihat *Modul yang digabungkan: transisi dan
-  simpanan*): slot `galagak-save:0..3` dan berkas asli `localStorage["GDJS_*"]`.
+  simpanan*): slot `jejak-save:0..3` dan berkas asli `localStorage["GDJS_*"]`.
   Isinya memuat 59 kunci simpanan yang sama dengan tombol `Continue` bawaan, tetapi
   dipetakan lewat **nama variabel** — versi lama memakai nomor urut dan salah
   menaruh `Udah_Kelar_Tutorialnya` ke `Kelar_Tutorial_Angka`.
@@ -182,7 +182,7 @@ diubah, jadi tidak perlu export ulang proyek GDevelop.
   plus tombol layar penuh. `Esc` menutup panel.
 - **Keluar** menghentikan render loop, mematikan audio, lalu menampilkan layar
   perpisahan dengan tombol **Main lagi** (memuat ulang halaman).
-- Untuk pengujian, `window.__galagakMenu` menyediakan keadaan menu.
+- Untuk pengujian, `window.__jejakMenu` menyediakan keadaan menu.
 
 Catatan teknis penting:
 
@@ -259,17 +259,17 @@ Tampilan:
 Integrasi dengan menu utama (`menu/main-menu.js`):
 
 - `mulaiGame()` membuat sesi laporan dampak baru, menyembunyikan menu, lalu memanggil
-  `window.__galagakOpening.mulai({ onSelesai })`. Selama cutscene `diPembuka = true`
+  `window.__jejakOpening.mulai({ onSelesai })`. Selama cutscene `diPembuka = true`
   sehingga `periksa()` tidak memunculkan kembali menu walau scene masih `Main_Menu`.
 - `onSelesai` menjalankan reset permainan baru (`Udah_Kelar_Tutorialnya`, `Ending`,
-  `__galagakPapan.reset`, `__galagakQuest.reset`, `__galagakSimpan.mulaiBaru`,
+  `__jejakPapan.reset`, `__jejakQuest.reset`, `__jejakSimpan.mulaiBaru`,
   `tentukanLokasi()`) lalu `pindahScene('Ingame Eksplor', setelah)`. Callback `setelah`
-  memanggil `__galagakOpening.selesaiTransisi()` untuk memudarkan lapisan hitam.
+  memanggil `__jejakOpening.selesaiTransisi()` untuk memudarkan lapisan hitam.
 - Kalau perpindahan scene gagal, lapisan cutscene dilepas (`batal()`) supaya pemain
   tidak terjebak layar hitam.
-- Untuk pengujian/cadangan tersedia `__galagakMenu.mulaiLangsung()` yang langsung
+- Untuk pengujian/cadangan tersedia `__jejakMenu.mulaiLangsung()` yang langsung
   masuk ke kota tanpa cutscene (tidak dipakai tombol Mulai Game).
-- API uji `window.__galagakOpening`: `mulai({onSelesai})`, `lewati()`, `maju()`,
+- API uji `window.__jejakOpening`: `mulai({onSelesai})`, `lewati()`, `maju()`,
   `aktif()`, `status()` (`scene`, `baris`, `fase`, `teks`, `ketikSelesai`,
   `transisi`, `sudahAkhir`), `skrip()`, `selesaiTransisi()`, `batal()`.
 
@@ -328,7 +328,7 @@ Cara kerja:
 - **Autoplay browser**: bila `play()` ditolak sebelum ada interaksi (`NotAllowedError`),
   modul menandai `menungguGestur` dan mencoba lagi pada gestur pertama (klik, sentuh,
   atau tombol keyboard) - tanpa reload dan tanpa dianggap galat.
-- API uji `window.__galagakMusik`: `status()` (`konteks`, `diinginkan`, `sasaran`,
+- API uji `window.__jejakMusik`: `status()` (`konteks`, `diinginkan`, `sasaran`,
   `menungguGestur`, `volumeGlobal`, `volumeDasar`, `fadeMs{keluar,masuk}`,
   `transisi{jenis,kunci,pending,durasi,awal}` atau `null`,
   `trek{menu,kota,debat,akhir}` dengan `file`, `asli`, `dibuat`, `main`, `jeda`,
@@ -369,13 +369,13 @@ mendadak. Modul memakai mesin keadaan (`sasaran`, `transisi`) yang dimajukan lew
   setiap `BUTTON` yang aktif (tidak `disabled`): **Mulai Game**, **Lanjutkan**,
   **Pengaturan**, **Tentang Game**, **Keluar**, **Tutup**, **Aktifkan** (layar penuh),
   **Main lagi**, dan tombol **Kembali ke Menu** di halaman About (memanggil
-  `__galagakMenu.putarKlik()` secara eksplisit).
+  `__jejakMenu.putarKlik()` secara eksplisit).
 - Setiap klik menghentikan bunyi sebelumnya (`pause()` + `currentTime = 0`) lalu
   memainkannya lagi, dengan volume `Volume game / 100` (mengikuti slider Pengaturan;
   berbeda dari musik latar yang memakai faktor dasar 0,7).
 - Karena berbunyi di dalam gestur klik pengguna, bunyi klik tidak melanggar kebijakan
   autoplay browser dan tidak mengganggu mekanisme `menungguGestur` musik latar.
-- API uji: `window.__galagakMenu.putarKlik()` dan `window.__galagakMenu.jumlahKlik()`
+- API uji: `window.__jejakMenu.putarKlik()` dan `window.__jejakMenu.jumlahKlik()`
   (penghitung berapa kali bunyi klik diputar).
 
 ### Halaman Tentang Game (buatan sendiri)
@@ -397,7 +397,7 @@ Scene GDevelop `About` kini ditutupi overlay HTML buatan sendiri: `menu/about.js
 - Tombol **Kembali ke Menu** dan tombol `Esc` kembali ke `Main_Menu`; overlay About
   baru ditutup setelah scene bukan `About` dan menu utama tampil lagi. Musik menu
   berlanjut tanpa restart/fade selama About, dan lagu `QnA.mp3` lama tetap dicegat.
-- API uji `window.__galagakAbout`: `terbuka()`, `tampil()`, `sembunyi()`, `kembali()`,
+- API uji `window.__jejakAbout`: `terbuka()`, `tampil()`, `sembunyi()`, `kembali()`,
   `status()` (`tujuan`, `kredit`, `adaTujuan`, `adaKredit`, `aset[{src,alt,dimuat}]`,
   `daftarAset`, `tombolKembali`).
 
@@ -497,7 +497,7 @@ acuan frame itu untuk pembanding visual.
   dikembalikan ke keadaan semula dan overlay hilang.
 - Posisi dan skala mengikuti `getBoundingClientRect()` kanvas, jadi HUD tetap pas
   walau jendela bukan 1920×1080.
-- Untuk pengujian: `window.__galagakHUD.tampil()`, `.angkaHari()`, `.fase()`,
+- Untuk pengujian: `window.__jejakHUD.tampil()`, `.angkaHari()`, `.fase()`,
   `.klikLatihan()`, `.koin()`.
 
 ### Papan Kota (bangun fasilitas dengan koin)
@@ -546,7 +546,7 @@ Berkas: `menu/kota-papan.js` (logika) dan `menu/kota-papan.css` (tampilan).
   menutup panel dengan `Esc` tidak ikut membuka menu jeda dan menutup dengan `E`
   tidak memicu dialog. Pelepasannya tetap tercatat, jadi tombol tidak tertinggal
   dalam keadaan tertekan.
-- **Tersimpan di `localStorage`** dengan kunci `galagak-papan-v1`
+- **Tersimpan di `localStorage`** dengan kunci `jejak-papan-v1`
   (`{ v, koin, dibangun }`), jadi koin dan bangunan bertahan setelah halaman dimuat
   ulang. **Mulai Game mereset** koin dan seluruh bangunan; Lanjutkan tidak.
 - Papan dibuat sedikit tembus pandang (`kp-belakang`) saat Kevin berjalan tepat di
@@ -554,13 +554,13 @@ Berkas: `menu/kota-papan.js` (logika) dan `menu/kota-papan.css` (tampilan).
 - **Kursor native di atas papan/panel.** Kursor gambar bawaan game sudah dihapus;
   yang dipakai selalu kursor asli browser, jadi tidak ada lagi kursor yang
   "tenggelam" di bawah overlay HTML maupun perawatan sembunyikan/pulihkan
-  `cursor` saat pointer berada di papan atau panel. `window.__galagakPapan` tidak
+  `cursor` saat pointer berada di papan atau panel. `window.__jejakPapan` tidak
   lagi menyimpan keadaan kursor.
 - **Bangunan tampil sebagai slot berwarna di papan**, bukan objek baru di dunia.
   Menambah sprite ke dalam scene butuh berkas proyek GDevelop, yang tidak ada di
   mesin ini; jadi hasil pembangunan ditandai di papan (slot menyala + centang) dan
   di kartu panel ("SUDAH DIBANGUN").
-- Untuk pengujian: `window.__galagakPapan.koin()`, `.dibangun()`, `.daftar()`,
+- Untuk pengujian: `window.__jejakPapan.koin()`, `.dibangun()`, `.daftar()`,
   `.tambahKoin(n)`, `.bangun(kunci)`, `.reset()`, `.buka()`, `.tutup()`,
   `.terbuka()`, `.dekat()`, `.tampil()`, `.koinMenang()`.
 
@@ -619,7 +619,7 @@ Berkas: `fitur/pindah-scene/peta-dua.js` (logika), `fitur/pindah-scene/peta-dua.
 - **Papan Kota hanya ada di Siteba** (`LOKASI_PAPAN`), jadi otomatis tidak muncul
   di Bazar.
 - Nama lokasi di HUD ikut berubah karena plakatnya membaca `Location_Now`.
-- Untuk pengujian: `window.__galagakPeta.lokasi()`, `.siap()`, `.posisi()`,
+- Untuk pengujian: `window.__jejakPeta.lokasi()`, `.siap()`, `.posisi()`,
   `.animasiAda()`, `.petunjuk()`, `.muat()`, `.ke('Bazar'|'Siteba')`, `.tepi()`.
 
 ### Warga pemberi quest di Siteba
@@ -788,13 +788,13 @@ pertama. Orang-orang yang harus ditanya tinggal di peta kedua (Bazar). Berkas:
   kota. Karena itu tombol yang ditelan dihapus dari `_pressedKeys`,
   `_justPressedKeys`, dan `_releasedKeys` (bukan hanya `_releasedKeys` seperti
   sebelumnya). Perbaikan yang sama dipakai Papan Kota.
-- **Tersimpan di `localStorage`** dengan kunci `galagak-quest-v1`
+- **Tersimpan di `localStorage`** dengan kunci `jejak-quest-v1`
   (`{ v: 4, tahap, diterima, selesai, bicara: {...}, gagal: {...},
   riwayat: { id: { benar, jawab, ronde } } }`). `riwayat` menyimpan hasil debat
   tiap warga untuk nilai ending dan **tidak** ikut dikosongkan saat tahap berganti
   — hanya **Mulai Game** yang mereset quest (tahap 1, daftar bicara/gagal/riwayat
   kosong); Lanjutkan tidak.
-- Untuk pengujian: `window.__galagakQuest.diterima()`, `.selesai()`, `.teks()`,
+- Untuk pengujian: `window.__jejakQuest.diterima()`, `.selesai()`, `.teks()`,
   `.objektif()`, `.hitung()`, `.progres()`, `.detail()`, `.siapLapor()`, `.tahap()`,
   `.totalTahap()`, `.totalWarga()`, `.akhir()`, `.riwayatDebat()`, `.bukaEnding()`,
   `.muatUlang()`, `.gagal()`, `.reset()`, `.dialog()`, `.baris()`,
@@ -834,10 +834,10 @@ benar-benar gelap). Kalau modul ini gagal dimuat, `peta-dua.js` kembali memakai 
 variabel. Satu slot berarti satu simpanan utuh — variabel global, array, boolean cerita,
 dan lokasi — tanpa perlu mendaftar satu per satu, dan tanpa risiko lupa satu kunci.
 
-- Empat slot: `galagak-save:0` sampai `galagak-save:3`. Slot 0 **dicerminkan otomatis**
+- Empat slot: `jejak-save:0` sampai `jejak-save:3`. Slot 0 **dicerminkan otomatis**
   setiap kali game menulis simpanannya sendiri (tombol Simpan di menu jeda), jadi
   pemain tidak perlu mengingat apa pun. Slot 1–3 untuk simpanan manual; belum ada
-  tombolnya di UI, sementara bisa dipakai lewat `window.__galagakSimpan.simpan(1)`.
+  tombolnya di UI, sementara bisa dipakai lewat `window.__jejakSimpan.simpan(1)`.
 - Setiap slot menyimpan `versi` (sekarang 1), `adegan`, `lokasi`, `hari`, `koin`,
   `waktuDetik`, dan `disimpanPada`. `migrasi()` mengisi properti yang belum ada, jadi
   simpanan lama tidak kehilangan isian baru diam-diam.
@@ -852,7 +852,7 @@ dan lokasi — tanpa perlu mendaftar satu per satu, dan tanpa risiko lupa satu k
   mengisi sidik cermin dengan isi berkas yang **ada sekarang**, bukan mengosongkannya.
   Kalau dikosongkan, cermin yang menyala 1,5 detik kemudian akan menyalin berkas
   permainan lama ke slot 0 seolah-olah itu simpanan baru.
-- Untuk pengujian: `window.__galagakSimpan` (`simpan`, `muat`, `info`, `daftar`,
+- Untuk pengujian: `window.__jejakSimpan` (`simpan`, `muat`, `info`, `daftar`,
   `terbaru`, `cerminkan`, `potretMesin`, `lupakanSidik`).
 
 **Kenapa `jalan-karakter/game.js` tidak dipindahkan.** Modul itu menggerakkan
@@ -960,7 +960,7 @@ dipindahkan ke `_sampah-repo-game/stage6/`.
   sudah dihapus dari `applySuccessProgress()`.
   - `Warga` (satu-satunya tipe yang punya data lawan saat ini) → debat dari
     dialog warga quest (`fitur/gameplay-debat/debat-warga.js`).
-    Lawan dan isinya diambil dari `window.GALAGAK_DEBAT_WARGA` lewat
+    Lawan dan isinya diambil dari `window.JEJAK_DEBAT_WARGA` lewat
     `openWarga(id, {location, onWin, onFail})`; enam warga (tahap 1: agus,
     remi, rian; tahap 2: tatang, mamak, ilham). Menang memberi 20 koin lalu
     memanggil `onWin`; kalah memberi koin **sebagian** (`benar/jawab × 20`),
@@ -971,9 +971,9 @@ dipindahkan ke `_sampah-repo-game/stage6/`.
   dan animasi ada di `fitur/gameplay-debat/debate.css`.
 - Kontrol: `Space`/`Enter` lanjut, `1`–`3` pilih jawaban, panah fokus pilihan,
   `P` tekan, `Esc` diabaikan agar tidak keluar tanpa sengaja. Mouse/touch juga aktif.
-- Untuk pengujian, tersedia `window.__galagakDebate.openWarga(id, opts)` (isi
+- Untuk pengujian, tersedia `window.__jejakDebate.openWarga(id, opts)` (isi
   lawan diambil dari `fitur/gameplay-debat/debat-warga.js`), `openForTest({data, tipe, location})`
-  bila ingin memberi data lawan sendiri, dan `window.__galagakDebate.state()`.
+  bila ingin memberi data lawan sendiri, dan `window.__jejakDebate.state()`.
   `state()` memuat `ronde` (jumlah argumen lawan) serta `benar`/`jawab`.
 
 ---
@@ -1007,16 +1007,16 @@ Hari 3 ditutup layar ending, bukan pergantian hari. Berkas: `menu/ending.js`
   dengan `zoom`. Diuji pada 1280×720, 1920×1080, dan 1024×768 (non-16:9): kartu utuh
   di dalam kanvas, tombol Kembali terlihat penuh dan bisa diklik.
 - `Kembali` melepas pause lebih dulu, lalu memanggil
-  `window.__galagakMenu.keMenu()` (`SceneStack.replace('Main_Menu', false)`),
+  `window.__jejakMenu.keMenu()` (`SceneStack.replace('Main_Menu', false)`),
   dengan cadangan `replace` langsung kalau menu belum siap.
-- Untuk pengujian: `window.__galagakEnding.hitung(pilihan)`, `.nilai()`,
+- Untuk pengujian: `window.__jejakEnding.hitung(pilihan)`, `.nilai()`,
   `.jenis()`, `.terbuka()`, `.tampil()`, `.tutup()`, `.keMenu()`, dan
   `.pratinjau(pilihan)` (menghitung tanpa menampilkan layar; menerima
   `{ debat: [{ benar, jawab }], papan: { dibangun: [...], total } }`).
 - Saat ending tampil pada alur permainan nyata, hasil akhir dikirim sekali ke
   backend (`POST /api/game/finish`, idempoten per sesi). Tombol **Kembali**
   tetap memindahkan scene ke `Main_Menu` seperti sebelumnya, lalu membuka
-  **Laporan Dampak Lingkungan** di atas menu. `window.__galagakEnding.bukaLaporan()`
+  **Laporan Dampak Lingkungan** di atas menu. `window.__jejakEnding.bukaLaporan()`
   tersedia untuk memanggil alur yang sama secara langsung.
 
 ---
@@ -1264,7 +1264,7 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
   - **Suara klik**: tombol Pengaturan, Tutup, Layar penuh, Tentang Game, Keluar,
     Main lagi, dan tombol Kembali di About memutar `klick-84928_XZxZHDkK.mp3`
     (`data-suara="klik-menu"`, `paused=false`, tanpa galat); volume mengikuti
-    Volume game (100% -> 1.0, 40% -> 0.4); `__galagakMenu.jumlahKlik()` naik
+    Volume game (100% -> 1.0, 40% -> 0.4); `__jejakMenu.jumlahKlik()` naik
     tepat 1 tiap klik; panel Pengaturan/layar perpisahan tetap berfungsi.
   - **Fade out/in**: transisi menu -> kota, kota -> pause, lanjut pause, dan
     kota -> menu direkam per 25 ms. Volume trek lama turun bertahap 0,7 -> 0
@@ -1315,7 +1315,7 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
 - Catatan harness: pemeriksaan "konteks = kota" dan "keluar pause" sempat gagal
   karena urutan transisi SwiftShader (cutscene baru menutup ±8 detik setelah scene
   `Ingame Eksplor` aktif) dan karena `popScene` dari luar frame dibuang
-  `renderAndStep`; harness diperbaiki menunggu `__galagakOpening.aktif() === false`
+  `renderAndStep`; harness diperbaiki menunggu `__jejakOpening.aktif() === false`
   dan memanggil `SceneStack.pop()` langsung. Saat menguji keluar pause terungkap dua
   hal: `isMusicOnChannelPlaying()` GDJS tetap `true` selama Howl dimuat (jadi tidak
   boleh dipakai untuk menentukan perlu-tidaknya `stop()`), dan Howler HTML5 memutar
@@ -1365,8 +1365,8 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
 
 - Regresi lama dijalankan ulang setelah cutscene ditambahkan (harness di luar repo
   disesuaikan: `test-awal`, `test-cepat`, `main-penuh-repo` melewati cutscene lewat
-  `__galagakOpening.lewati()`; `test-laporan`, `verif-gui2`, `verif-gui3`, `diag-ui`
-  memakai `__galagakMenu.mulaiLangsung()`): `test-splash` 11/11, `test-cepat` 7/7,
+  `__jejakOpening.lewati()`; `test-laporan`, `verif-gui2`, `verif-gui3`, `diag-ui`
+  memakai `__jejakMenu.mulaiLangsung()`): `test-splash` 11/11, `test-cepat` 7/7,
   `test-awal` 20/20, `verif-gui2` EXIT=0 (HUD, papan kota, pause tampil; tanpa request
   gagal), `verif-gui3` EXIT=0 (dialog, debat, ending, Phase, Ganti Hari, Ingame tanpa
   tekstur invalid), `test-laporan` 65/65, `main-penuh-repo.js` EXIT=0 (ending

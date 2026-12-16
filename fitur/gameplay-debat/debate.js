@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GALAGAK — DEBAT KONFRONTASI (engine)
+   JEJAK — DEBAT KONFRONTASI (engine)
    Menjalankan debat warga pemberi quest (isi lawan ada di fitur/gameplay-debat/debat-warga.js).
 
    Cara kerja:
@@ -10,14 +10,14 @@
 (function () {
   'use strict';
 
-  if (window.__galagakDebateLoaded) return;
-  window.__galagakDebateLoaded = true;
+  if (window.__jejakDebateLoaded) return;
+  window.__jejakDebateLoaded = true;
 
-  var game = window.__galagakGame;
+  var game = window.__jejakGame;
   var gdjs = window.gdjs;
 
   if (!game || !gdjs || !gdjs.evtTools || !gdjs.evtTools.runtimeScene) {
-    console.warn('[GalagakDebate] Runtime game belum siap; debat tidak aktif.');
+    console.warn('[JejakDebate] Runtime game belum siap; debat tidak aktif.');
     return;
   }
 
@@ -143,7 +143,7 @@
   var audioCtx = null;
   var muted = false;
   try {
-    muted = window.localStorage.getItem('galagak-debate-muted') === '1';
+    muted = window.localStorage.getItem('jejak-debate-muted') === '1';
   } catch (e) {
     muted = false;
   }
@@ -221,7 +221,7 @@
 
   /* ------------------------------------------------------------------- dom */
   var root = document.createElement('div');
-  root.id = 'galagak-debate';
+  root.id = 'jejak-debate';
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-label', 'Debat konfrontasi iklim');
@@ -804,7 +804,7 @@
   var TIPE_BERI_KOIN = { Real: true, Warga: true };
 
   function tambahKoin(jumlah) {
-    var papan = window.__galagakPapan;
+    var papan = window.__jejakPapan;
     if (!papan || !papan.tambahKoin) return 0;
     var n = Math.round(Number(jumlah));
     if (!isFinite(n) || n <= 0) return 0;
@@ -819,7 +819,7 @@
   function koinPenuh() {
     var penuh = 20;
     try {
-      var papan = window.__galagakPapan;
+      var papan = window.__jejakPapan;
       if (papan && papan.koinMenang) penuh = papan.koinMenang();
     } catch (e) {}
     return penuh;
@@ -963,7 +963,7 @@
       try {
         onFail(S.data, S.meta, stat);
       } catch (e) {
-        console.warn('[GalagakDebate] Callback onFail gagal:', e);
+        console.warn('[JejakDebate] Callback onFail gagal:', e);
       }
     }
 
@@ -1044,7 +1044,7 @@
       if (kind === 'warga') data.eventId = 'dec-' + npcId + '-d' + hari + '-r' + ronde;
       api.catatKeputusan(data);
     } catch (e) {
-      console.warn('[GalagakDebate] Gagal mencatat keputusan ke server:', e);
+      console.warn('[JejakDebate] Gagal mencatat keputusan ke server:', e);
     }
   }
 
@@ -1069,7 +1069,7 @@
       if (kind === 'warga') data.eventId = 'deb-' + npcId + '-d' + hari;
       api.catatDebat(data);
     } catch (e) {
-      console.warn('[GalagakDebate] Gagal mencatat hasil debat ke server:', e);
+      console.warn('[JejakDebate] Gagal mencatat hasil debat ke server:', e);
     }
   }
 
@@ -1175,7 +1175,7 @@
       stack.replace({ sceneName: name, clear: true });
       return true;
     } catch (e) {
-      console.warn('[GalagakDebate] Gagal pindah scene:', name, e);
+      console.warn('[JejakDebate] Gagal pindah scene:', name, e);
       return false;
     }
   }
@@ -1201,7 +1201,7 @@
       try {
         gv.getFromIndex(16).getChild(String(meta.babak - 1)).setBoolean(true);
       } catch (e) {
-        console.warn('[GalagakDebate] Gagal menandai Saiyo:', e);
+        console.warn('[JejakDebate] Gagal menandai Saiyo:', e);
       }
       try {
         gv.getFromIndex(11).add(1);
@@ -1255,7 +1255,7 @@
     try {
       applySuccessProgress();
     } catch (e) {
-      console.warn('[GalagakDebate] Gagal menerapkan hasil debat:', e);
+      console.warn('[JejakDebate] Gagal menerapkan hasil debat:', e);
     }
 
     // Callback pemanggil (dipakai debat warga untuk menandai quest). Disimpan
@@ -1268,7 +1268,7 @@
       try {
         onWin(S.data, S.meta, stat);
       } catch (e) {
-        console.warn('[GalagakDebate] Callback onWin gagal:', e);
+        console.warn('[JejakDebate] Callback onWin gagal:', e);
       }
     }
 
@@ -1335,7 +1335,7 @@
     } catch (e) {
       S.opening = false;
       S.active = false;
-      console.warn('[GalagakDebate] Gagal membaca data battle:', e);
+      console.warn('[JejakDebate] Gagal membaca data battle:', e);
       return false;
     }
 
@@ -1343,7 +1343,7 @@
     if (!data || !Array.isArray(data.rounds) || !data.rounds.length) {
       S.opening = false;
       S.active = false;
-      console.warn('[GalagakDebate] Data lawan tidak ditemukan:', meta);
+      console.warn('[JejakDebate] Data lawan tidak ditemukan:', meta);
       return false;
     }
 
@@ -1595,7 +1595,7 @@
     muteBtn.textContent = muted ? 'OFF' : 'SFX';
     muteBtn.setAttribute('aria-label', muted ? 'Nyalakan efek suara' : 'Matikan efek suara');
     try {
-      window.localStorage.setItem('galagak-debate-muted', muted ? '1' : '0');
+      window.localStorage.setItem('jejak-debate-muted', muted ? '1' : '0');
     } catch (err) {
       /* noop */
     }
@@ -1606,7 +1606,7 @@
   });
 
   /* ------------------------------------------------------------- test hooks */
-  window.__galagakDebate = {
+  window.__jejakDebate = {
     openForTest: function (opts) {
       opts = opts || {};
       return openDebate(opts.scene || 'confront scene', {
@@ -1622,7 +1622,7 @@
     // Debat warga pemberi quest (fitur/gameplay-debat/debat-warga.js). Isi lawan diambil dari
     // id warga: agus, remi, rian (hari 1); tatang, mamak, ilham (hari 2).
     openWarga: function (id, opts) {
-      var bank = window.GALAGAK_DEBAT_WARGA || {};
+      var bank = window.JEJAK_DEBAT_WARGA || {};
       var data = bank[id];
       if (!data) return false;
       opts = opts || {};
@@ -1680,5 +1680,5 @@
     close: hideOverlay
   };
 
-  console.info('[GalagakDebate] Debat konfrontasi aktif. Scene tarung dialihkan ke overlay.');
+  console.info('[JejakDebate] Debat konfrontasi aktif. Scene tarung dialihkan ke overlay.');
 })();

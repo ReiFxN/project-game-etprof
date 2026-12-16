@@ -89,7 +89,7 @@
   /* ---------------------------------------------------------------- utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function sceneAktif() {
@@ -606,7 +606,7 @@
   document.addEventListener('fullscreenchange', ukurPetunjuk);
 
   // API kecil untuk pengujian otomatis.
-  window.__galagakPeta = {
+  window.__jejakPeta = {
     lokasi: lokasiSekarang,
     siap: function () { return siapGambar; },
     gagal: function () { return gagalMuat; },

@@ -93,7 +93,7 @@
   /* ------------------------------------------------------------ utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function sceneAktif() {
@@ -304,7 +304,7 @@
   function isiDetail() {
     var d = null;
     try {
-      if (window.__galagakQuest && window.__galagakQuest.detail) d = window.__galagakQuest.detail();
+      if (window.__jejakQuest && window.__jejakQuest.detail) d = window.__jejakQuest.detail();
     } catch (e) {
       d = null;
     }
@@ -518,7 +518,7 @@
     // Koin dibaca dari modul Papan Kota (menu/kota-papan.js). Kalau modul itu
     // belum ada, angka tetap 0 dan HUD tidak error.
     if (teksKoin) {
-      var papan = window.__galagakPapan;
+      var papan = window.__jejakPapan;
       var jumlah = 0;
       try {
         jumlah = papan && papan.koin ? papan.koin() : 0;
@@ -534,8 +534,8 @@
     if (teksQuestEl) {
       var quest = TEKS_QUEST;
       try {
-        if (window.__galagakQuest && window.__galagakQuest.teks) {
-          quest = window.__galagakQuest.teks();
+        if (window.__jejakQuest && window.__jejakQuest.teks) {
+          quest = window.__jejakQuest.teks();
         }
       } catch (e) {
         quest = TEKS_QUEST;
@@ -548,8 +548,8 @@
     if (teksHitungEl) {
       var hitung = '';
       try {
-        if (window.__galagakQuest && window.__galagakQuest.hitung) {
-          hitung = window.__galagakQuest.hitung() || '';
+        if (window.__jejakQuest && window.__jejakQuest.hitung) {
+          hitung = window.__jejakQuest.hitung() || '';
         }
       } catch (e) {
         hitung = '';
@@ -655,8 +655,8 @@
     tutupDetail();
   }, true);
 
-  // Untuk pengujian otomatis, mengikuti pola window.__galagakMenu.
-  window.__galagakHUD = {
+  // Untuk pengujian otomatis, mengikuti pola window.__jejakMenu.
+  window.__jejakHUD = {
     tampil: function () { return sedangTampil; },
     scene: namaScene,
     klikLatihan: function () { return teruskKlik('Pilihan_tigha'); },

@@ -52,7 +52,7 @@
   /* ---------------------------------------------------------------- utilitas */
 
   function game() {
-    return window.__galagakGame || null;
+    return window.__jejakGame || null;
   }
 
   function kanvas() {
@@ -125,8 +125,8 @@
   function nilaiSekarangDariGame() {
     var debat = [];
     try {
-      if (window.__galagakQuest && window.__galagakQuest.riwayatDebat) {
-        debat = window.__galagakQuest.riwayatDebat() || [];
+      if (window.__jejakQuest && window.__jejakQuest.riwayatDebat) {
+        debat = window.__jejakQuest.riwayatDebat() || [];
       }
     } catch (e) {
       debat = [];
@@ -134,7 +134,7 @@
 
     var papan = { dibangun: [], total: 0 };
     try {
-      var p = window.__galagakPapan;
+      var p = window.__jejakPapan;
       if (p && p.dibangun && p.daftar) {
         papan.dibangun = p.dibangun() || [];
         papan.total = (p.daftar() || []).length;
@@ -373,7 +373,7 @@
         completedDays: 3
       });
     } catch (e) {
-      console.warn('[GalagakEnding] Gagal mengirim hasil akhir ke server:', e);
+      console.warn('[JejakEnding] Gagal mengirim hasil akhir ke server:', e);
     }
   }
 
@@ -449,14 +449,14 @@
         laporan.buka({
           onKembali: function () {
             try {
-              if (window.__galagakMenu && window.__galagakMenu.keMenu) {
-                window.__galagakMenu.keMenu();
+              if (window.__jejakMenu && window.__jejakMenu.keMenu) {
+                window.__jejakMenu.keMenu();
               }
             } catch (e) { /* noop */ }
           }
         });
       } catch (e) {
-        console.warn('[GalagakEnding] Gagal membuka laporan dampak:', e);
+        console.warn('[JejakEnding] Gagal membuka laporan dampak:', e);
       }
     }, 340);
     return true;
@@ -475,20 +475,20 @@
       try {
         if (g && g.pause) g.pause(false);
       } catch (e) {}
-      var menu = window.__galagakMenu;
+      var menu = window.__jejakMenu;
       var pindah = menu && menu.keMenu;
       if (typeof pindah === 'function') {
         try {
           pindah();
         } catch (e) {
-          console.warn('[GalagakEnding] Gagal kembali ke menu:', e);
+          console.warn('[JejakEnding] Gagal kembali ke menu:', e);
         }
       } else {
         // Cadangan kalau menu belum siap: ganti scene langsung.
         try {
           g.getSceneStack().replace('Main_Menu', false);
         } catch (e) {
-          console.warn('[GalagakEnding] Gagal pindah scene:', e);
+          console.warn('[JejakEnding] Gagal pindah scene:', e);
         }
       }
       window.setTimeout(function () {
@@ -500,7 +500,7 @@
 
   /* ---------------------------------------------------------------- ekspor */
 
-  window.__galagakEnding = {
+  window.__jejakEnding = {
     hitung: hitung,
     nilai: function () { return nilaiSekarang; },
     jenis: function () { return jenisSekarang; },

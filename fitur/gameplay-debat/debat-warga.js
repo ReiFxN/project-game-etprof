@@ -19,7 +19,7 @@
 (function () {
   'use strict';
 
-  window.GALAGAK_DEBAT_WARGA = {
+  window.JEJAK_DEBAT_WARGA = {
     /* -------------------------------------------------------- Pak Agus */
     agus: {
       name: 'Pak Agus',

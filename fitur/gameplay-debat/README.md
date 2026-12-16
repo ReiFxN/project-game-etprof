@@ -12,12 +12,12 @@ Folder ini berisi seluruh kode debat konfrontasi warga JEJAK.
 ## Cara pakai
 
 - `index.html` memuat `debate.css`, `debat-warga.js`, `argumen.js`, lalu `debate.js`.
-- `menu/npc-quest.js` membuka debat warga lewat `window.__galagakDebate.openWarga(id, opsi)`.
+- `menu/npc-quest.js` membuka debat warga lewat `window.__jejakDebate.openWarga(id, opsi)`.
 - Backend memakai `argumen.js` di `backend/src/routes/decisions.js` dan `backend/test/api.test.js`.
 
 ## Uji cepat (console browser)
 
 ```js
-window.__galagakDebate.openWarga('agus', { location: 'Siteba' });
-window.__galagakDebate.state();
+window.__jejakDebate.openWarga('agus', { location: 'Siteba' });
+window.__jejakDebate.state();
 ```
