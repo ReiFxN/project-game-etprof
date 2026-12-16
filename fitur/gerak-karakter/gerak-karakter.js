@@ -1,24 +1,3 @@
-/* ============================================================================
-   gerak-karakter.js — gerak Kevin di scene "Ingame Eksplor".
-
-   Logika fitur yang dulu tertanam sebagai event GDJS generated di code4.js
-   (eventsList1..eventsList7 + blok kecepatan/batas di eventsList461) dipindah
-   dan ditulis ulang di sini supaya gampang dibaca dan diubah. Berkas GDJS
-   generated-nya sendiri sekarang ada di script/engine/code4.js.
-
-   Yang diatur modul ini (dipanggil code4.js lewat gerakKarakter(runtimeScene)):
-   - Tombol jalan: A / panah kiri dan D / panah kanan.
-   - Animasi Walk / Idle dan arah hadap (Flippable).
-   - Kecepatan: variabel scene Speed_Kamu (indeks 13). Di dalam rumah
-     (Location_Now = Rumah_Padang / Rumah_Batusangkar) kecepatannya 300,
-     di kota 600.
-   - Batas kiri/kanan Kevin: Kasih_Angka (indeks 5) dan kasih_angka2 (indeks 6).
-   - Kunci gerak saat dialog/debat: variabel scene ngomong (indeks 8).
-   - Pergeseran panorama kota: objek Front/Black/Pohohon dengan Right_Value
-     (indeks 4) sebagai posisi paling kiri panorama.
-   - Langkah kaki: suara langkah.ogg tiap 0,34 detik selama Kevin berjalan.
-   ========================================================================== */
-
 (function () {
   'use strict';
 
@@ -29,17 +8,13 @@
   var BLACK = 'Black';
   var POHOHON = 'Pohohon';
 
-  // Variabel scene "Ingame Eksplor" (lihat script/engine/data.js).
-  var V_RIGHT_VALUE = 4;   // Right_Value: posisi paling kiri panorama (Front.x)
-  var V_BATAS_KIRI = 5;    // Kasih_Angka
-  var V_BATAS_KANAN = 6;   // kasih_angka2
-  var V_NGOMONG = 8;       // ngomong: true saat dialog/debat terbuka
-  var V_SPEED = 13;        // Speed_Kamu
+  var V_RIGHT_VALUE = 4;   // Right_Value: posisi paling kiri (Front.x)
+  var V_BATAS_KIRI = 5;    
+  var V_BATAS_KANAN = 6;   
+  var V_NGOMONG = 8;       
 
-  // Variabel global game.
   var G_LOCATION_NOW = 9;
 
-  // ID triggerOnce dipertahankan sama dengan event GDJS aslinya supaya
   // perilaku "sekali saat ditekan" tidak berubah.
   var ONCE_PAN_KIRI = 154990788;
   var ONCE_PAN_KANAN = 154996396;
@@ -99,7 +74,6 @@
   }
 
   gdjs.Ingame_32EksplorCode.gerakKarakter = function (runtimeScene) {
-    // 1. Kecepatan: lebih lambat saat berada di dalam rumah.
     var lokasi = runtimeScene.getGame().getVariables()
       .getFromIndex(G_LOCATION_NOW).getAsString();
     svar(runtimeScene, V_SPEED).setNumber(
@@ -125,7 +99,7 @@
       for (var i = 0; i < arr.length; i++) arr[i].setX(x);
     }
 
-    // 2. Batas kiri & langkah ke kiri.
+    // Batas kiri & langkah ke kiri.
     // Saat panorama belum bergeser (Front.x >= 0), Kevin berhenti di x = 100.
     if (adaYang(front, function (f) { return f.getX() >= 0; }) && !ngomong) {
       svar(runtimeScene, V_BATAS_KIRI).setNumber(100);
@@ -145,7 +119,6 @@
       svar(runtimeScene, V_BATAS_KIRI).setNumber(900);
     }
 
-    // Batas kanan: 980 saat panorama masih bisa bergeser, 1700 di ujung peta.
     var rightValue = svar(runtimeScene, V_RIGHT_VALUE).getAsNumber();
     if (adaYang(front, function (f) { return f.getX() > rightValue; }) && !ngomong) {
       svar(runtimeScene, V_BATAS_KANAN).setNumber(980);
