@@ -1,33 +1,3 @@
-/* ============================================================================
-   main-menu.js — menu utama JEJAK sebagai overlay HTML di atas canvas GDevelop.
-
-   Cara kerja:
-   1. Selama scene yang aktif bernama "Main_Menu", overlay ini ditampilkan.
-   2. Scene Main_Menu bawaan GDevelop tetap berjalan di belakang, tapi tidak
-      terlihat karena overlay menutupi seluruh layar.
-   3. Tombol di sini menjalankan aksi yang sama dengan tombol aslinya:
-      Mulai Game -> cutscene pembuka (menu/opening.js) -> scene "Ingame Eksplor"
-                    (progres direset)
-      Lanjutkan  -> muat simpanan lalu scene "Ingame Eksplor"
-                    (hanya tampil kalau pemain pernah menyimpan)
-      Pengaturan -> panel volume + layar penuh
-      Tentang    -> scene "About"
-      Keluar     -> hentikan game, tampilkan layar perpisahan
-
-   Kenapa overlay, bukan menggambar ulang sprite di GDevelop:
-   desainnya dari Figma dan berubah-ubah; dengan HTML/CSS, mengubah menu cukup
-   mengubah satu file, tanpa export ulang proyek 1 GB.
-
-   Catatan penting soal ganti scene:
-   JANGAN memakai gdjs.evtTools.runtimeScene.replaceScene() dari sini. Fungsi
-   itu hanya menitipkan permintaan lewat scene.requestChange(), sedangkan
-   RuntimeScene.renderAndStep() mereset permintaan itu di awal setiap frame.
-   Klik dari DOM terjadi di luar frame, jadi permintaannya selalu terhapus
-   sebelum sempat diproses. SceneStack.replace() memuat scene langsung, tidak
-   bergantung urutan frame.
-
-   Pemilik file ini: Azka.
-   ========================================================================== */
 (function () {
   'use strict';
 
