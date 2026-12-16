@@ -1,27 +1,3 @@
-/* ============================================================================
-   kota-papan.js — Papan Kota: bangun fasilitas lingkungan dengan koin.
-
-   Fitur:
-   - Di kota pertama (Siteba) berdiri sebuah papan. Saat pemain mendekat,
-     muncul petunjuk "TEKAN E". Klik papannya juga bisa.
-   - Papan membuka panel berisi tiga pilihan pembangunan:
-       Papan Larangan · Pembersihan Daur Ulang · Tempat Pembuangan Baru
-     Setiap pilihan punya harga dalam koin.
-   - Koin hanya didapat dengan memenangkan debat konfrontasi
-     (lihat KOIN_MENANG dan pemanggilan tambahKoin() dari debate.js).
-   - Fasilitas yang sudah dibangun tampil sebagai slot berwarna di papan dan
-     tersimpan di localStorage, jadi tidak hilang saat halaman dimuat ulang.
-     "Mulai Game" (permainan baru) mereset koin dan bangunan.
-
-   Catatan teknis:
-   - Papan digambar sebagai overlay HTML di atas kanvas, mengikuti posisi
-     kamera. Kamera kota tidak pernah bergeser, tetapi posisinya tetap dibaca
-     dari runtime supaya papan tidak meleset kalau nanti kamera bergerak.
-   - Saat panel terbuka, game dipause supaya Kevin tidak berjalan sendiri;
-     pause hanya dilepas kalau panel ini yang mempause.
-   - Semua ukuran memakai piksel desain 1920 x 1080 (lihat kota-papan.css).
-   ========================================================================== */
-
 (function () {
   'use strict';
 
