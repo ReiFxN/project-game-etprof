@@ -1,12 +1,11 @@
 /* ==========================================================================
    GALAGAK — DEBAT KONFRONTASI (engine)
-   Menggantikan scene tarung kartu dengan debat gaya Ace Attorney.
+   Menjalankan debat warga pemberi quest (isi lawan ada di menu/debat-warga.js).
 
    Cara kerja:
-   1. Membungkus gdjs.evtTools.runtimeScene.replaceScene / pushScene.
-   2. Saat scene tarung dipanggil, game dipause dan overlay debat dibuka.
-   3. Setelah menang, alur cerita asli dijalankan kembali persis seperti
-      callback sukses pada scene tarung bawaan.
+   1. menu/npc-quest.js memanggil openWarga(id, ...) saat pemain berdebat.
+   2. Game dipause dan overlay debat dibuka.
+   3. Setelah selesai, game dilanjutkan di tempat semula lewat onWin/onFail.
    ========================================================================== */
 (function () {
   'use strict';
@@ -21,11 +20,6 @@
     console.warn('[GalagakDebate] Runtime game belum siap; debat tidak aktif.');
     return;
   }
-
-  var DATA = window.GALAGAK_DEBATE_DATA || {};
-  var BATTLE_SCENES = {
-    'confront scene': true
-  };
 
   var BG_MAP = {
     'Air Tawar 1': 'assets/images/background7.webp',
@@ -143,35 +137,6 @@
     // Tiap ronde tambahan memberi kesempatan mengumpulkan poin, jadi targetnya
     // ikut naik supaya kemenangan tetap berarti (maksimal 88 dari 100).
     return Math.min(88, base + (rounds - 2) * 8);
-  }
-
-  function opponentDataFor(tipe, babak) {
-    var n = Math.round(Number(babak) || 1);
-    if (n < 1 || n > 13) n = 1;
-    return DATA[String(n)] || DATA['1'] || null;
-  }
-
-  // Setiap lawan cerita harus punya lima argumen. `debate-data.js` menulis dua
-  // sampai tiga ronde saja; sisanya ada di menu/debat-tambahan.js. Objek asli
-  // TIDAK diubah (debate-data.js dipakai ulang tiap kali debat dibuka, dan
-  // menempel ronde ke objek bersama akan membuat ronde itu berlipat), jadi
-  // hasilnya salinan baru dengan daftar ronde yang sudah digabung.
-  function lengkapiRonde(data, meta) {
-    if (!data) return data;
-    // Debat warga sudah ditulis lengkap lima ronde di menu/debat-warga.js.
-    if (meta && meta.tipe === 'Warga') return data;
-    var bank = window.GALAGAK_DEBAT_TAMBAHAN;
-    if (!bank) return data;
-    var kunci = String(meta ? meta.babak : 1);
-    var tambahan = bank[kunci];
-    if (!Array.isArray(tambahan) || !tambahan.length) return data;
-    var asli = Array.isArray(data.rounds) ? data.rounds : [];
-    var salinan = {};
-    for (var k in data) {
-      if (Object.prototype.hasOwnProperty.call(data, k)) salinan[k] = data[k];
-    }
-    salinan.rounds = asli.concat(tambahan);
-    return salinan;
   }
 
   /* ----------------------------------------------------------------- audio */
@@ -1025,8 +990,7 @@
 
   /* ------------------------------------------------------------- game flow */
 
-  // Jenis debat untuk backend laporan: warga (quest), simulasi (latihan),
-  // atau real (lawan cerita).
+  // Jenis debat untuk backend laporan: warga (quest) atau tipe lain.
   function jenisDebatLaporan() {
     var tipe = S.meta ? S.meta.tipe : '';
     if (tipe === 'Warga') return 'warga';
@@ -1375,8 +1339,7 @@
       return false;
     }
 
-    var data = (overrides && overrides.data) || opponentDataFor(meta.tipe, meta.babak);
-    if (!(overrides && overrides.data)) data = lengkapiRonde(data, meta);
+    var data = overrides && overrides.data;
     if (!data || !Array.isArray(data.rounds) || !data.rounds.length) {
       S.opening = false;
       S.active = false;
@@ -1409,8 +1372,8 @@
 
     setImage(bgImg, pickBackground(meta.location));
     setImage(galaImg, 'assets/images/Gala0.webp');
-    setImage(opponentImg, data.portrait || 'assets/images/Jeffri Nirdaya2.webp');
-    setImage(introPortrait, data.portrait || 'assets/images/Jeffri Nirdaya2.webp');
+    setImage(opponentImg, data.portrait || 'assets/images/debat-agus.png');
+    setImage(introPortrait, data.portrait || 'assets/images/debat-agus.png');
 
     locationChip.textContent = String(meta.location || 'PADANG').toUpperCase();
     var modeLabel = meta.tipe === 'Warga' ? 'WARGA · ' + String(meta.location || 'BAZAR').toUpperCase() :
@@ -1642,47 +1605,6 @@
     }
   });
 
-  /* -------------------------------------------- intercept original scenes */
-  var runtimeSceneTools = gdjs.evtTools.runtimeScene;
-  var origReplaceScene = runtimeSceneTools.replaceScene;
-  var origPushScene = runtimeSceneTools.pushScene;
-
-  runtimeSceneTools.replaceScene = function (runtimeScene, sceneName, clear) {
-    if (sceneName && BATTLE_SCENES[sceneName]) {
-      try {
-        if (openDebate(sceneName)) return;
-      } catch (e) {
-        console.error('[GalagakDebate] Gagal membuka debat:', e);
-        try {
-          game.pause(false);
-        } catch (err) {
-          /* noop */
-        }
-        S.active = false;
-        S.opening = false;
-      }
-    }
-    return origReplaceScene.apply(runtimeSceneTools, arguments);
-  };
-
-  runtimeSceneTools.pushScene = function (runtimeScene, sceneName) {
-    if (sceneName && BATTLE_SCENES[sceneName]) {
-      try {
-        if (openDebate(sceneName)) return;
-      } catch (e) {
-        console.error('[GalagakDebate] Gagal membuka debat:', e);
-        try {
-          game.pause(false);
-        } catch (err) {
-          /* noop */
-        }
-        S.active = false;
-        S.opening = false;
-      }
-    }
-    return origPushScene.apply(runtimeSceneTools, arguments);
-  };
-
   /* ------------------------------------------------------------- test hooks */
   window.__galagakDebate = {
     openForTest: function (opts) {
@@ -1723,7 +1645,7 @@
         patience: S.patience,
         threshold: S.threshold,
         round: S.round,
-        // Jumlah argumen lawan ini (5 untuk semua lawan cerita dan warga).
+        // Jumlah argumen lawan ini (5 untuk setiap warga).
         ronde: jumlahRonde(),
         benar: S.benar,
         jawab: S.jawab,

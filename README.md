@@ -930,22 +930,20 @@ dalam meyakinkan para Kanti"* dan seluruh obrolan `F` lama (`Prezz_F`,
 
 ## Debat Konfrontasi
 
-Semua transisi ke `confront scene`, `confront_Campaign`, dan `Tutorial_confront`
-dicegat oleh `debate.js`, lalu dimainkan sebagai debat interaktif. Scene tarung
-aslinya (`confront scene`) dan `Cutscene_Sukses` sudah dihapus pada Tahap 6; berkas
-`code0.js` dan `code10.js` dipindahkan ke `_sampah-repo-game/stage6/`.
+Debat konfrontasi yang aktif di gameplay saat ini adalah **debat warga pemberi
+quest** (Pak Agus, Bang Remi, Rian, Tatang, Mamak Mamak, Ilham). Isi lawan ada di
+`menu/debat-warga.js` dan dijalankan oleh `script/game/debate.js` lewat
+`openWarga(id, ...)` dari `menu/npc-quest.js`. Scene tarung asli (`confront scene`)
+dan `Cutscene_Sukses` sudah dihapus pada Tahap 6; berkas `code0.js` dan `code10.js`
+dipindahkan ke `_sampah-repo-game/stage6/`.
 
 - Lawan tampil full-frame bersama Kevin, memakai portrait dan background asli game.
 - Dua meter: **KEPERCAYAAN** dan **KEPEDULIAN** (target per lawan). Jawaban kuat
   menaikkan keduanya; jawaban lemah menurunkan kesabaran.
 - Setiap ronde menampilkan pernyataan lawan, tiga pilihan jawaban, dan tombol
   **TEKAN** (`P`) untuk membuka petunjuk. Petunjuk memakai satu kesempatan tekanan.
-- **Setiap lawan punya lima ronde.** `debate-data.js` hanya menulis 2–3 ronde per
-  lawan cerita; `menu/debat-tambahan.js` menyediakan ronde tambahan (14 kunci:
-  `tutorial` dan `'1'`…`'13'`) yang digabungkan `lengkapiRonde()` saat debat
-  dibuka. Objek aslinya **tidak** diubah — hasilnya salinan baru, jadi ronde tidak
-  berlipat ketika debat yang sama dibuka dua kali. Debat `Warga` tidak butuh
-  tambahan karena `menu/debat-warga.js` sudah menulis lima ronde penuh.
+- **Setiap warga punya lima ronde.** Semua ronde, pilihan, dan target ditulis
+  lengkap di `menu/debat-warga.js`.
 - **Menang butuh meter *dan* jawaban tepat.** Selain `KEPERCAYAAN`/`KEPEDULIAN`
   mencapai target, jumlah jawaban tepat minimal `ceil(ronde / 2)` — 3 dari 5 untuk
   debat lima ronde. Target meter lima ronde dinaikkan bertahap
@@ -960,11 +958,8 @@ aslinya (`confront scene`) dan `Cutscene_Sukses` sudah dihapus pada Tahap 6; ber
   Kevin tidak berubah. Alur lama yang memanggil `Cutscene_Sukses` → `Phase` →
   `Ganti Hari` (hari berganti jadi siang/malam dan pemain dilempar kembali ke kamar)
   sudah dihapus dari `applySuccessProgress()`.
-  - `Tutorial` → kembali ke `tutotrial`, memicu dialog `HSetuju` (Hussain).
-  - `Real` → `Saiyo_ID[Babak-1] = true`, `Kanti_Join + 1`, lalu kembali berjalan.
-  - `Simulasi` → kembali berjalan (dulu `Phase`, atau `Ganti Hari` bila `Phase = 4`).
-  - `Campaign` → `Main_Menu`.
-  - `Warga` → debat tambahan dari dialog warga quest (`menu/debat-warga.js`).
+  - `Warga` (satu-satunya tipe yang punya data lawan saat ini) → debat dari
+    dialog warga quest (`menu/debat-warga.js`).
     Lawan dan isinya diambil dari `window.GALAGAK_DEBAT_WARGA` lewat
     `openWarga(id, {location, onWin, onFail})`; enam warga (tahap 1: agus,
     remi, rian; tahap 2: tatang, mamak, ilham). Menang memberi 20 koin lalu
@@ -972,16 +967,14 @@ aslinya (`confront scene`) dan `Cutscene_Sukses` sudah dihapus pada Tahap 6; ber
     memanggil `onFail`, dan tombolnya `LANJUT BERJALAN` (tanpa `COBA LAGI`).
     Keduanya mencatat `1/3`…`3/3`, tanpa menyentuh `Babak`, `Saiyo`, hari, atau
     lokasi. Label mode menampilkan `WARGA · <LOKASI>`.
-- Target dan pilihan tiap lawan ada di `debate-data.js` (Tutorial + 13 lawan,
-  dipetakan dari variabel `Babak`). Urutan `Babak` mengikuti `code0.js`/`code4.js`:
-  1 Jeffri, 2 Galih, 3 Rino, 4 Arum, 5 Sifa, 6 Hussain, 7 Avan, 8 Adelia, 9 Zia,
-  10 Ignatius Bara, 11 Asmawi, 12 Kavi, 13 Disti. Tampilan dan animasi ada di
-  `debate.css`.
+- Target, pilihan, dan dialog tiap warga ada di `menu/debat-warga.js`. Tampilan
+  dan animasi ada di `style/debate.css`.
 - Kontrol: `Space`/`Enter` lanjut, `1`–`3` pilih jawaban, panah fokus pilihan,
   `P` tekan, `Esc` diabaikan agar tidak keluar tanpa sengaja. Mouse/touch juga aktif.
-- Untuk pengujian, tersedia `window.__galagakDebate.openForTest({tipe, babak, location})`,
-  `window.__galagakDebate.openWarga(id, opts)`, dan `window.__galagakDebate.state()`.
-  `state()` kini juga memuat `ronde` (jumlah argumen lawan) dan `benar`/`jawab`.
+- Untuk pengujian, tersedia `window.__galagakDebate.openWarga(id, opts)` (isi
+  lawan diambil dari `menu/debat-warga.js`), `openForTest({data, tipe, location})`
+  bila ingin memberi data lawan sendiri, dan `window.__galagakDebate.state()`.
+  `state()` memuat `ronde` (jumlah argumen lawan) serta `benar`/`jawab`.
 
 ---
 
@@ -1121,8 +1114,7 @@ index.html              # bootstrap GDJS: new gdjs.RuntimeGame(...)
 script/engine/data.js   # project data (scene, objek, resource) — sumber kebenaran
 script/engine/code4,8,9,11,13,15,26.js # logika event scene yang tersisa (UTF-8; code11.js disesuaikan untuk START)
 script/engine/          # runtime GDJS (gd.js, runtimegame.js, scenestack.js, ...) + ekstensi event
-script/game/debate-data.js # skenario, pilihan, target tiap lawan
-script/game/debate.js   # mesin debat + penjegatan scene tarung
+script/game/debate.js   # mesin debat warga
 style/debate.css        # tampilan overlay debat konfrontasi
 assets/images/          # gambar game (latar, karakter, NPC, potret, ikon lama)
 assets/audio/           # efek suara + musik bawaan game
@@ -1140,7 +1132,6 @@ menu/npc-quest.css      # tampilan pil "F Bicara" + toast quest
 menu/npc-quest.js       # warga pemberi quest di Siteba + keadaannya
 menu/dialog-bawaan.js   # penggerak dialog bawaan game (letterbox, potret, ketikan)
 menu/debat-warga.js     # isi debat tiap warga quest (tipe Warga)
-menu/debat-tambahan.js  # ronde tambahan lawan cerita supaya tiap debat 5 ronde
 menu/ending.css         # tampilan layar ending hari 3 (baik / buruk)
 menu/ending.js          # logika nilai debat + papan dan layar ending
 menu/opening.css        # tampilan cutscene pembuka (teks, gambar + letterbox, dialog)
@@ -1388,12 +1379,10 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
 - `Kevin` bisa bergerak kiri/kanan (tombol panah atau A/D) di `Ingame Eksplor`.
 - Alur `START → Ingame Eksplor` diverifikasi lewat klik pada bendera START; scene
   `Ingame Eksplor` termuat dan Kevin muncul di posisi awal.
-- Debat konfrontasi diuji untuk Tutorial, Real, Simulasi (termasuk `Phase = 4`),
-  dan Campaign; menang/kalah serta `COBA LAGI` berjalan. Setelah `Real` atau
-  `Simulasi` selesai, pemain **tetap di `Ingame Eksplor`**, `Day`/`Phase` tidak
-  berubah, dan posisi `Kevin`/panorama persis seperti sebelum debat.
-- Tutorial menang mengembalikan `tutotrial`, mereset `_1stTalked_ID`, dan memulai
-  dialog `HSetuju` tanpa memanggil `popScene`.
+- Debat konfrontasi warga diuji: menang/kalah, `COBA LAGI`/`LANJUT BERJALAN`,
+  koin, dan callback `onWin`/`onFail` berjalan. Setelah debat selesai, pemain
+  **tetap di `Ingame Eksplor`**, `Day`/`Phase` tidak berubah, dan posisi
+  `Kevin`/panorama persis seperti sebelum debat.
 - Kontrol keyboard debat diuji: `Space`, `Enter`, `1`–`3`, panah, dan `P`.
 - Build sumber diuji dengan aset `.png` (fallback otomatis) pada 1200×900; overlay
   tetap 16:9, terpusat, dan letterbox aktif.
@@ -1481,9 +1470,8 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
   `lu_kata_lucu_begitu` sudah dihapus, `promptTerkunci()` = 0), Mulai Game mengulang
   quest dari awal (tahap 1, daftar gagal kosong), serta tidak ada scene `pause` yang
   terbuka setelah `Esc` ditelan lalu pindah peta. Konsol bersih.
-- Lima ronde tiap lawan diuji (`uji-ronde`): keenam warga, 13 lawan cerita, dan
-  tutorial semuanya terbuka dengan `ronde: 5`; target meter warga 69 dan lawan
-  cerita 79–88 (tetap ≤ 88).
+- Lima ronde tiap warga diuji (`uji-ronde`): keenam warga terbuka dengan
+  `ronde: 5` dan target meter 69.
 - Ending hari 3 diuji (`uji-ending`): dengan riwayat debat 6×5/5 dan papan 3/3,
   Siteba tidak lagi berisi Pak Rusdi (`posisiNpc()` null, `jumlahTokoh` 0), Bazar
   berisi satu NPC di x 2600, dialog terima kasih lima baris menyebut festival dan

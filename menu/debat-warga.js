@@ -1,9 +1,8 @@
 /* ============================================================================
    debat-warga.js — isi debat untuk warga pemberi quest.
 
-   Debat konfrontasi bawaan (debate-data.js) berisi lawan-lawan cerita
-   (babak 1-13). Warga quest tidak punya babak cerita, jadi isi debat mereka
-   ditulis terpisah di sini dan diserahkan ke debate.js lewat opsi `data`.
+   Warga quest tidak punya babak cerita, jadi isi debat mereka ditulis di sini
+   dan diserahkan ke debate.js lewat opsi `data`.
    Tipenya "Warga": tidak menambah hitungan babak cerita dan tidak menggeser
    hari, dan koinnya dihitung dari jumlah jawaban tepat (bukan selalu penuh).
 
