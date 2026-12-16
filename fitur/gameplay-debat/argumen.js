@@ -1,20 +1,3 @@
-/* ============================================================================
-   argumen.js - klasifikasi jenis argumen debat JEJAK.
-
-   Dipakai dua sisi:
-   - browser (window.__jejakArgumen) saat pemain memilih jawaban di debate.js;
-   - backend (require dari Node) untuk validasi/fallback bila klien tidak
-     mengirim argumentType.
-
-   Jenis argumen mengikuti empat gaya yang diminta laporan dampak:
-     evidence      - bukti, angka, catatan, fakta, hitungan biaya
-     consequence   - akibat/onsekuensi dari suatu pilihan
-     empathy       - mengakui perasaan, beban, atau posisi lawan bicara
-     listen        - mendengar, mengulang, mengakui pendapat lawan lebih dulu
-
-   Klasifikasi ini murni dari teks argumen yang dipilih pemain (bukan data
-   tetap per pilihan), sehingga tidak mengubah dialog maupun mekanika debat.
-   ========================================================================== */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
