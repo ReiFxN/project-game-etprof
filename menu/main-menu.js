@@ -520,7 +520,7 @@
   function putarKlik() {
     if (!audioKlik) {
       try {
-        audioKlik = new window.Audio('klick-84928_XZxZHDkK.mp3');
+        audioKlik = new window.Audio('assets/audio/klick-84928_XZxZHDkK.mp3');
         audioKlik.preload = 'auto';
         audioKlik.setAttribute('data-suara', 'klik-menu');
         audioKlik.style.display = 'none';

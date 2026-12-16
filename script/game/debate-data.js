@@ -15,7 +15,7 @@
       name: 'Jeffri Nirdaya',
       type: 'Konservator',
       job: 'Pekerja Unit Distribusi Energi',
-      portrait: 'Jeffri Nirdaya2.webp',
+      portrait: 'assets/images/Jeffri Nirdaya2.webp',
       quote: 'Mau hemat atau tidak, orang tetap minta AC dan tetap buang sampah.',
       threshold: 70,
       opening: [
@@ -190,7 +190,7 @@
       name: 'Galih Arsaka',
       type: 'Cendekia',
       job: 'Pemilik Usaha Fotokopi',
-      portrait: 'Kanti-02.webp',
+      portrait: 'assets/images/Kanti-02.webp',
       quote: 'Kertas, tinta, listrik, semua biaya. Sampah kertas itu sisa usaha, bukan masalah besar.',
       threshold: 55,
       opening: [
@@ -314,7 +314,7 @@
       name: 'Rino Elnino',
       type: 'Naturalis',
       job: 'Mahasiswa Seni',
-      portrait: 'Rino Elnino2.webp',
+      portrait: 'assets/images/Rino Elnino2.webp',
       quote: 'Gue artis. Sampah? Itu bukan medium gue.',
       threshold: 55,
       opening: [
@@ -438,7 +438,7 @@
       name: 'Arum Fati',
       type: 'Konservator',
       job: 'Pemilik Rumah Makan',
-      portrait: 'Arum Fati2.webp',
+      portrait: 'assets/images/Arum Fati2.webp',
       quote: 'Bahan mahal, pembeli sering nyisa. Saya sudah capek lihat sampah makanan.',
       threshold: 55,
       opening: [
@@ -562,7 +562,7 @@
       name: 'Sifa Irawati',
       type: 'Humanis',
       job: 'Tenaga Medis',
-      portrait: 'Sifa Irawati2.webp',
+      portrait: 'assets/images/Sifa Irawati2.webp',
       quote: 'Pasien demam dan diare meningkat. Saya sibuk. Sampah bukan prioritas saya.',
       threshold: 55,
       opening: [
@@ -686,7 +686,7 @@
       name: 'Hussain Alkar',
       type: 'Cendekia',
       job: 'Dosen',
-      portrait: 'Hussain Alkar2.webp',
+      portrait: 'assets/images/Hussain Alkar2.webp',
       quote: 'Isu iklim harus disampaikan cepat dan tepat. Sampah ini hanya bagian kecil.',
       threshold: 55,
       opening: [
@@ -810,7 +810,7 @@
       name: 'Avan Chaniago',
       type: 'Naturalis',
       job: 'Sopir Travel',
-      portrait: 'Avan Chaniago2.webp',
+      portrait: 'assets/images/Avan Chaniago2.webp',
       quote: 'Saya butuh jalan terus untuk cari nafkah. Mau hemat bagaimana?',
       threshold: 55,
       opening: [
@@ -934,7 +934,7 @@
       name: 'Adelia',
       type: 'Cendekia',
       job: 'Peneliti',
-      portrait: 'Adelia4.webp',
+      portrait: 'assets/images/Adelia4.webp',
       quote: 'Sampah elektronik? Bisa jadi bahan eksperimen.',
       threshold: 55,
       opening: [
@@ -1058,7 +1058,7 @@
       name: 'Zia Sinaga',
       type: 'Humanis',
       job: 'Penggalang Pramuka',
-      portrait: 'Zia Sinaga2.webp',
+      portrait: 'assets/images/Zia Sinaga2.webp',
       quote: 'Pramuka itu peduli lingkungan. Tapi orang lain tetap buang sampah.',
       threshold: 55,
       opening: [
@@ -1182,7 +1182,7 @@
       name: 'Ignatius Bara',
       type: 'Humanis',
       job: 'Petugas Pemadam Kebakaran',
-      portrait: 'Ignatius Bara3.webp',
+      portrait: 'assets/images/Ignatius Bara3.webp',
       quote: 'Kebakaran sering terjadi. Kadang karena puntung, kadang karena sampah dibakar.',
       threshold: 55,
       opening: [
@@ -1306,7 +1306,7 @@
       name: 'Asmawi Kosman',
       type: 'Konservator',
       job: 'Pemilik Kos',
-      portrait: 'Asmawi Kosman2.webp',
+      portrait: 'assets/images/Asmawi Kosman2.webp',
       quote: 'Air mati tiga hari. Penghuni komplain. Saya sibuk, sampah juga menumpuk.',
       threshold: 55,
       opening: [
@@ -1430,7 +1430,7 @@
       name: 'Kavi Kawaris',
       type: 'Naturalis',
       job: 'Barista dan Pemilik Cafe',
-      portrait: 'Kavi Kawaris2.webp',
+      portrait: 'assets/images/Kavi Kawaris2.webp',
       quote: 'Ampas kopi dan cup sekali pakai menumpuk. Tapi saya tidak mau mengganggu pengalaman pelanggan.',
       threshold: 55,
       opening: [
@@ -1554,7 +1554,7 @@
       name: 'Disti Fadri',
       type: 'Cendekia',
       job: 'Jurnalis',
-      portrait: 'Disti Fadri2.webp',
+      portrait: 'assets/images/Disti Fadri2.webp',
       quote: 'Media mengendalikan persepsi. Isu sampah mudah dipelintir.',
       threshold: 55,
       opening: [

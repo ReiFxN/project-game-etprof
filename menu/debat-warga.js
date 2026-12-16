@@ -26,7 +26,7 @@
       name: 'Pak Agus',
       type: 'Naturalis',
       job: 'Warga Sekitar',
-      portrait: 'debat-agus.png',
+      portrait: 'assets/images/debat-agus.png',
       quote: 'Sungai ini sudah kotor sejak lama. Petugas sudah membersihkannya berkali-kali, tapi sampah selalu kembali. Jadi untuk apa kita repot?',
       threshold: 45,
       // Menyambung dialog Pak Agus: ia baru saja menantang Kevin membuktikan
@@ -302,7 +302,7 @@
       name: 'Bang Remi',
       type: 'Naturalis',
       job: 'Petugas Kebersihan',
-      portrait: 'debat-remi.png',
+      portrait: 'assets/images/debat-remi.png',
       quote: 'Sepuluh tahun aku menyapu tepi sungai ini. Setiap pagi bersih, sore sudah kotor lagi. Jadi untuk apa repot?',
       threshold: 45,
       // Menyambung dialog Bang Remi: ia baru saja menantang Kevin membuktikan
@@ -584,7 +584,7 @@
       name: 'Rian',
       type: 'Konservator',
       job: 'Pedagang',
-      portrait: 'debat-rian.png',
+      portrait: 'assets/images/debat-rian.png',
       quote: 'Saya sudah bayar iuran kebersihan tiap bulan. Kalau masih ada sampah, itu urusan petugas, bukan saya.',
       threshold: 45,
       // Menyambung dialog Rian: ia baru saja menantang Kevin menjelaskan apa lagi
@@ -871,7 +871,7 @@
       name: 'Tatang',
       type: 'Cendekia',
       job: 'Pemuda Karang Taruna',
-      portrait: 'debat-tatang.png',
+      portrait: 'assets/images/debat-tatang.png',
       quote: 'Tiap sore kami mengangkut sampah bazar. Kalau warga memisah dari lapaknya sendiri, kerja kami jauh lebih ringan.',
       threshold: 45,
       // Menyambung dialog Tatang: ia baru saja menantang Kevin menjelaskan apa
@@ -1161,7 +1161,7 @@
       name: 'Mamak Mamak',
       type: 'Humanis',
       job: 'Warga',
-      portrait: 'debat-mamak.png',
+      portrait: 'assets/images/debat-mamak.png',
       quote: 'Sejak pakai daun, pembeli bilang kue Mamak kurang rapi. Tapi plastiknya bikin sungai makin bau.',
       threshold: 45,
       // Menyambung dialog Mamak Mamak: ia baru saja menantang Kevin memilih
@@ -1450,7 +1450,7 @@
       name: 'Ilham',
       type: 'Konservator',
       job: 'Panitia Festival',
-      portrait: 'debat-ilham.png',
+      portrait: 'assets/images/debat-ilham.png',
       quote: 'Gelas kembalian lebih baik untuk sungai, tapi panitia lain bilang pengunjung tidak mau menunggu.',
       threshold: 45,
       // Menyambung dialog Ilham: ia baru saja menantang Kevin menunjukkan cara

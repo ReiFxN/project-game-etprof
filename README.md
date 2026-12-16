@@ -1118,11 +1118,16 @@ baru), dan `menu/ending.js` (hasil akhir + pembukaan laporan).
 
 ```
 index.html              # bootstrap GDJS: new gdjs.RuntimeGame(...)
-data.js                 # project data (scene, objek, resource) — sumber kebenaran
-code4,8,9,11,13,15,26.js # logika event scene yang tersisa (UTF-8; code11.js disesuaikan untuk START)
-debate.css              # tampilan overlay debat konfrontasi
-debate-data.js          # skenario, pilihan, target tiap lawan
-debate.js               # mesin debat + penjegatan scene tarung
+script/engine/data.js   # project data (scene, objek, resource) — sumber kebenaran
+script/engine/code4,8,9,11,13,15,26.js # logika event scene yang tersisa (UTF-8; code11.js disesuaikan untuk START)
+script/engine/          # runtime GDJS (gd.js, runtimegame.js, scenestack.js, ...) + ekstensi event
+script/game/debate-data.js # skenario, pilihan, target tiap lawan
+script/game/debate.js   # mesin debat + penjegatan scene tarung
+style/debate.css        # tampilan overlay debat konfrontasi
+assets/images/          # gambar game (latar, karakter, NPC, potret, ikon lama)
+assets/audio/           # efek suara + musik bawaan game
+assets/fonts/           # font kustom game
+assets/data/            # data dialogue-tree (Bara.json, Ending.json, Sifa.json)
 menu/main-menu.css      # tampilan overlay menu utama (desain JEJAK)
 menu/main-menu.js       # logika overlay menu + pindah scene
 menu/game-hud.css       # tampilan HUD gameplay di kota (desain JEJAK)
@@ -1156,9 +1161,8 @@ menu/assets/kota/       # panorama latar kota (Figma 18:2 dan 30:2) + bahan ment
 menu/assets/opening/    # 3 ilustrasi cutscene pembuka (tanpa teks permanen)
 menu/assets/about/      # 6 SVG orisinal halaman Tentang Game (ilustrasi, ikon, lencana, cap)
 menu/assets/audio/      # 4 lagu latar JEJAK (musik-menu, musik-kota, musik-debat, musik-akhir)
-gd.js, runtimegame.js, scenestack.js, ...
-libs/, pixi-renderers/, Extensions/, events-tools/, splash/
-*.webp, *.m4a, *.mp3, *.wav, *.ogg, *.otf
+libs/, pixi-renderers/, Extensions/, events-tools/, splash/, object-capabilities/,
+howler-sound-manager/, fontfaceobserver-font-manager/
 manifest.webmanifest
 ```
 

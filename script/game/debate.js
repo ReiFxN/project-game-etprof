@@ -28,27 +28,27 @@
   };
 
   var BG_MAP = {
-    'Air Tawar 1': 'background7.webp',
-    'Air Tawar 2': 'background6.webp',
-    'Air Tawar 3': 'background6.webp',
-    'Air Tawar': 'background6.webp',
-    'Siteba': 'background8.webp',
+    'Air Tawar 1': 'assets/images/background7.webp',
+    'Air Tawar 2': 'assets/images/background6.webp',
+    'Air Tawar 3': 'assets/images/background6.webp',
+    'Air Tawar': 'assets/images/background6.webp',
+    'Siteba': 'assets/images/background8.webp',
     // Peta kedua (Bazar) memakai latar kota yang sama seperti Siteba; tanpa
     // baris ini pun `pickBackground` jatuh ke background8.webp, tetapi
     // ditulis eksplisit supaya jelas bahwa debat di Bazar tetap punya latar.
-    'Bazar': 'background8.webp',
-    'Pondok': 'background9.webp',
-    'Katib': 'background10.webp',
-    'Pasar Raya': 'background11.webp',
-    'Taplau 1': 'background12.webp',
-    'Taplau 2': 'background12.webp',
-    'Taplau': 'background12.webp',
-    'Rambatan': 'background13.webp',
-    'Baringin': 'background14.webp',
-    'Pagaruyung': 'background15.webp',
-    'Pariangan': 'background16.webp',
-    'Lima Kaum': 'background17.webp',
-    'Padang Ganting': 'background19.webp'
+    'Bazar': 'assets/images/background8.webp',
+    'Pondok': 'assets/images/background9.webp',
+    'Katib': 'assets/images/background10.webp',
+    'Pasar Raya': 'assets/images/background11.webp',
+    'Taplau 1': 'assets/images/background12.webp',
+    'Taplau 2': 'assets/images/background12.webp',
+    'Taplau': 'assets/images/background12.webp',
+    'Rambatan': 'assets/images/background13.webp',
+    'Baringin': 'assets/images/background14.webp',
+    'Pagaruyung': 'assets/images/background15.webp',
+    'Pariangan': 'assets/images/background16.webp',
+    'Lima Kaum': 'assets/images/background17.webp',
+    'Padang Ganting': 'assets/images/background19.webp'
   };
 
   var TYPE_COUNTER = {
@@ -120,7 +120,7 @@
     for (var i = 0; i < keys.length; i++) {
       if (raw && raw.indexOf(keys[i]) === 0) return BG_MAP[keys[i]];
     }
-    return 'background8.webp';
+    return 'assets/images/background8.webp';
   }
 
   function jumlahRonde() {
@@ -1408,9 +1408,9 @@
     releaseGameInput();
 
     setImage(bgImg, pickBackground(meta.location));
-    setImage(galaImg, 'Gala0.webp');
-    setImage(opponentImg, data.portrait || 'Jeffri Nirdaya2.webp');
-    setImage(introPortrait, data.portrait || 'Jeffri Nirdaya2.webp');
+    setImage(galaImg, 'assets/images/Gala0.webp');
+    setImage(opponentImg, data.portrait || 'assets/images/Jeffri Nirdaya2.webp');
+    setImage(introPortrait, data.portrait || 'assets/images/Jeffri Nirdaya2.webp');
 
     locationChip.textContent = String(meta.location || 'PADANG').toUpperCase();
     var modeLabel = meta.tipe === 'Warga' ? 'WARGA · ' + String(meta.location || 'BAZAR').toUpperCase() :

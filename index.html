@@ -35,38 +35,38 @@
 /* Pengganti logger.js (berkas logger.js dihapus user): definisi minimal gdjs.Logger agar engine tetap jalan. */
 var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:console.error};class g{constructor(){this.discardedConsoleGroups=new Set}discardGroup(r){this.discardedConsoleGroups.add(r)}enableGroup(r){this.discardedConsoleGroups.delete(r)}log(r,n,u="info",d=!0){if(this.discardedConsoleGroups.has(r))return;(i[u]||i.info)(`[${r}] ${n}`)}}const s=new g;let e=s;function o(t){return t.reduce((r,n)=>r+n.toString(),"")}class a{constructor(r){this.enabled=!0;this.group=r}log(...r){!this.enabled||e.log(this.group,o(r),"info")}info(...r){!this.enabled||e.log(this.group,o(r),"info")}warn(...r){!this.enabled||e.log(this.group,o(r),"warning")}error(...r){!this.enabled||e.log(this.group,o(r),"error")}enable(r){return this.enabled=r,this}static getDefaultConsoleLoggerOutput(){return s}static getLoggerOutput(){return e}static setLoggerOutput(r){e=r}}l.Logger=a})(gdjs||(gdjs={}));
 </script>
-	<script src="gd.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gd.js" crossorigin="anonymous"></script>
 	<script src="libs/rbush.js" crossorigin="anonymous"></script>
-	<script src="AsyncTasksManager.js" crossorigin="anonymous"></script>
-	<script src="inputmanager.js" crossorigin="anonymous"></script>
-	<script src="jsonmanager.js" crossorigin="anonymous"></script>
-	<script src="Model3DManager.js" crossorigin="anonymous"></script>
-	<script src="ResourceLoader.js" crossorigin="anonymous"></script>
-	<script src="ResourceCache.js" crossorigin="anonymous"></script>
-	<script src="timemanager.js" crossorigin="anonymous"></script>
-	<script src="polygon.js" crossorigin="anonymous"></script>
-	<script src="runtimeobject.js" crossorigin="anonymous"></script>
-	<script src="profiler.js" crossorigin="anonymous"></script>
-	<script src="RuntimeInstanceContainer.js" crossorigin="anonymous"></script>
-	<script src="runtimescene.js" crossorigin="anonymous"></script>
-	<script src="scenestack.js" crossorigin="anonymous"></script>
-	<script src="force.js" crossorigin="anonymous"></script>
-	<script src="RuntimeLayer.js" crossorigin="anonymous"></script>
-	<script src="layer.js" crossorigin="anonymous"></script>
-	<script src="RuntimeCustomObjectLayer.js" crossorigin="anonymous"></script>
-	<script src="timer.js" crossorigin="anonymous"></script>
-	<script src="runtimewatermark.js" crossorigin="anonymous"></script>
-	<script src="runtimegame.js" crossorigin="anonymous"></script>
-	<script src="variable.js" crossorigin="anonymous"></script>
-	<script src="variablescontainer.js" crossorigin="anonymous"></script>
-	<script src="oncetriggers.js" crossorigin="anonymous"></script>
-	<script src="runtimebehavior.js" crossorigin="anonymous"></script>
-	<script src="SpriteAnimator.js" crossorigin="anonymous"></script>
-	<script src="spriteruntimeobject.js" crossorigin="anonymous"></script>
-		<script src="CustomRuntimeObjectInstanceContainer.js" crossorigin="anonymous"></script>
-	<script src="CustomRuntimeObject.js" crossorigin="anonymous"></script>
-	<script src="CustomRuntimeObject2D.js" crossorigin="anonymous"></script>
-	<script src="indexeddb.js" crossorigin="anonymous"></script>
+	<script src="script/engine/AsyncTasksManager.js" crossorigin="anonymous"></script>
+	<script src="script/engine/inputmanager.js" crossorigin="anonymous"></script>
+	<script src="script/engine/jsonmanager.js" crossorigin="anonymous"></script>
+	<script src="script/engine/Model3DManager.js" crossorigin="anonymous"></script>
+	<script src="script/engine/ResourceLoader.js" crossorigin="anonymous"></script>
+	<script src="script/engine/ResourceCache.js" crossorigin="anonymous"></script>
+	<script src="script/engine/timemanager.js" crossorigin="anonymous"></script>
+	<script src="script/engine/polygon.js" crossorigin="anonymous"></script>
+	<script src="script/engine/runtimeobject.js" crossorigin="anonymous"></script>
+	<script src="script/engine/profiler.js" crossorigin="anonymous"></script>
+	<script src="script/engine/RuntimeInstanceContainer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/runtimescene.js" crossorigin="anonymous"></script>
+	<script src="script/engine/scenestack.js" crossorigin="anonymous"></script>
+	<script src="script/engine/force.js" crossorigin="anonymous"></script>
+	<script src="script/engine/RuntimeLayer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/layer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/RuntimeCustomObjectLayer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/timer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/runtimewatermark.js" crossorigin="anonymous"></script>
+	<script src="script/engine/runtimegame.js" crossorigin="anonymous"></script>
+	<script src="script/engine/variable.js" crossorigin="anonymous"></script>
+	<script src="script/engine/variablescontainer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/oncetriggers.js" crossorigin="anonymous"></script>
+	<script src="script/engine/runtimebehavior.js" crossorigin="anonymous"></script>
+	<script src="script/engine/SpriteAnimator.js" crossorigin="anonymous"></script>
+	<script src="script/engine/spriteruntimeobject.js" crossorigin="anonymous"></script>
+		<script src="script/engine/CustomRuntimeObjectInstanceContainer.js" crossorigin="anonymous"></script>
+	<script src="script/engine/CustomRuntimeObject.js" crossorigin="anonymous"></script>
+	<script src="script/engine/CustomRuntimeObject2D.js" crossorigin="anonymous"></script>
+	<script src="script/engine/indexeddb.js" crossorigin="anonymous"></script>
 	<script src="events-tools/commontools.js" crossorigin="anonymous"></script>
 	<script src="events-tools/variabletools.js" crossorigin="anonymous"></script>
 	<script src="events-tools/runtimescenetools.js" crossorigin="anonymous"></script>
@@ -95,51 +95,51 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 	<script src="howler-sound-manager/howler-sound-manager.js" crossorigin="anonymous"></script>
 	<script src="fontfaceobserver-font-manager/fontfaceobserver.js" crossorigin="anonymous"></script>
 	<script src="fontfaceobserver-font-manager/fontfaceobserver-font-manager.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__buttonstates__buttonanimationname.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__buttonstates__buttonfsm.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__buttonstates__buttonscaletween.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__camerashake-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__create-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__delete-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__deleteall-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__frequency-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__isshaking-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__lacunarity-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__noise2d-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__noise3d-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__noise4d-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__octaves-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__onfirstsceneloaded-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__onsceneloaded-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__onscenepostevents-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__onscenepreevents-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__persistence-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__seed-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setdefaultrotationamplitude-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setdefaultshakingfrequency-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setdefaulttranslationamplitude-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setdefaultzoomamplitude-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setfrequency-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setlacunarity-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setlayerrotationamplitude-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setlayershakable-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setlayershakingfrequency-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setlayertranslationamplitude-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setlayerzoomamplitude-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setloopperiodx-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setloopperiody-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setoctaves-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setpersistence-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__setseed-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__shakecamera-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__startshaking-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__camerashake__stopshaking-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__choose__randomnumber-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__choose__randomstring-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__flash__flashcolor.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__flash__flasheffect.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__shakeobject__shakeobject_positionangle.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__shakeobject__shakeobject_positionanglescale.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__buttonstates__buttonanimationname.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__buttonstates__buttonfsm.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__buttonstates__buttonscaletween.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__camerashake-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__create-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__delete-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__deleteall-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__frequency-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__isshaking-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__lacunarity-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__noise2d-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__noise3d-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__noise4d-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__octaves-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__onfirstsceneloaded-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__onsceneloaded-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__onscenepostevents-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__onscenepreevents-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__persistence-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__seed-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setdefaultrotationamplitude-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setdefaultshakingfrequency-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setdefaulttranslationamplitude-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setdefaultzoomamplitude-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setfrequency-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setlacunarity-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setlayerrotationamplitude-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setlayershakable-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setlayershakingfrequency-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setlayertranslationamplitude-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setlayerzoomamplitude-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setloopperiodx-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setloopperiody-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setoctaves-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setpersistence-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__setseed-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__shakecamera-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__startshaking-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__camerashake__stopshaking-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__choose__randomnumber-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__choose__randomstring-func.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__flash__flashcolor.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__flash__flasheffect.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__shakeobject__shakeobject_positionangle.js" crossorigin="anonymous"></script>
+	<script src="script/engine/gdjs-evtsext__shakeobject__shakeobject_positionanglescale.js" crossorigin="anonymous"></script>
 	<script src="Extensions/BBText/bbtextruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
 	<script src="Extensions/BBText/bbtextruntimeobject.js" crossorigin="anonymous"></script>
 	<script src="Extensions/BBText/pixi-multistyle-text/dist/pixi-multistyle-text.umd.js" crossorigin="anonymous"></script>
@@ -180,17 +180,17 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 <script src="Extensions/Effects/pixi-filters/filter-drop-shadow.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-godray.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-outline.js" crossorigin="anonymous"></script>
-	<script src="code4.js" crossorigin="anonymous"></script>
-	<script src="code8.js" crossorigin="anonymous"></script>
-	<script src="code9.js" crossorigin="anonymous"></script>
-	<script src="code11.js" crossorigin="anonymous"></script>
-	<script src="code13.js" crossorigin="anonymous"></script>
-	<script src="code15.js" crossorigin="anonymous"></script>
-	<script src="code26.js" crossorigin="anonymous"></script>
-	<script src="data.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code4.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code8.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code9.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code11.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code13.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code15.js" crossorigin="anonymous"></script>
+	<script src="script/engine/code26.js" crossorigin="anonymous"></script>
+	<script src="script/engine/data.js" crossorigin="anonymous"></script>
 
 	<!-- Debat konfrontasi (menggantikan tarung kartu) -->
-	<link rel="stylesheet" href="debate.css">
+	<link rel="stylesheet" href="style/debate.css">
 	<!-- Menu utama JEJAK (menggantikan tampilan scene Main_Menu) -->
 	<link rel="stylesheet" href="menu/main-menu.css">
 	<!-- HUD gameplay JEJAK di kota (menggantikan HUD bawaan Ingame Eksplor) -->
@@ -248,7 +248,7 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
     })();
 
 	</script>
-	<script src="debate-data.js"></script>
+	<script src="script/game/debate-data.js"></script>
 	<!-- Ronde lanjutan lawan cerita: setiap lawan dilengkapi sampai lima ronde
 	     (debat-data.js hanya menulis dua sampai tiga ronde). -->
 	<script src="menu/debat-tambahan.js"></script>
@@ -260,7 +260,7 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 	     jenis argumen dari teks pilihan pemain. -->
 	<script src="shared/argumen.js"></script>
 	<script src="menu/jejak-api.js"></script>
-	<script src="debate.js"></script>
+	<script src="script/game/debate.js"></script>
 	<!-- Modul hasil belajar dari teman-teman (jalan-karakter + scene-save).
 	     Logikanya dipakai, bukan tampilannya: transisi.js = tirai + penjaga
 	     klik ganda, simpan-game.js = simpanan berlapis (versi + migrasi). -->
