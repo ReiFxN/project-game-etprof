@@ -1,35 +1,3 @@
-/* ============================================================================
-   game-hud.js — HUD gameplay desain Figma untuk scene "Ingame Eksplor".
-
-   Cara kerja:
-   1. Selama scene aktif bernama "Ingame Eksplor", overlay HTML ini tampil di
-      atas kanvas, mengikuti posisi dan skala kanvas.
-   2. HUD bawaan GDevelop disembunyikan (bukan dihapus): plakat tanggal/hari.
-      Objeknya tetap ada di proyek, jadi scene lain tidak terpengaruh dan
-      perubahan ini bisa dibatalkan kapan saja.
-      Fitur STATISTIK (tombol STAT + panel KONSERVATOR/HUMANIS/PETAKA), fitur
-      PETA (scene "Maps Page"), fitur PROGRESS (tombol progress_button + panel
-      "Lihat progress kamu dalam meyakinkan para Kanti"), dan prompt/obrolan F
-      lama (Prezz_F, Sekilas_Ingfo, lu_kata_lucu_begitu) sudah dihapus dari
-      proyek, bukan sekadar disembunyikan.
-   3. Tombol "LATIHAN DEBAT" di overlay tidak memanggil event GDevelop secara
-      langsung (event-nya tidak diekspor sebagai fungsi publik). Yang dipakai:
-      klik sintetis ke kanvas, tepat di atas plakat asli "LATIHAN KONFRONTASI".
-      Plakat itu dibuat transparan (opacity 0) tapi tetap bisa diklik, jadi
-      seluruh logika asli — termasuk dialog TOLAK/IKUT — berjalan seperti biasa.
-      Plakat QUEST hanya informasi (di Figma tidak ada panah), jadi tidak
-      diklik; plakat "ADA EVENT" aslinya hanya memunculkan teks berjalan yang
-      tidak ada di desain baru.
-   4. Begitu scene berganti, semua objek asli dikembalikan ke keadaan semula.
-
-   Yang perlu diketahui saat mengubah file ini:
-   - `replaceScene()` tidak dipakai di sini; HUD hanya membaca keadaan scene.
-   - `hide(true)` membuat objek tidak bisa diklik, sedangkan `setOpacity(0)`
-     hanya menyembunyikan gambarnya. Untuk plakat yang masih perlu diklik,
-     yang dipakai adalah setOpacity(0).
-   - Posisi semua elemen memakai piksel desain 1920 x 1080 (sama dengan kanvas).
-   ========================================================================== */
-
 (function () {
   'use strict';
 
