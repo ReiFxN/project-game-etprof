@@ -1,7 +1,7 @@
 /* ============================================================================
    about.js — halaman "Tentang Game" JEJAK untuk scene About.
 
-   Scene About bawaan GDevelop (ruang pameran, kartu tanya-jawab, QnA.mp3)
+   Scene About bawaan GDevelop (ruang pameran, kartu tanya-jawab)
    tidak lagi ditampilkan. Saat scene aktif bernama "About", modul ini
    menampilkan overlay HTML satu layar penuh berisi tujuan game dan kredit
    pembuatnya, memakai ilustrasi, ikon, dan lencana buatan sendiri di

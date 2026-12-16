@@ -1428,8 +1428,6 @@ gdjs.Main_95MenuCode.eventsList23(runtimeScene, asyncObjectsList);} //End of sub
 };gdjs.Main_95MenuCode.asyncCallback160758708 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBackgroundObjects12);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDBackgroundObjects12.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDBackgroundObjects12[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
@@ -1502,8 +1500,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_3"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects10[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList26(runtimeScene, asyncObjectsList);} //End of subevents
@@ -1571,8 +1567,6 @@ gdjs.copyArray(runtimeScene.getObjects("Logo"), gdjs.Main_95MenuCode.GDLogoObjec
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDLogoObjects8.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDLogoObjects8[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -1642,8 +1636,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_1"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95951Objects6[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList30(runtimeScene, asyncObjectsList);} //End of subevents
@@ -1712,8 +1704,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("About"), gdjs.Main_95MenuCode.GDAbou
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects4.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects4[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -1786,8 +1776,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Start"), gdjs.Main_95MenuCode.GDStar
     gdjs.Main_95MenuCode.GDStartObjects2[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList34(runtimeScene, asyncObjectsList);} //End of subevents
@@ -1856,8 +1844,6 @@ gdjs.Main_95MenuCode.eventsList36(runtimeScene, asyncObjectsList);} //End of sub
 };gdjs.Main_95MenuCode.asyncCallback160774140 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBackgroundObjects12);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDBackgroundObjects12.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDBackgroundObjects12[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
@@ -1930,8 +1916,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_3"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects10[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList39(runtimeScene, asyncObjectsList);} //End of subevents
@@ -1999,8 +1983,6 @@ gdjs.copyArray(runtimeScene.getObjects("Logo"), gdjs.Main_95MenuCode.GDLogoObjec
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDLogoObjects8.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDLogoObjects8[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -2070,8 +2052,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_1"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95951Objects6[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList43(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2139,8 +2119,6 @@ gdjs.copyArray(runtimeScene.getObjects("About"), gdjs.Main_95MenuCode.GDAboutObj
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects4.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects4[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -2211,8 +2189,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Start"), gdjs.Main_95MenuCode.GDStar
     gdjs.Main_95MenuCode.GDStartObjects2[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList47(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2278,8 +2254,6 @@ gdjs.Main_95MenuCode.eventsList49(runtimeScene, asyncObjectsList);} //End of sub
 };gdjs.Main_95MenuCode.asyncCallback160786444 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBackgroundObjects13);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDBackgroundObjects13.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDBackgroundObjects13[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
@@ -2352,8 +2326,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_3"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects11[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList52(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2421,8 +2393,6 @@ gdjs.copyArray(runtimeScene.getObjects("Logo"), gdjs.Main_95MenuCode.GDLogoObjec
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDLogoObjects9.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDLogoObjects9[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -2492,8 +2462,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_1"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95951Objects7[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList56(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2561,8 +2529,6 @@ gdjs.copyArray(runtimeScene.getObjects("About"), gdjs.Main_95MenuCode.GDAboutObj
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects5.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects5[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -2632,8 +2598,6 @@ gdjs.copyArray(runtimeScene.getObjects("Start"), gdjs.Main_95MenuCode.GDStartObj
     gdjs.Main_95MenuCode.GDStartObjects3[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList60(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2659,8 +2623,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.2)
 
 };gdjs.Main_95MenuCode.asyncCallback160777652 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList61(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2761,8 +2723,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 };gdjs.Main_95MenuCode.asyncCallback160816828 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBackgroundObjects12);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDBackgroundObjects12.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDBackgroundObjects12[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
@@ -2835,8 +2795,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_3"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects10[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList67(runtimeScene, asyncObjectsList);} //End of subevents
@@ -2904,8 +2862,6 @@ gdjs.copyArray(runtimeScene.getObjects("Logo"), gdjs.Main_95MenuCode.GDLogoObjec
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDLogoObjects8.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDLogoObjects8[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -2975,8 +2931,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_1"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95951Objects6[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList71(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3044,8 +2998,6 @@ gdjs.copyArray(runtimeScene.getObjects("About"), gdjs.Main_95MenuCode.GDAboutObj
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects4.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects4[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -3115,8 +3067,6 @@ gdjs.copyArray(runtimeScene.getObjects("Start"), gdjs.Main_95MenuCode.GDStartObj
     gdjs.Main_95MenuCode.GDStartObjects2[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList75(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3168,8 +3118,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 };gdjs.Main_95MenuCode.asyncCallback160834060 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBackgroundObjects12);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDBackgroundObjects12.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDBackgroundObjects12[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
@@ -3242,8 +3190,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_3"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects10[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList79(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3311,8 +3257,6 @@ gdjs.copyArray(runtimeScene.getObjects("Logo"), gdjs.Main_95MenuCode.GDLogoObjec
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDLogoObjects8.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDLogoObjects8[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -3382,8 +3326,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_1"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95951Objects6[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList83(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3451,8 +3393,6 @@ gdjs.copyArray(runtimeScene.getObjects("About"), gdjs.Main_95MenuCode.GDAboutObj
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects4.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects4[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -3522,8 +3462,6 @@ gdjs.copyArray(runtimeScene.getObjects("Start"), gdjs.Main_95MenuCode.GDStartObj
     gdjs.Main_95MenuCode.GDStartObjects2[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList87(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3574,8 +3512,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 };gdjs.Main_95MenuCode.asyncCallback160841252 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Main_95MenuCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Background"), gdjs.Main_95MenuCode.GDBackgroundObjects12);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDBackgroundObjects12.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDBackgroundObjects12[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "kayarata", 0, "gelap", "brightness", "linear", 0.9, false);
 }
@@ -3651,8 +3587,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_3"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects10[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList91(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3720,8 +3654,6 @@ gdjs.copyArray(runtimeScene.getObjects("Logo"), gdjs.Main_95MenuCode.GDLogoObjec
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDLogoObjects8.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDLogoObjects8[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -3791,8 +3723,6 @@ gdjs.copyArray(runtimeScene.getObjects("Piece_1"), gdjs.Main_95MenuCode.GDPiece_
     gdjs.Main_95MenuCode.GDPiece_95951Objects6[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList95(runtimeScene, asyncObjectsList);} //End of subevents
@@ -3860,8 +3790,6 @@ gdjs.copyArray(runtimeScene.getObjects("About"), gdjs.Main_95MenuCode.GDAboutObj
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects4.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects4[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -3933,8 +3861,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Start"), gdjs.Main_95MenuCode.GDStar
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDStartObjects2.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDStartObjects2[i].getBehavior("Tween").addObjectOpacityTween2("manuda", 0, "linear", 0.2, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "cardSlide1.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -4106,8 +4032,6 @@ gdjs.copyArray(runtimeScene.getObjects("piece_4"), gdjs.Main_95MenuCode.GDpiece_
     gdjs.Main_95MenuCode.GDPiece_95953Objects1[i].getBehavior("Tween").addObjectPositionTween2("mamundur", 1089, 175, "easeOutQuint", 1, false);
 }
 }
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "konfffforrrrrtttnn.mp3", 0, true, 100, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide();
 }
@@ -4240,8 +4164,6 @@ gdjs.copyArray(runtimeScene.getObjects("piece_4"), gdjs.Main_95MenuCode.GDpiece_
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPiece_95953Objects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPiece_95953Objects1[i].getBehavior("Tween").addObjectPositionTween2("mamundur", 1089, 175, "easeOutQuint", 1, false);
 }
-}
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "konfffforrrrrtttnn.mp3", 0, true, 100, 1);
 }
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide();
@@ -4933,8 +4855,6 @@ if (isConditionTrue_0) {
     gdjs.Main_95MenuCode.GDStartObjects1[i].getBehavior("Animation").setAnimationIndex(gdjs.Main_95MenuCode.GDStartObjects1[i].getBehavior("Animation").getAnimationIndex() + (2));
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "klick-84928_XZxZHDkK2.mp3", false, 100, 1);
-}
 }
 
 }
@@ -4981,8 +4901,6 @@ if (isConditionTrue_0) {
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDAboutObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDAboutObjects1[i].getBehavior("Animation").setAnimationIndex(1);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "klick-84928_XZxZHDkK2.mp3", false, 100, 1);
 }
 }
 
@@ -5042,8 +4960,6 @@ if (isConditionTrue_0) {
     gdjs.Main_95MenuCode.GDCampaignObjects1[i].getBehavior("Animation").setAnimationIndex(2);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "klick-84928_XZxZHDkK2.mp3", false, 100, 1);
-}
 }
 
 }
@@ -5090,8 +5006,6 @@ if (isConditionTrue_0) {
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDStopObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDStopObjects1[i].getBehavior("Animation").setAnimationIndex(1);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "klick-84928_XZxZHDkK2.mp3", false, 100, 1);
 }
 }
 
@@ -5243,8 +5157,6 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList35(runtimeScene);} //End of subevents
@@ -5303,8 +5215,6 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList48(runtimeScene);} //End of subevents
@@ -5462,8 +5372,6 @@ gdjs.copyArray(runtimeScene.getObjects("Newgame"), gdjs.Main_95MenuCode.GDNewgam
     gdjs.Main_95MenuCode.GDNewgameObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "takut12", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList63(runtimeScene);} //End of subevents
@@ -5519,8 +5427,6 @@ if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("Eks"), gdjs.Main_95MenuCode.GDEksObjects1);
 gdjs.copyArray(runtimeScene.getObjects("Newgame"), gdjs.Main_95MenuCode.GDNewgameObjects1);
 /* Reuse gdjs.Main_95MenuCode.GDPopupObjects1 */
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide();
 }
@@ -5707,8 +5613,6 @@ if (isConditionTrue_0) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "takut12", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].getBehavior("Animation").setAnimationName("Exit");
 }
@@ -5752,8 +5656,6 @@ if (isConditionTrue_0) {
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide();
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
 }
 }
 
@@ -5805,8 +5707,6 @@ gdjs.copyArray(runtimeScene.getObjects("Newgame"), gdjs.Main_95MenuCode.GDNewgam
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide();
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
 }
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDEksObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDEksObjects1[i].hide();
@@ -5864,8 +5764,6 @@ if (isConditionTrue_0) {
 {for(var i = 0, len = gdjs.Main_95MenuCode.GDPopupObjects1.length ;i < len;++i) {
     gdjs.Main_95MenuCode.GDPopupObjects1[i].hide();
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
 }
 
 { //Subevents
@@ -5938,8 +5836,6 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSound(runtimeScene, "ui-button-heavy-button-press-metallic-333826.mp3", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Main_95MenuCode.eventsList100(runtimeScene);} //End of subevents

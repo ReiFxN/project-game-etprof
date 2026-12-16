@@ -439,8 +439,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 }
 {runtimeScene.getGame().getVariables().getFromIndex(8).add(1);
 }
-{gdjs.evtTools.sound.fadeSoundVolume(runtimeScene, 1, 0, 1);
-}
 
 { //Subevents
 gdjs.PhaseCode.eventsList4(runtimeScene, asyncObjectsList);} //End of subevents
@@ -473,8 +471,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
     gdjs.PhaseCode.GDindikatorObjects4[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "hayoturun", 14, "bayang", "distance", "easeInQuart", 0.3, false);
 }
 }
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "japanese-cicada-103659.ogg", 1, false, 60, 1);
-}
 
 { //Subevents
 gdjs.PhaseCode.eventsList5(runtimeScene, asyncObjectsList);} //End of subevents
@@ -506,8 +502,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects3.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects3[i].getBehavior("ShakeObject_PositionAngleScale").ShakeObject_PositionAngleScale(0.2, 5, 5, 2, 13, 0.09, false, null);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "finggggg.ogg", false, 30, 1);
 }
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects3.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects3[i].getBehavior("Animation").setAnimationIndex(runtimeScene.getGame().getVariables().getFromIndex(8).getAsNumber());
@@ -682,8 +676,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 }
 {runtimeScene.getGame().getVariables().getFromIndex(8).add(1);
 }
-{gdjs.evtTools.sound.fadeSoundVolume(runtimeScene, 1, 0, 1);
-}
 
 { //Subevents
 gdjs.PhaseCode.eventsList12(runtimeScene, asyncObjectsList);} //End of subevents
@@ -716,8 +708,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
     gdjs.PhaseCode.GDindikatorObjects4[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "hayoturun", 14, "bayang", "distance", "easeInQuart", 0.3, false);
 }
 }
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "seaaaaa.ogg", 1, false, 60, 1);
-}
 
 { //Subevents
 gdjs.PhaseCode.eventsList13(runtimeScene, asyncObjectsList);} //End of subevents
@@ -749,8 +739,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects3.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects3[i].getBehavior("ShakeObject_PositionAngleScale").ShakeObject_PositionAngleScale(0.2, 5, 5, 2, 13, 0.09, false, null);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "finggggg.ogg", false, 30, 1);
 }
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects3.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects3[i].getBehavior("Animation").setAnimationIndex(runtimeScene.getGame().getVariables().getFromIndex(8).getAsNumber());
@@ -925,8 +913,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 }
 {runtimeScene.getGame().getVariables().getFromIndex(8).add(1);
 }
-{gdjs.evtTools.sound.fadeSoundVolume(runtimeScene, 1, 0, 1);
-}
 
 { //Subevents
 gdjs.PhaseCode.eventsList20(runtimeScene, asyncObjectsList);} //End of subevents
@@ -958,8 +944,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects4.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects4[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "hayoturun", 14, "bayang", "distance", "easeInQuart", 0.3, false);
 }
-}
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "night-cricket-ambience-22483.ogg", 1, false, 60, 1);
 }
 
 { //Subevents
@@ -994,8 +978,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 }
 }
 {gdjs.evtTools.sound.playSound(runtimeScene, "klick-84928_XZxZHDkK.mp3", false, 100, 1);
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "finggggg.ogg", false, 30, 1);
 }
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects3.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects3[i].getBehavior("Animation").setAnimationIndex(runtimeScene.getGame().getVariables().getFromIndex(8).getAsNumber());
@@ -1202,8 +1184,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
     gdjs.PhaseCode.GDindikatorObjects4[i].getBehavior("Tween").addNumberEffectPropertyTween("Effect", "hayoturun", 14, "bayang", "distance", "easeInQuart", 0.3, false);
 }
 }
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "ayam2.ogg", 1, false, 80, 1);
-}
 
 { //Subevents
 gdjs.PhaseCode.eventsList29(runtimeScene, asyncObjectsList);} //End of subevents
@@ -1237,8 +1217,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("indikator"), gdjs.PhaseCode.GDindika
 }
 }
 {gdjs.evtTools.sound.playSound(runtimeScene, "klick-84928_XZxZHDkK.mp3", false, 100, 1);
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "finggggg.ogg", false, 30, 1);
 }
 {for(var i = 0, len = gdjs.PhaseCode.GDindikatorObjects3.length ;i < len;++i) {
     gdjs.PhaseCode.GDindikatorObjects3[i].getBehavior("Animation").setAnimationIndex(0);

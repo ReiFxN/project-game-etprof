@@ -197,8 +197,6 @@ let isConditionTrue_0 = false;
 isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.runtimeScene.getTimerElapsedTimeInSecondsOrNaN(runtimeScene, "ngeblip") > 0.02;
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "blip", 0, false, gdjs.randomInRange(25, 30), gdjs.randomInRange(1, 1.1));
-}
 {gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, "ngeblip");
 }
 }
@@ -250,8 +248,6 @@ if(isConditionTrue_1) {
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.stopSoundOnChannel(runtimeScene, 0);
-}
 }
 
 }
@@ -469,8 +465,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("NewSprite"), gdjs.EndingCode.GDNewSp
     gdjs.EndingCode.GDNewSpriteObjects4[i].getBehavior("Tween").addObjectOpacityTween2("sefe", 0, "linear", 1, false);
 }
 }
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 1, 0, 3);
-}
 {runtimeScene.getGame().getVariables().getFromIndex(0).setNumber(1);
 }
 {runtimeScene.getGame().getVariables().getFromIndex(2).setNumber(1);
@@ -610,8 +604,6 @@ asyncObjectsList.restoreLocalVariablesContainers(gdjs.EndingCode.localVariables)
 gdjs.copyArray(asyncObjectsList.getObjects("Narasi"), gdjs.EndingCode.GDNarasiObjects2);
 
 gdjs.copyArray(runtimeScene.getObjects("NewSprite"), gdjs.EndingCode.GDNewSpriteObjects2);
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Different Heaven - Safe & Sound [NCS Release]2.mp3", 1, false, 100, 1);
-}
 {for(var i = 0, len = gdjs.EndingCode.GDNarasiObjects2.length ;i < len;++i) {
     gdjs.EndingCode.GDNarasiObjects2[i].setY(562);
 }
@@ -765,8 +757,6 @@ gdjs.copyArray(runtimeScene.getObjects("Sprite_Ending"), gdjs.EndingCode.GDSprit
 {gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, "ngeblip");
 }
 {gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, "ngetik");
-}
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "698743__cyntrix__heavy-hail-and-thunder-storm-with-tornado-sirens.wav", 0, false, 100, 1);
 }
 
 { //Subevents
@@ -1052,8 +1042,6 @@ isConditionTrue_0 = gdjs.dialogueTree.isCommandCalled("Praend");
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("Narasi"), gdjs.EndingCode.GDNarasiObjects1);
 gdjs.copyArray(runtimeScene.getObjects("Sprite_Ending"), gdjs.EndingCode.GDSprite_9595EndingObjects1);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 1);
-}
 {for(var i = 0, len = gdjs.EndingCode.GDNarasiObjects1.length ;i < len;++i) {
     gdjs.EndingCode.GDNarasiObjects1[i].setY(562);
 }

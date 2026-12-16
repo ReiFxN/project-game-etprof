@@ -513,8 +513,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("hari"), gdjs.Ganti_32HariCode.GDhari
     gdjs.Ganti_32HariCode.GDhariObjects11[i].getBehavior("Tween").addObjectPositionTween2("mnaan", 2773, 2586, "easeInQuart", 0.7, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "whoosh2.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDbesgroitObjects11.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDbesgroitObjects11[i].getBehavior("Tween").addObjectOpacityTween2("bekelf", 0, "linear", 1, false);
 }
@@ -548,8 +546,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.2)
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ganti_32HariCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("Mana_Mana"), gdjs.Ganti_32HariCode.GDMana_9595ManaObjects10);
 
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDMana_9595ManaObjects10.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDMana_9595ManaObjects10[i].getBehavior("Tween").addObjectPositionTween2("mnaan", 1972, -(543), "easeOutQuart", 0.3, false);
 }
@@ -588,8 +584,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("hari_hari"), gdjs.Ganti_32HariCode.G
     gdjs.Ganti_32HariCode.GDhari_9595hariObjects9[i].getBehavior("Tween").addObjectPositionTween2("mnaan", -(601), 673, "easeOutQuart", 0.3, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Ganti_32HariCode.eventsList2(runtimeScene, asyncObjectsList);} //End of subevents
@@ -627,8 +621,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("hari"), gdjs.Ganti_32HariCode.GDhari
 }
 {gdjs.evtsExt__CameraShake__ShakeCamera.func(runtimeScene, 0.4, 0, 0, null);
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "switch-150130.mp3", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Ganti_32HariCode.eventsList3(runtimeScene, asyncObjectsList);} //End of subevents
@@ -660,8 +652,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.5)
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ganti_32HariCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("hari_hari"), gdjs.Ganti_32HariCode.GDhari_9595hariObjects7);
 
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDhari_9595hariObjects7.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDhari_9595hariObjects7[i].getBehavior("Tween").addObjectPositionTween2("mnaan", -(2), 493, "easeOutQuart", 0.3, false);
 }
@@ -735,8 +725,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("besgroit"), gdjs.Ganti_32HariCode.GD
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDMana_9595ManaObjects5.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDMana_9595ManaObjects5[i].getBehavior("Tween").addObjectPositionTween2("mnaan", 918, -(2), "easeOutQuart", 0.3, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -842,8 +830,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("hari"), gdjs.Ganti_32HariCode.GDhari
     gdjs.Ganti_32HariCode.GDhariObjects10[i].getBehavior("Tween").addObjectPositionTween2("mnaan", 2773, 2586, "easeInQuart", 0.7, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "whoosh2.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDbesgroitObjects10.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDbesgroitObjects10[i].getBehavior("Tween").addObjectOpacityTween2("bekelf", 0, "linear", 1, false);
 }
@@ -877,8 +863,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.2)
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ganti_32HariCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("Mana_Mana"), gdjs.Ganti_32HariCode.GDMana_9595ManaObjects9);
 
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDMana_9595ManaObjects9.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDMana_9595ManaObjects9[i].getBehavior("Tween").addObjectPositionTween2("mnaan", 1972, -(543), "easeOutQuart", 0.3, false);
 }
@@ -917,8 +901,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("hari_hari"), gdjs.Ganti_32HariCode.G
     gdjs.Ganti_32HariCode.GDhari_9595hariObjects8[i].getBehavior("Tween").addObjectPositionTween2("mnaan", -(601), 673, "easeOutQuart", 0.3, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Ganti_32HariCode.eventsList11(runtimeScene, asyncObjectsList);} //End of subevents
@@ -956,8 +938,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("hari"), gdjs.Ganti_32HariCode.GDhari
 }
 {gdjs.evtsExt__CameraShake__ShakeCamera.func(runtimeScene, 0.4, 0, 0, null);
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "switch-150130.mp3", false, 100, 1);
-}
 
 { //Subevents
 gdjs.Ganti_32HariCode.eventsList12(runtimeScene, asyncObjectsList);} //End of subevents
@@ -989,8 +969,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.5)
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ganti_32HariCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("hari_hari"), gdjs.Ganti_32HariCode.GDhari_9595hariObjects6);
 
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDhari_9595hariObjects6.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDhari_9595hariObjects6[i].getBehavior("Tween").addObjectPositionTween2("mnaan", -(2), 493, "easeOutQuart", 0.3, false);
 }
@@ -1064,8 +1042,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("besgroit"), gdjs.Ganti_32HariCode.GD
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDMana_9595ManaObjects4.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDMana_9595ManaObjects4[i].getBehavior("Tween").addObjectPositionTween2("mnaan", 918, -(2), "easeOutQuart", 0.3, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -1356,8 +1332,6 @@ gdjs.copyArray(runtimeScene.getObjects("besgroit"), gdjs.Ganti_32HariCode.GDbesg
 gdjs.copyArray(runtimeScene.getObjects("hari"), gdjs.Ganti_32HariCode.GDhariObjects1);
 gdjs.copyArray(runtimeScene.getObjects("hari_hari"), gdjs.Ganti_32HariCode.GDhari_9595hariObjects1);
 gdjs.copyArray(runtimeScene.getObjects("overlae"), gdjs.Ganti_32HariCode.GDoverlaeObjects1);
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "hum-7-57799.mp3", 3, false, 15, 1);
-}
 {for(var i = 0, len = gdjs.Ganti_32HariCode.GDhariObjects1.length ;i < len;++i) {
     gdjs.Ganti_32HariCode.GDhariObjects1[i].getBehavior("Opacity").setOpacity(0);
 }

@@ -14,11 +14,9 @@
      baru lagu berikutnya mulai dari awal sambil memudar naik (fade in). Kembali
      dari scene pause ke suasana yang sama melanjutkan lagu dari posisi semula
      dengan fade in. Durasi: FADE_KELUAR lalu FADE_MASUK.
-   - Musik bawaan scene di channel 0 yang lama (lagu lokasi Siteba/Bazar, lagu
-     About, lagu Ending, lagu konfrontasi lama) dicegah lewat pembungkus
-     gdjs.evtTools.sound.playMusicOnChannel supaya tidak tumpang tindih. Efek
-     suara (playSound) dan musik jeda (musicpaus.mp3 saat scene "pause") tetap
-     berjalan seperti biasa; musik kota dijeda sementara selama scene pause.
+   - Efek suara (playSound) tetap ditangani GDJS; modul ini hanya mengatur
+     empat lagu latar JEJAK di atas. Musik kota dijeda sementara selama scene
+     pause dan dilanjutkan lagi setelahnya.
    - Volume mengikuti pengaturan Volume game (0-100) yang sama dengan slider di
      menu utama, dikalikan volume dasar 0.7.
    - Browser modern melarang bunyi sebelum ada interaksi pengguna; bila play()
@@ -42,47 +40,10 @@
   var FADE_MASUK = 620;  // ms: lagu baru memudar naik dari hening
 
   var DAFTAR = {
-    menu: {
-      file: 'menu/assets/audio/musik-menu.mp3',
-      asli: 'Keita Haga - 月姫：re (SPOTISAVER).mp3'
-    },
-    kota: {
-      file: 'menu/assets/audio/musik-kota.mp3',
-      asli: 'メインテーマ／冬_spotdown.org.mp3'
-    },
-    debat: {
-      file: 'menu/assets/audio/musik-debat.mp3',
-      asli: 'KATE - 窮地／herald (SPOTISAVER).mp3'
-    },
-    akhir: {
-      file: 'menu/assets/audio/musik-akhir.mp3',
-      asli: 'Toby Fox - Undertale (SPOTISAVER).mp3'
-    }
-  };
-
-  // Musik bawaan lama yang tidak boleh lagi berbunyi: lagu lokasi di
-  // Ingame Eksplor (code4.js), About (QnA), Ending (Different Heaven + sirene),
-  // dan lagu konfrontasi lama (code11.js). Efek suara tidak terpengaruh.
-  var DIBLOKIR = {
-    'Siteba [music]2.mp3': true,
-    'Kattib.mp3': true,
-    'Taplau.mp3': true,
-    'Pasar Raya.mp3': true,
-    'pondok2.mp3': true,
-    'Baringin.mp3': true,
-    'Rambatan.mp3': true,
-    'Rumah.mp3': true,
-    'audiomass-output (1).mp3': true,
-    'audiomass-output (2).mp3': true,
-    'Padang Ganting.mp3': true,
-    'Pagaruyung.mp3': true,
-    'Lima Kaum.mp3': true,
-    'Air Tawar.mp3': true,
-    'konfffforrrrrtttnn.mp3': true,
-    'QnA.mp3': true,
-    'QnA2.mp3': true,
-    'Different Heaven - Safe & Sound [NCS Release]2.mp3': true,
-    '698743__cyntrix__heavy-hail-and-thunder-storm-with-tornado-sirens.wav': true
+    menu:  { file: 'menu/assets/audio/musik-menu.mp3' },
+    kota:  { file: 'menu/assets/audio/musik-kota.mp3' },
+    debat: { file: 'menu/assets/audio/musik-debat.mp3' },
+    akhir: { file: 'menu/assets/audio/musik-akhir.mp3' }
   };
 
   var elemen = {};
@@ -510,79 +471,6 @@
     }
   }
 
-  /* ------------------------------------------------------ musik bawaan GDJS */
-
-  // Buang musik bawaan GDJS di satu kanal. Bukan cuma stop(): HowlerSound
-  // milik GDJS menunggu event "load" Howl lalu memanggil play() lagi, dan
-  // Howler HTML5 memutar ulang otomatis lagu ber-loop lewat handler "ended"
-  // saat node dihentikan. Jadi play() pembungkus dinetralkan, loop Howl
-  // dimatikan, Howl dihentikan, lalu slot kanal dikosongkan supaya tidak
-  // berbunyi lagi setelah scene pemutarnya ditutup (mis. musicpaus dari
-  // scene pause) dan tidak memicu muat ulang berulang.
-  function buangMusikKanal(scene, kanal) {
-    try {
-      var sm = scene && scene.getSoundManager && scene.getSoundManager();
-      if (!sm) return;
-      var m = sm.getMusicOnChannel && sm.getMusicOnChannel(kanal);
-      if (!m) return;
-      try { m.play = function () { return m; }; } catch (e) {}
-      try {
-        var h = m._howl;
-        if (h) {
-          if (h._sounds && h._sounds.length) {
-            for (var i = 0; i < h._sounds.length; i++) {
-              try { h._sounds[i]._loop = false; } catch (e0) {}
-            }
-          }
-          try { if (typeof h.loop === 'function') h.loop(false); } catch (e1) {}
-          if (typeof h.stop === 'function') h.stop();
-        }
-      } catch (e2) {}
-      try { if (typeof m.setLoop === 'function') m.setLoop(false); } catch (e3) {}
-      try { m.stop(); } catch (e4) {}
-      try {
-        if (sm._musics && sm._musics[kanal] === m) sm._musics[kanal] = null;
-      } catch (e5) {}
-    } catch (e6) {}
-  }
-
-  function pasangHook() {
-    try {
-      var s = window.gdjs && gdjs.evtTools && gdjs.evtTools.sound;
-      if (!s || typeof s.playMusicOnChannel !== 'function' || s.__jejakMusikHook) return;
-      var asli = s.playMusicOnChannel;
-      s.playMusicOnChannel = function (runtimeScene, nama, kanal) {
-        if (Object.prototype.hasOwnProperty.call(DIBLOKIR, String(nama))) {
-          // Permintaan lagu lama diabaikan. Sekalian buang sisa musik di kanal
-          // itu (mis. musicpaus dari scene pause yang baru ditutup) supaya
-          // tidak menimpa trek JEJAK.
-          buangMusikKanal(runtimeScene, (kanal === undefined || kanal === null) ? 0 : kanal);
-          return undefined;
-        }
-        return asli.apply(this, arguments);
-      };
-      s.__jejakMusikHook = true;
-    } catch (e) {}
-  }
-
-  // Selama suasana JEJAK aktif, channel 0 GDJS tidak boleh memutar apa pun:
-  // semua lagu bawaannya sudah diganti trek JEJAK. Saat scene pause konteksnya
-  // null, jadi musicpaus.mp3 bawaan di sana tidak disentuh.
-  function bersihkanMusikBawaan() {
-    // Saat sasaran null (mis. scene pause) channel 0 adalah musicpaus.mp3 milik
-    // scene pause; jangan dibersihkan. Selama fade out menuju pause, konteks
-    // masih trek lama, jadi sasaran yang dicek.
-    if (konteks === null || sasaran === null) return;
-    try {
-      var a = adegan();
-      if (!a || !a.scene) return;
-      var sm = a.scene.getSoundManager && a.scene.getSoundManager();
-      if (sm && sm.getMusicOnChannel && sm.getMusicOnChannel(0)) {
-        buangMusikKanal(a.scene, 0);
-      }
-    } catch (e) {}
-  }
-
   /* ------------------------------------------------------------------- loop */
 
   function terapkanVolume() {
@@ -597,7 +485,6 @@
   }
 
   function tick() {
-    pasangHook();
     var baru = hitungKonteks();
     if (baru !== sasaran) {
       sasaran = baru;
@@ -605,7 +492,6 @@
     }
     prosesFade(waktuSekarang());
     terapkanVolume();
-    bersihkanMusikBawaan();
   }
 
   /* -------------------------------------------------------------- status/API */
@@ -616,7 +502,6 @@
     if (!el) {
       return {
         file: info.file,
-        asli: info.asli,
         dibuat: false,
         main: false,
         jeda: true,
@@ -639,7 +524,6 @@
     }
     return {
       file: info.file,
-      asli: info.asli,
       dibuat: true,
       main: !el.paused && !el.ended,
       jeda: el.paused,
@@ -682,13 +566,12 @@
     var hasil = {};
     for (var k in DAFTAR) {
       if (!Object.prototype.hasOwnProperty.call(DAFTAR, k)) continue;
-      hasil[k] = { file: DAFTAR[k].file, asli: DAFTAR[k].asli };
+      hasil[k] = { file: DAFTAR[k].file };
     }
     return hasil;
   }
 
   function mulai() {
-    pasangHook();
     window.addEventListener('pointerdown', cobaSetelahGestur, true);
     window.addEventListener('mousedown', cobaSetelahGestur, true);
     window.addEventListener('touchstart', cobaSetelahGestur, true);

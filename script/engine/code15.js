@@ -211,8 +211,6 @@ gdjs.copyArray(runtimeScene.getObjects("stop"), gdjs.pauseCode.GDstopObjects4);
     gdjs.pauseCode.GDstopObjects4[i].getBehavior("Tween").addObjectPositionXTween2("sampeng", 1327, "easeOutQuart", 0.6, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "card4.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.pauseCode.GDManaObjects4.length ;i < len;++i) {
     gdjs.pauseCode.GDManaObjects4[i].hide(false);
 }
@@ -244,8 +242,6 @@ gdjs.copyArray(runtimeScene.getObjects("menu_utama"), gdjs.pauseCode.GDmenu_9595
     gdjs.pauseCode.GDmenu_9595utamaObjects3[i].getBehavior("Tween").addObjectPositionXTween2("sampeng", 1415, "easeOutQuart", 0.6, false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "card4.ogg", false, 100, 1);
-}
 
 { //Subevents
 gdjs.pauseCode.eventsList0(runtimeScene, asyncObjectsList);} //End of subevents
@@ -275,8 +271,6 @@ gdjs.copyArray(runtimeScene.getObjects("lanjut"), gdjs.pauseCode.GDlanjutObjects
 {for(var i = 0, len = gdjs.pauseCode.GDlanjutObjects2.length ;i < len;++i) {
     gdjs.pauseCode.GDlanjutObjects2[i].getBehavior("Tween").addObjectPositionXTween2("sampeng", 1252, "easeOutQuart", 0.6, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "card4.ogg", false, 100, 1);
 }
 
 { //Subevents
@@ -961,8 +955,6 @@ if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("Hand_1"), gdjs.pauseCode.GDHand_95951Objects1);
 gdjs.copyArray(runtimeScene.getObjects("Hand_2"), gdjs.pauseCode.GDHand_95952Objects1);
 gdjs.copyArray(runtimeScene.getObjects("Manas"), gdjs.pauseCode.GDManasObjects1);
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "musicpaus.mp3", 0, true, 100, 1);
-}
 {for(var i = 0, len = gdjs.pauseCode.GDHand_95951Objects1.length ;i < len;++i) {
     gdjs.pauseCode.GDHand_95951Objects1[i].getBehavior("Tween").addObjectAngleTween2("pwutar", 359, "easeOutQuart", 0.6, false);
 }
@@ -1031,8 +1023,6 @@ if (isConditionTrue_0) {
     gdjs.pauseCode.GDlanjutObjects1[i].getBehavior("Animation").setAnimationIndex(1);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "card4.ogg", false, 100, 1);
-}
 }
 
 }
@@ -1076,8 +1066,6 @@ if (isConditionTrue_0) {
     gdjs.pauseCode.GDmenu_9595utamaObjects1[i].getBehavior("Animation").setAnimationIndex(1);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "card4.ogg", false, 100, 1);
-}
 }
 
 }
@@ -1120,8 +1108,6 @@ if (isConditionTrue_0) {
 {for(var i = 0, len = gdjs.pauseCode.GDstopObjects1.length ;i < len;++i) {
     gdjs.pauseCode.GDstopObjects1[i].getBehavior("Animation").setAnimationIndex(1);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "card4.ogg", false, 100, 1);
 }
 }
 

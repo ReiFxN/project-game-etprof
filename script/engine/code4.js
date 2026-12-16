@@ -7646,8 +7646,6 @@ if(isConditionTrue_1) {
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects2);
-{gdjs.evtTools.sound.stopSoundOnChannel(runtimeScene, 0);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects2.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects2[i].hide(false);
 }
@@ -8613,8 +8611,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("letterbox_atas2"), gdjs.Ingame_32EksplorCode.GDletterbox_9595atas2Objects3);
 gdjs.copyArray(runtimeScene.getObjects("letterbox_bawah2"), gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 2);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3[i].getBehavior("Tween").addObjectScaleYTween2("jeduar", 10, "easeInOutQuint", 1, false, false);
 }
@@ -8874,8 +8870,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("letterbox_atas2"), gdjs.Ingame_32EksplorCode.GDletterbox_9595atas2Objects3);
 gdjs.copyArray(runtimeScene.getObjects("letterbox_bawah2"), gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 2);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3[i].getBehavior("Tween").addObjectScaleYTween2("jeduar", 10, "easeInOutQuint", 1, false, false);
 }
@@ -8966,10 +8960,6 @@ gdjs.copyArray(runtimeScene.getObjects("opt_contaainer"), gdjs.Ingame_32EksplorC
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDopt_9595contaainerObjects2.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDopt_9595contaainerObjects2[i].getBehavior("Tween").addObjectPositionTween2("Juju", -(21), 498, "easeOutQuart", 0.1, false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "classic-game-action-negative-18-224576.mp3", false, 100, 1);
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "classic-game-action-negative-18-224576.mp3", false, 100, 1);
 }
 }
 
@@ -9562,8 +9552,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("letterbox_atas2"), gdjs.Ingame_32EksplorCode.GDletterbox_9595atas2Objects3);
 gdjs.copyArray(runtimeScene.getObjects("letterbox_bawah2"), gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 2);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDletterbox_9595bawah2Objects3[i].getBehavior("Tween").addObjectScaleYTween2("jeduar", 10, "easeInOutQuint", 1, false, false);
 }
@@ -9604,8 +9592,6 @@ isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.dialogueTree.isCommandCalled("Pulkam");
 if (isConditionTrue_0) {
 {gdjs.evtsExt__CameraShake__ShakeCamera.func(runtimeScene, 0.1, 0, 0, null);
-}
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "finger-snap-sound-2-237895.mp3", 1, false, 20, 0);
 }
 
 { //Subevents
@@ -9656,8 +9642,6 @@ gdjs.copyArray(runtimeScene.getObjects("Zia_Bust"), gdjs.Ingame_32EksplorCode.GD
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects2);
 gdjs.copyArray(runtimeScene.getObjects("profil_karakter"), gdjs.Ingame_32EksplorCode.GDprofil_9595karakterObjects2);
 {gdjs.dialogueTree.completeClippedTextScrolling();
-}
-{gdjs.evtTools.sound.playSoundOnChannel(runtimeScene, "sys_addon.ogg2", 1, false, 20, 0);
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDRino_9595BustObjects2.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDRino_9595BustObjects2[i].getBehavior("Tween").addObjectPositionXTween2("sliding cek lu", 3000, "easeInQuart", 0.3, false);
@@ -11306,8 +11290,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("langit"), gdjs.Ingame_32EksplorCode.
     gdjs.Ingame_32EksplorCode.GDlangitObjects2[i].getBehavior("Effect").setEffectDoubleParameter("Effect", "brightness", 1);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "thunder-307513.mp3", false, 90, 1);
-}
 
 { //Subevents
 gdjs.Ingame_32EksplorCode.eventsList360(runtimeScene, asyncObjectsList);} //End of subevents
@@ -11404,8 +11386,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(171659012);
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSound(runtimeScene, "fire-340951.mp3", true, gdjs.randomInRange(30, 50), 1);
-}
 }
 
 }
@@ -11431,8 +11411,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = runtimeScene.getOnceTriggers().triggerOnce(171663484);
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSound(runtimeScene, "multiple-tornado-alarms-17375.mp3", true, 70, 1);
-}
 }
 
 }
@@ -11500,8 +11478,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Mobil_Kanan"), gdjs.Ingame_32Eksplor
     gdjs.Ingame_32EksplorCode.GDMobil_9595KananObjects3[i].getBehavior("Tween").addObjectPositionXTween2("nganan", 8120, "linear", 6.4, false);
 }
 }
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "autocade-409412.mp3", 5, false, 10, 1);
-}
 
 { //Subevents
 gdjs.Ingame_32EksplorCode.eventsList366(runtimeScene, asyncObjectsList);} //End of subevents
@@ -11563,8 +11539,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Mobil_Kanan"), gdjs.Ingame_32Eksplor
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDMobil_9595KananObjects2.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDMobil_9595KananObjects2[i].getBehavior("Tween").addObjectPositionXTween2("nganan", 8120, "linear", 6.4, false);
 }
-}
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "ambulance-312230.mp3", 5, false, 100, 1);
 }
 
 { //Subevents
@@ -11681,8 +11655,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Mobil_Kanan2"), gdjs.Ingame_32Eksplo
     gdjs.Ingame_32EksplorCode.GDMobil_9595Kanan2Objects3[i].getBehavior("Tween").addObjectPositionXTween2("nganan", 8120, "linear", 6.4, false);
 }
 }
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "autocade-409412.mp3", 6, false, 10, 1);
-}
 
 { //Subevents
 gdjs.Ingame_32EksplorCode.eventsList371(runtimeScene, asyncObjectsList);} //End of subevents
@@ -11744,8 +11716,6 @@ gdjs.copyArray(asyncObjectsList.getObjects("Mobil_Kanan2"), gdjs.Ingame_32Eksplo
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDMobil_9595Kanan2Objects2.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDMobil_9595Kanan2Objects2[i].getBehavior("Tween").addObjectPositionXTween2("nganan", 8120, "linear", 6.4, false);
 }
-}
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "ambulance-312230.mp3", 6, false, 100, 1);
 }
 
 { //Subevents
@@ -13801,8 +13771,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Siteba");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Siteba [music]2.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13816,8 +13784,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Katib");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Kattib.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13848,8 +13814,6 @@ if(isConditionTrue_1) {
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Taplau.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13863,8 +13827,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Pasar Raya");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Pasar Raya.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13878,8 +13840,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Pondok");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "pondok2.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13893,8 +13853,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Baringin");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Baringin.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13925,8 +13883,6 @@ if(isConditionTrue_1) {
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Rambatan.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13940,8 +13896,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Rumah_Batusangkar");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Rumah.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13955,8 +13909,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Rumah_Padang");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "audiomass-output (2).mp3", 0, true, 100, 1);
-}
 }
 
 }
@@ -13970,8 +13922,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Pariangan");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "audiomass-output (1).mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -13985,8 +13935,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Padang Ganting");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Padang Ganting.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -14000,8 +13948,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Pagaruyung");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Pagaruyung.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -14015,8 +13961,6 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Lima Kaum");
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Lima Kaum.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -14054,8 +13998,6 @@ if(isConditionTrue_1) {
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playMusicOnChannel(runtimeScene, "Air Tawar.mp3", 0, true, 70, 1);
-}
 }
 
 }
@@ -14171,8 +14113,6 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), 
 
 };gdjs.Ingame_32EksplorCode.asyncCallback155053996 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ingame_32EksplorCode.localVariables);
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 0, 2);
-}
 
 { //Subevents
 gdjs.Ingame_32EksplorCode.eventsList456(runtimeScene, asyncObjectsList);} //End of subevents
@@ -16125,8 +16065,6 @@ if (isConditionTrue_0) {
 }
 {gdjs.evtTools.camera.setLayerEffectDoubleParameter(runtimeScene, "langit", "Effect", "brightness", 0.5);
 }
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 56, 2);
-}
 
 { //Subevents
 gdjs.Ingame_32EksplorCode.eventsList224(runtimeScene);} //End of subevents
@@ -16146,8 +16084,6 @@ if (isConditionTrue_0) {
 {gdjs.evtTools.camera.setLayerEffectDoubleParameter(runtimeScene, "Building", "Effect", "brightness", 1);
 }
 {gdjs.evtTools.camera.setLayerEffectDoubleParameter(runtimeScene, "langit", "Effect", "brightness", 1);
-}
-{gdjs.evtTools.sound.fadeMusicVolume(runtimeScene, 0, 100, 2);
 }
 
 { //Subevents
@@ -17213,10 +17149,6 @@ gdjs.copyArray(runtimeScene.getObjects("Rate_Hover"), gdjs.Ingame_32EksplorCode.
     gdjs.Ingame_32EksplorCode.GDDesk_9595KeakrabanObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "buatu.ogg", false, 100, 1);
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "buatu.ogg", false, 100, 1);
-}
 }
 
 }
@@ -17305,7 +17237,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Galih");
+{/* dialog lama dihapus: assets/data/Galih.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17345,7 +17277,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Jeffri");
+{/* dialog lama dihapus: assets/data/Jeffri.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17385,7 +17317,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Arum");
+{/* dialog lama dihapus: assets/data/Arum.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17442,7 +17374,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Hussain");
+{/* dialog lama dihapus: assets/data/Hussain.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17482,7 +17414,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Adelia");
+{/* dialog lama dihapus: assets/data/Adelia.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17522,7 +17454,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Avan");
+{/* dialog lama dihapus: assets/data/Avan.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17562,7 +17494,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Asmawi");
+{/* dialog lama dihapus: assets/data/Asmawi.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17602,7 +17534,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Rino");
+{/* dialog lama dihapus: assets/data/Rino.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17642,7 +17574,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Kavi");
+{/* dialog lama dihapus: assets/data/Kavi.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17722,7 +17654,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Disti");
+{/* dialog lama dihapus: assets/data/Disti.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -17762,7 +17694,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("kasih_termo"), gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1);
-{gdjs.dialogueTree.loadFromJsonFile(runtimeScene, "Zia");
+{/* dialog lama dihapus: assets/data/Zia.json tidak ada */
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDkasih_9595termoObjects1[i].getBehavior("Animation").setAnimationName("Termo");
@@ -18439,10 +18371,6 @@ if(isConditionTrue_1) {
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("Mobil_Kanan"), gdjs.Ingame_32EksplorCode.GDMobil_9595KananObjects1);
 gdjs.copyArray(runtimeScene.getObjects("Mobil_Kanan2"), gdjs.Ingame_32EksplorCode.GDMobil_9595Kanan2Objects1);
-{gdjs.evtTools.sound.stopMusicOnChannel(runtimeScene, 5);
-}
-{gdjs.evtTools.sound.stopMusicOnChannel(runtimeScene, 6);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDMobil_9595KananObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDMobil_9595KananObjects1[i].hide();
 }
@@ -19012,8 +18940,6 @@ isConditionTrue_0 = false;
 }
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.sound.playSound(runtimeScene, "card.mp3", false, 80, 1);
-}
 }
 
 }
@@ -19780,8 +19706,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "toggle-button-off-166328.mp3", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
 }
@@ -19860,8 +19784,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "toggle-button-off-166328.mp3", false, 100, 1);
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
@@ -19942,8 +19864,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "card_kartu2.mp3", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
 }
@@ -20022,8 +19942,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "card_kartu2.mp3", false, 100, 1);
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
@@ -20104,8 +20022,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
 }
@@ -20184,8 +20100,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "sd-card-sounds-38745.ogg", false, 100, 1);
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
@@ -20266,8 +20180,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "aduhsandi.mp3", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
 }
@@ -20347,8 +20259,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
 }
-{gdjs.evtTools.sound.playSound(runtimeScene, "aduhsandi.mp3", false, 100, 1);
-}
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);
 }
@@ -20416,8 +20326,6 @@ for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDnumpang_9595lewat_9595mas_9595m
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].hide(false);
 }
-}
-{gdjs.evtTools.sound.playSound(runtimeScene, "aduhsandi.mp3", false, 100, 1);
 }
 {for(var i = 0, len = gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1.length ;i < len;++i) {
     gdjs.Ingame_32EksplorCode.GDPesan_9595kesanObjects1[i].getBehavior("Tween").addObjectScaleTween3("mbesa", 1.2, "bouncePast", 0.3, false, true);

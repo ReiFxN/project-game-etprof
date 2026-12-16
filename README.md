@@ -128,8 +128,9 @@ drastis saat dikirim).
 | **Terunduh saat start** | **±6,5 MB** (531 request) |
 
 > Angka tabel di atas adalah hasil optimasi port awal. Setelah pembersihan Tahap 1-6
-> (lihat *Pembersihan Tahap 6* di bawah), folder ini tinggal **±250 berkas / ±25 MB**
-> dengan 56 resource game + aset menu.
+> dan pembersihan aset/lagu lama (lihat *Aset dan pembersihan Tahap 6* di bawah),
+> folder ini tinggal **±394 berkas / ±99 MB** dengan **131 resource game** (122 gambar,
+> 4 font, 3 JSON dialog, 2 audio) + aset menu.
 
 Aset tiap scene dimuat **on demand** (`sceneResourcesPreloading: "at-scene-load"`),
 jadi halaman awal ringan dan scene lain menyusul saat dimainkan.
@@ -288,12 +289,12 @@ menu/assets/opening/03-kepala-desa.png              (1672x941)
 latar yang berganti mengikuti suasana permainan. Empat lagu yang diberikan pemilik
 proyek disalin apa adanya (byte-identik, SHA-256 sama) ke `menu/assets/audio/`:
 
-| Suasana | Berkas di repo | Berkas asli (`D:\Data Azka\`) | Durasi |
-| --- | --- | --- | --- |
-| Menu utama (`Main_Menu`, panel Pengaturan, scene `About`, cutscene pembuka, dan tirai pemuatan kota) | `menu/assets/audio/musik-menu.mp3` (16,8 MB) | `Keita Haga - 月姫：re (SPOTISAVER).mp3` | ±415 dtk |
-| Keliling kota (`Ingame Eksplor`, termasuk peta Bazar; juga `Phase` dan `Ganti Hari`) | `menu/assets/audio/musik-kota.mp3` (5,0 MB) | `メインテーマ／冬_spotdown.org.mp3` | ±168 dtk |
-| Debat konfrontasi (overlay debat terbuka) | `menu/assets/audio/musik-debat.mp3` (2,9 MB) | `KATE - 窮地／herald (SPOTISAVER).mp3` | ±70 dtk |
-| Layar ending hari 3 **dan** Laporan Dampak Lingkungan | `menu/assets/audio/musik-akhir.mp3` (15,3 MB) | `Toby Fox - Undertale (SPOTISAVER).mp3` | ±382 dtk |
+| Suasana | Berkas di repo | Durasi |
+| --- | --- | --- |
+| Menu utama (`Main_Menu`, panel Pengaturan, scene `About`, cutscene pembuka, dan tirai pemuatan kota) | `menu/assets/audio/musik-menu.mp3` (16,8 MB) | ±415 dtk |
+| Keliling kota (`Ingame Eksplor`, termasuk peta Bazar; juga `Phase` dan `Ganti Hari`) | `menu/assets/audio/musik-kota.mp3` (5,0 MB) | ±168 dtk |
+| Debat konfrontasi (overlay debat terbuka) | `menu/assets/audio/musik-debat.mp3` (2,9 MB) | ±70 dtk |
+| Layar ending hari 3 **dan** Laporan Dampak Lingkungan | `menu/assets/audio/musik-akhir.mp3` (15,3 MB) | ±382 dtk |
 
 Cara kerja:
 
@@ -309,19 +310,15 @@ Cara kerja:
   `akhir`, jadi lagu Undertale **berlanjut tanpa restart**; setelah laporan ditutup
   dan kembali ke menu, lagu menu memudar masuk seperti transisi lain.
 - Scene `pause` tidak memakai trek JEJAK: musik kota **memudar keluar dulu** (380 ms)
-  lalu **dijeda di posisinya** sementara musik jeda bawaan (`musicpaus.mp3`,
-  channel 0) tetap berbunyi seperti sebelumnya; keluar dari pause memudarkan musik
-  kota masuk lagi dari posisi tadi. Laporan yang dibuka saat pause tetap memakai lagu
+  lalu **dijeda di posisinya** selama pause; keluar dari pause memudarkan musik kota
+  masuk lagi dari posisi tadi. Laporan yang dibuka saat pause tetap memakai lagu
   ending.
-- **Musik lama tidak tumpang tindih.** `gdjs.evtTools.sound.playMusicOnChannel`
-  dibungkus supaya mengabaikan lagu lokasi lama di `code4.js` (`Siteba [music]2.mp3`,
-  `Kattib.mp3`, `Pasar Raya.mp3`, `Rumah.mp3`, dan lagu lokasi lain), `QnA.mp3` (About), lagu konfrontasi lama
-  `konfffforrrrrtttnn.mp3` (`code11.js`), dan lagu ending lama
-  `Different Heaven - Safe & Sound [NCS Release]2.mp3` + sirene tornado (`code13.js`).
-  Efek suara (`playSound`), suara ambience kota, dan `musicpaus.mp3` tidak disentuh.
-  GDJS masih ikut memuat (preload) berkas audio lama saat scene dibuka, tetapi tidak
-  satu pun Howl-nya pernah dibuat/diputar. Sisa musik bawaan di channel 0 yang muncul
-  saat suasana JEJAK aktif (mis. `musicpaus` yang belum berhenti) dihentikan.
+- **Tidak ada lagi lagu/efek lama di proyek.** Semua panggilan `playSound`,
+  `playSoundOnChannel`, `playMusicOnChannel`, `fadeMusicVolume`,
+  `fadeSoundVolume`, `stopSoundOnChannel`, dan `stopMusicOnChannel` untuk lagu atau
+  efek lama sudah dibuang dari `code4/8/9/11/13/15/26.js`, dan resource-nya dihapus
+  dari `data.js` maupun disk. Efek suara yang tersisa hanya
+  `klick-84928_XZxZHDkK.mp3` (klik UI) dan `langkah.ogg` (langkah Kevin).
 - **Volume** mengikuti pengaturan Volume game yang sama dengan slider di panel
   Pengaturan (`gdjs.evtTools.sound.setGlobalVolume`, 0-100), dikalikan volume dasar
   `0.7` (jadi Volume 100% → 0.7; 40% → 0.28).
@@ -331,7 +328,7 @@ Cara kerja:
 - API uji `window.__jejakMusik`: `status()` (`konteks`, `diinginkan`, `sasaran`,
   `menungguGestur`, `volumeGlobal`, `volumeDasar`, `fadeMs{keluar,masuk}`,
   `transisi{jenis,kunci,pending,durasi,awal}` atau `null`,
-  `trek{menu,kota,debat,akhir}` dengan `file`, `asli`, `dibuat`, `main`, `jeda`,
+  `trek{menu,kota,debat,akhir}` dengan `file`, `dibuat`, `main`, `jeda`,
   `currentTime`, `duration`, `readyState`, `volume`, `loop`, `src`, `galat`),
   `konteks()`, `hitungKonteks()`, `daftar()`, `volume()`, `putarUlang()`.
 
@@ -350,12 +347,12 @@ mendadak. Modul memakai mesin keadaan (`sasaran`, `transisi`) yang dimajukan lew
 
 - Saat konteks berganti ke `pause` (`sasaran = null`), trek kota memudar keluar dulu
   lalu **dijeda di posisinya** (bukan direset); selama jeda tidak ada penulisan volume
-  ke trek kota dan `musicpaus.mp3` bawaan tetap berbunyi. Keluar pause memulai lagi
-  trek kota dari posisi tadi dengan fade in dari 0.
+  ke trek kota. Keluar pause memulai lagi trek kota dari posisi tadi dengan fade in
+  dari 0.
 - Bila sasaran berubah kembali ke lagu lama di tengah fade out (mis. pause dibatalkan
   cepat), fade out dibatalkan dan volume naik lagi ke penuh tanpa memulai ulang lagu.
 - Transisi ending -> Laporan Dampak tetap tanpa fade karena konteksnya tidak berubah
-  (`akhir`); `musicpaus` tidak dibersihkan saat `sasaran === null`.
+  (`akhir`).
 - `status().transisi` melaporkan `jenis` (`'keluar'` / `'masuk'`), `kunci` trek,
   `pending` (sasaran), `durasi`, dan `awal`.
 
@@ -396,7 +393,7 @@ Scene GDevelop `About` kini ditutupi overlay HTML buatan sendiri: `menu/about.js
   bawah.
 - Tombol **Kembali ke Menu** dan tombol `Esc` kembali ke `Main_Menu`; overlay About
   baru ditutup setelah scene bukan `About` dan menu utama tampil lagi. Musik menu
-  berlanjut tanpa restart/fade selama About, dan lagu `QnA.mp3` lama tetap dicegat.
+  berlanjut tanpa restart/fade selama About.
 - API uji `window.__jejakAbout`: `terbuka()`, `tampil()`, `sembunyi()`, `kembali()`,
   `status()` (`tujuan`, `kredit`, `adaTujuan`, `adaKredit`, `aset[{src,alt,dimuat}]`,
   `daftarAset`, `tombolKembali`).
@@ -1204,20 +1201,36 @@ Alur kamar pembuka tidak dipakai lagi (pemain baru langsung mulai di kota).
 
 ### Aset dan pembersihan Tahap 6
 
-Resource di `data.js` sekarang berjumlah **294 entri** dan semuanya ada di disk.
-Selain 56 entri yang tersisa setelah Tahap 6, 173 tekstur yang terhapus tidak
-sengaja sudah dipulihkan dari `HEAD` git (`82f8e2d`) beserta entri
-`usedResources`-nya, lalu dilanjutkan dengan 65 resource lain yang masih hilang
-(usedResources, potret/animasi warga, tekstur `identity_cont`/`Rain`/
-`Question_Box`, font `demibold.ttf`, dan berkas suara yang dirujuk `code*.js`)
-serta 27 aset statis debat (`background*.png`, potret warga, `Gala0.png`,
-`Franchise-Free-Bold.otf`; `debate.js` mencoba `.webp` lalu `.png`).
-`ruang eksibition [Recovered]-04.webp3.webp` (tombol jawaban About) tidak ada di
-git `HEAD`, jadi disalin dari build lama `D:\Data Azka\_sampah-build-dist-lama\`.
-Cadangan `data.js` dan daftar rollback ada di `D:\Data Azka\_sampah-repo-game\`
-(`pemulihan-gui-*`). Frame kursor (`cursor.png`, `NewSprite49.png`, `Kursor.png`)
-sengaja tidak dipulihkan karena fitur kursor gambar sudah dihapus. Pada
-Tahap 6 (lihat `D:\Data Azka\LAPORAN-HAPUS-FITUR.md`) dibuang:
+Resource di `data.js` sekarang berjumlah **131 entri** dan semuanya ada di disk:
+122 gambar, 4 font, 3 JSON dialog (`Bara`, `Sifa`, `Ending`), dan 2 audio
+(`klick-84928_XZxZHDkK.mp3`, `langkah.ogg`). Aset statis debat
+(`background*.png`, potret warga, `Gala0.png`, `Franchise-Free-Bold.otf`) tetap
+ada di disk karena direferensikan CSS/overlay debat, bukan lewat `data.js`.
+
+Pembersihan aset/lagu lama (16 Des 2026) membuang:
+- 163 resource dari `data.js`: 110 yang berkasnya memang tidak ada (103 gambar,
+  4 audio, 3 JSON dialog), 47 lagu/efek lama yang masih ada di disk, 5 gambar yatim
+  (`NewSprite41/44/45/61/74`), dan font `demibold.ttf`; entri `usedResources`
+  tiap layout ikut disaring (Ingame Eksplor 170 → 111, About 31 → 15, Main_Menu
+  39 → 10, Ending 46 → 6, Ganti Hari 25 → 8, pause 24 → 4, Phase 21 → 3,
+  top-level 14 → 5);
+- 55 berkas di disk (60,14 MB): semua isi `assets/audio/` kecuali
+  `klick-84928_XZxZHDkK.mp3` dan `langkah.ogg`, 7 gambar yatim
+  (`Adelia4.png`, `Sifa Irawati2.png`, `NewSprite41/44/45/61/74`), dan font
+  `demibold.ttf`;
+- semua panggilan suara/lagu lama di `code4/8/9/11/13/15/26.js` dan pembungkus
+  lagu lama di `menu/musik.js` (`DIBLOKIR`, hook `playMusicOnChannel`,
+  pembersih channel 0);
+- 11 panggilan `loadFromJsonFile` di `code4.js` untuk NPC yang berkas JSON-nya
+  tidak ada (`Galih`, `Jeffri`, `Arum`, `Hussain`, `Adelia`, `Avan`,
+  `Asmawi`, `Rino`, `Kavi`, `Disti`, `Zia`).
+
+Lagu latar tetap 4 berkas di `menu/assets/audio/` (`musik-menu.mp3`,
+`musik-kota.mp3`, `musik-debat.mp3`, `musik-akhir.mp3`). Cadangan `data.js`,
+`code*.js`, `menu/musik.js`, `README.md`, dan 55 berkas yang dipindahkan ada di
+`D:\Data Azka\_sampah-repo-game\pembersihan-aset-lama-20261216165718\`.
+
+Catatan Tahap 6 (lihat `D:\Data Azka\LAPORAN-HAPUS-FITUR.md`) membuang:
 
 - 2 layout mati (`confront scene`, `Cutscene_Sukses`) + `code0.js` (7,4 MB) dan
   `code10.js`; 202 skrip `gdjs-evtsext__*` yang tidak dipakai; ekstensi 3D dan
@@ -1244,7 +1257,7 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
 > Catatan: butir-butir di bawah adalah riwayat pengujian tiap tahap. Kondisi akhir
 > (Tahap 6 + Laporan Dampak + Cutscene Pembuka + Musik Latar + Suara Klik/Fade +
 > Tentang Game Buatan Sendiri): 7 scene (`Main_Menu`, `About`,
-> `Ingame Eksplor`, `Phase`, `Ganti Hari`, `pause`, `Ending`), 56 resource (ditambah
+> `Ingame Eksplor`, `Phase`, `Ganti Hari`, `pause`, `Ending`), 131 resource (ditambah
 > 3 ilustrasi cutscene pembuka di `menu/assets/opening/` dan 6 SVG About orisinal di
 > `menu/assets/about/`), semuanya ada di disk.
 > `test-splash` 11/11, `test-awal` 20/20, `test-cepat` 7/7, putaran penuh
@@ -1273,14 +1286,14 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
     `currentTime` kembali 0 sebelum trek baru mulai; trek baru mulai dari
     volume ~0,004 lalu naik bertahap sampai 0,7; `status().transisi` berganti
     `'keluar'` -> `'masuk'`. Pause: kota memudar 0,7 -> 0 lalu dijeda di
-    posisinya (tidak maju selama 700 ms), `musicpaus.mp3` tetap berbunyi;
-    keluar pause: kota mulai lagi dari volume 0 pada posisi yang sama lalu maju.
+    posisinya (tidak maju selama 700 ms); keluar pause: kota mulai lagi dari volume 0
+    pada posisi yang sama lalu maju.
   - **Tentang Game**: klik Tentang Game -> scene `About`, overlay `#jejak-about`
     tampil penuh (rect = kanvas, 11 titik uji tertutup, latar opak `#08101c`,
     `z-index: 2147482990`), teks tujuan *"Membangun kesadaran masyarakat tentang
     iklim di sekitarnya."* dan kredit *"Dibuat oleh Kelompok 11"* ada persis,
     6/6 aset SVG `menu/assets/about/` termuat (200) tanpa aset lama, tidak ada
-    overflow; `QnA.mp3` lama tidak berbunyi; musik menu berlanjut tanpa
+    overflow; musik menu berlanjut tanpa
     restart/fade; tombol Kembali dan `Esc` kembali ke `Main_Menu` (overlay
     tertutup, menu tampil, musik menu tetap berlanjut). Tangkapan layar:
     `D:\Data Azka\_uji-shots\musik\klik-about-*.jpg`.
@@ -1296,18 +1309,15 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
   Volume 100% menjadi 0,28 saat Volume game diubah ke 40%). Cutscene pembuka
   meneruskan lagu menu tanpa restart; setelah lapisan cutscene dan tirai pemuatan
   ditutup, konteks berganti ke kota (`musik-kota.mp3`) dan hanya trek kota yang
-  berbunyi. Lagu lokasi lama (`Siteba [music]2.mp3`, dll.), lagu konfrontasi lama
-  (`konfffforrrrrtttnn.mp3`), dan lagu ending lama (Different Heaven + sirene) tidak
-  berbunyi - Howler tidak memutar satu pun Howl musik lama, dan panggilan langsung
-  `gdjs.evtTools.sound.playMusicOnChannel(sc, 'Siteba [music]2.mp3', 0, ...)`
-  dicegat (channel 0 tetap kosong); berkas lama hanya ikut preload GDJS. Membuka
+  berbunyi. Semua lagu/efek lama sudah dihapus dari `code*.js`, `data.js`, dan
+  disk, sehingga channel suara GDJS tidak pernah memuat atau memutar berkas lama.
+  Membuka
   debat warga mengganti ke `musik-debat.mp3` dan menutupnya mengembalikan trek kota;
   ending memutar `musik-akhir.mp3` (Undertale), tombol Kembali ke laporan
   meneruskan lagu yang sama tanpa restart (posisi berjalan maju), dan menutup
-  laporan mengembalikan trek menu. Scene pause memutar `musicpaus.mp3` bawaan sambil
-  menjeda trek kota di posisinya (posisi tidak maju selama pause); setelah keluar
-  pause, trek kota lanjut dari posisi itu (bukan mulai dari 0) dan Howler tidak lagi
-  memutar `musicpaus`. Keempat trek diminta dengan status 200, tidak ada elemen
+  laporan mengembalikan trek menu. Scene pause menjeda trek kota di posisinya (posisi
+  tidak maju selama pause); setelah keluar pause, trek kota lanjut dari posisi itu
+  (bukan mulai dari 0). Keempat trek diminta dengan status 200, tidak ada elemen
   `<audio>` liar, 0 error/warn modul. Tangkapan layar: `D:\Data Azka\_uji-shots\musik\`.
 - `verif-musik-autoplay.js` 13/13 dengan `--autoplay-policy=document-user-activation-required`:
   sebelum ada gestur `play()` ditolak (`menungguGestur = true`, trek tidak berbunyi,
@@ -1320,11 +1330,16 @@ sudah dikonversi ke WebP, jadi partikel tetap tampil tanpa koneksi internet.
   dan memanggil `SceneStack.pop()` langsung. Saat menguji keluar pause terungkap dua
   hal: `isMusicOnChannelPlaying()` GDJS tetap `true` selama Howl dimuat (jadi tidak
   boleh dipakai untuk menentukan perlu-tidaknya `stop()`), dan Howler HTML5 memutar
-  ulang otomatis lagu ber-loop lewat handler `ended` ketika node dihentikan. Karena
-  itu `buangMusikKanal()` di `menu/musik.js` menetralkan `play()` pembungkus
-  HowlerSound, mematikan loop Howl (`_sounds[i]._loop = false` + `howl.loop(false)`),
-  lalu menghentikan Howl dan mengosongkan slot `_musics[kanal]`; setelah keluar pause
-  `musicpaus.mp3` berhenti total (tidak ada Howl aktif) dan tidak memicu muat ulang.
+  ulang otomatis lagu ber-loop lewat handler `ended` ketika node dihentikan.
+  (Sejak pembersihan aset lama, channel musik GDJS tidak dipakai lagi; semua trek
+  latar JEJAK memakai elemen `<audio>` di `menu/musik.js`.)
+
+- Pembersihan aset/lagu lama (16 Des 2026) diverifikasi headless: menu, mulai game,
+  jalan, pindah peta, dialog/quest, HUD, papan kota, debat, opening, ending, About,
+  dan Laporan Dampak tetap berjalan; request 404 turun dari 519 menjadi 0 (semua
+  resource di `data.js` ada di disk), `data.js` memuat 131 resource (122 gambar,
+  4 font, 3 JSON dialog, 2 audio), dan audio yang diputar hanya trek
+  `menu/assets/audio/musik-*.mp3` + `langkah.ogg` + klik UI menu.
 
 - Perbaikan layar ending & kekurangan ending buruk diuji 62/62 (`verif-perbaikan.js`):
   kartu ending baik dan buruk (kasus terpanjang dengan dua paragraf catatan) utuh di
