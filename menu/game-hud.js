@@ -18,14 +18,14 @@
 
   // Objek bawaan yang disembunyikan total (tidak perlu diklik lagi).
   //   Container_Tanggal, Hari, Phaserrrr, Lokasi, Kota -> plakat SITUARA/DAY/PAGI
-  //   protips            -> belah ketupat biru bertanda "?" di bawah plakat
+  // Belah ketupat "?" (protips) beserta tooltip "Tekan M untuk membuka Maps."
+  // sudah DIHAPUS dari proyek (data.js), jadi tidak lagi perlu disembunyikan.
   // Tombol STAT dan panel statistiknya, tombol PROGRESS beserta panel
   // "Lihat progress kamu dalam meyakinkan para Kanti", serta prompt/obrolan
   // F lama (Prezz_F, Sekilas_Ingfo, lu_kata_lucu_begitu) sudah DIHAPUS dari
   // proyek (data.js), jadi tidak lagi perlu disembunyikan di sini.
   var SEMBUNYIKAN = [
-    'Container_Tanggal', 'Hari', 'Phaserrrr', 'Lokasi', 'Kota',
-    'protips'
+    'Container_Tanggal', 'Hari', 'Phaserrrr', 'Lokasi', 'Kota'
   ];
 
   // Objek bawaan yang dibuat transparan tapi tetap bisa diklik. Klik dari

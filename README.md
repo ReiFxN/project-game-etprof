@@ -467,10 +467,10 @@ Inter 600 (`anton-400.woff2`, `inter-600.woff2`). `acuan-gui.png` adalah render
 acuan frame itu untuk pembanding visual.
 
 - **Objek bawaan yang disembunyikan** (scene lain tetap utuh): `Container_Tanggal`,
-  `Hari`, `Phaserrrr`, `Lokasi`, `Kota` (plakat SITEBA · DAY-1 · PAGI) dan
-  `protips` (belah ketupat "?").
-- **Fitur STATISTIK, PETA, tombol PROGRESS, dan obrolan `F` lama sudah dihapus
-  dari proyek**, bukan sekadar disembunyikan — lihat bagian *Fitur yang dihapus*.
+  `Hari`, `Phaserrrr`, `Lokasi`, `Kota` (plakat SITEBA · DAY-1 · PAGI).
+- **Fitur STATISTIK, PETA, tombol PROGRESS, obrolan `F` lama, dan tooltip
+  "Tekan M untuk membuka Maps." (ikon `protips`) sudah dihapus dari proyek**,
+  bukan sekadar disembunyikan — lihat bagian *Fitur yang dihapus*.
 - **Nomor hari dibaca hidup** dari objek teks `Hari` (`"DAY-1"` → `01`). Fase hari
   (`PAGI`/`SIANG`/`MALAM`) tidak ada di desain Figma, jadi tidak ditampilkan;
   matikan/nyalakan lewat `TAMPILKAN_FASE` di `menu/game-hud.js`.
@@ -893,6 +893,24 @@ Perjalanan antar lokasi tetap berjalan lewat jalur lama: berjalan ke tepi layar
 (event transisi mengubah `Location_Now` di `code4.js`), `Minigames_Travel`, lalu
 `Phase`/`Ganti Hari`. Tidak ada alur cerita yang bergantung pada `Maps Page` selain
 tombol M.
+
+**Tooltip "Tekan M untuk membuka Maps."** Belah ketupat biru `protips` (ikon "?" di
+bawah plakat hari) beserta kotak tooltip `Background_info` + `Teks_info_BB` dihapus
+dari scene `Ingame Eksplor`:
+
+- 3 objek + 3 instance dibuang dari `data.js`: `protips`, `Background_info`, dan
+  `Teks_info_BB`; resource `biruuAsset 41swellg.png` dicabut dari daftar resource
+  dan `usedResources`, lalu file asetnya (1061 byte) dihapus. Cadangan sebelum
+  perubahan ada di `D:\Data Azka\_cadangan\protips-20261217-030734\`;
+- kursor yang dulu diarahkan ke bekas ikon "?" tidak lagi memunculkan teks
+  "Tekan M untuk membuka Maps." maupun "Random tips. cek secara berkala." (peta
+  sendiri sudah dihapus lebih dulu);
+- event lama di `code4.js` dibiarkan: `getObjects()` untuk nama objek yang tidak
+  ada mengembalikan array kosong, jadi loop dan `cursorOnObject`-nya tidak pernah
+  jalan (diuji tanpa error baru). Pemicu tooltip lain (`Stat_button`,
+  `progress_button`, `Keluar_button`, `Nongkrong_Button`) juga sudah tidak ada di
+  layout sejak fitur-fiturnya dihapus;
+- `protips` dicabut dari daftar `SEMBUNYIKAN` di `menu/game-hud.js`.
 
 **Statistik.** Panel arketipe (KONSERVATOR/HUMANIS/PETAKA/CENDEKIA/NATURALIS) beserta
 tombol STAT dihapus dari scene `Ingame Eksplor`:
