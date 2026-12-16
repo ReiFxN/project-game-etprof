@@ -1,10 +1,3 @@
-/* ============================================================================
-   laporan-dampak.js - halaman Laporan Dampak Lingkungan JEJAK.
-
-   Tampil setelah pemain menekan "Kembali" di layar ending hari 3. Semua angka
-   diambil dari GET /api/report/:playerId (data database hasil permainan),
-   bukan dihitung ulang di browser.
-   ========================================================================== */
 (function () {
   'use strict';
 
