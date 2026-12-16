@@ -1,33 +1,3 @@
-/* ============================================================================
-   opening.js — cutscene pembuka JEJAK sebelum gameplay hari 1.
-
-   Dipicu dari tombol "Mulai Game" di menu utama (menu/main-menu.js). Selama
-   cutscene berjalan, scene GDevelop masih Main_Menu (tidak ada mekanik game
-   yang berjalan), lalu setelah selesai barulah game berpindah ke scene
-   "Ingame Eksplor" seperti biasa. Tombol "Lanjutkan" (simpanan) tidak melewati
-   cutscene ini.
-
-   Struktur lima scene (dialog persis sesuai naskah):
-     1. Teks   — layar hitam, empat paragraf narasi tampil bergantian.
-     2. Gambar — Rangga menuju festival; subtitle narator lalu dialog Rangga.
-     3. Gambar — sungai tercemar; subtitle narator lalu dua baris Rangga.
-     4. Teks   — layar hitam, dua paragraf narasi lalu monolog Rangga.
-     5. Gambar — Kepala Desa memberi misi; dialog lalu pudar ke gameplay.
-
-   Semua teks (narasi, subtitle, dialog) adalah elemen UI di opening.css.
-   Berkas gambar di menu/assets/opening/ tidak pernah diberi teks permanen.
-
-   Kontrol:
-     - Klik / Spasi / Enter / panah kanan : lanjut atau selesaikan ketikan
-     - Esc atau tombol "Lewati"           : lewati seluruh cutscene
-     - Narasi & subtitle maju otomatis; dialog karakter menunggu pemain
-       (sama seperti dialog bawaan game).
-
-   Untuk pengujian, tersedia window.__jejakOpening:
-     mulai({onSelesai}), lewati(), maju(), aktif(), status(), skrip(),
-     selesaiTransisi(), batal().
-   ========================================================================== */
-
 (function () {
   'use strict';
 
