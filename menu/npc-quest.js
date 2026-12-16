@@ -1274,7 +1274,7 @@
   }
 
   // Baris terakhir dialog warga langsung membuka debat konfrontasi
-  // (menu/debat-warga.js). Menang atau kalah, hasilnya dicatat: warga yang
+  // (fitur/gameplay-debat/debat-warga.js). Menang atau kalah, hasilnya dicatat: warga yang
   // debatnya gagal tidak bisa diajak bicara lagi dan tidak memberi koin penuh.
   function mulaiDebat(t) {
     var d = window.__galagakDebate;

@@ -180,7 +180,7 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 <script src="Extensions/Effects/pixi-filters/filter-drop-shadow.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-godray.js" crossorigin="anonymous"></script>
 	<script src="Extensions/Effects/pixi-filters/filter-outline.js" crossorigin="anonymous"></script>
-	<script src="script/engine/code4.js" crossorigin="anonymous"></script>
+	<script src="fitur/gerak-karakter/code4.js" crossorigin="anonymous"></script>
 	<script src="script/engine/code8.js" crossorigin="anonymous"></script>
 	<script src="script/engine/code9.js" crossorigin="anonymous"></script>
 	<script src="script/engine/code11.js" crossorigin="anonymous"></script>
@@ -190,7 +190,7 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 	<script src="script/engine/data.js" crossorigin="anonymous"></script>
 
 	<!-- Debat konfrontasi (menggantikan tarung kartu) -->
-	<link rel="stylesheet" href="style/debate.css">
+	<link rel="stylesheet" href="fitur/gameplay-debat/debate.css">
 	<!-- Menu utama JEJAK (menggantikan tampilan scene Main_Menu) -->
 	<link rel="stylesheet" href="menu/main-menu.css">
 	<!-- HUD gameplay JEJAK di kota (menggantikan HUD bawaan Ingame Eksplor) -->
@@ -198,7 +198,7 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 	<!-- Papan kota: bangun fasilitas dengan koin dari debat -->
 	<link rel="stylesheet" href="menu/kota-papan.css">
 	<!-- Peta kedua (Bazar) dan tirai perpindahan antar peta -->
-	<link rel="stylesheet" href="menu/peta-dua.css">
+	<link rel="stylesheet" href="fitur/pindah-scene/peta-dua.css">
 	<!-- NPC pemberi quest di Siteba (tombol F) -->
 	<link rel="stylesheet" href="menu/npc-quest.css">
 	<!-- Layar akhir cerita hari 3 (ending baik / buruk) -->
@@ -250,18 +250,18 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 	</script>
 	<!-- Isi debat untuk enam warga pemberi quest (Pak Agus, Bang Remi, Rian,
 	     Tatang, Mamak Mamak, Ilham), diserahkan ke debate.js lewat opsi `data`. -->
-	<script src="menu/debat-warga.js"></script>
+	<script src="fitur/gameplay-debat/debat-warga.js"></script>
 	<!-- Pencatatan laporan dampak lingkungan (backend Express + MySQL).
 	     jejak-api.js mengirim event secara non-blocking; argumen.js menentukan
 	     jenis argumen dari teks pilihan pemain. -->
-	<script src="shared/argumen.js"></script>
+	<script src="fitur/gameplay-debat/argumen.js"></script>
 	<script src="menu/jejak-api.js"></script>
-	<script src="script/game/debate.js"></script>
+	<script src="fitur/gameplay-debat/debate.js"></script>
 	<!-- Modul hasil belajar dari teman-teman (jalan-karakter + scene-save).
 	     Logikanya dipakai, bukan tampilannya: transisi.js = tirai + penjaga
 	     klik ganda, simpan-game.js = simpanan berlapis (versi + migrasi). -->
-	<script src="menu/transisi.js"></script>
-	<script src="menu/simpan-game.js"></script>
+	<script src="fitur/pindah-scene/transisi.js"></script>
+	<script src="fitur/pindah-scene/simpan-game.js"></script>
 	<!-- Cutscene pembuka (dipicu tombol Mulai Game di menu utama). -->
 	<script src="menu/opening.js"></script>
 	<!-- Musik latar per suasana: menu, keliling kota, debat, ending/laporan. -->
@@ -270,7 +270,7 @@ var gdjs;(function(l){const i={info:console.log,warning:console.warn,error:conso
 	<!-- Halaman Tentang Game JEJAK (tujuan game + kredit Kelompok 11). -->
 	<script src="menu/about.js"></script>
 	<script src="menu/kota-papan.js"></script>
-	<script src="menu/peta-dua.js"></script>
+	<script src="fitur/pindah-scene/peta-dua.js"></script>
 	<!-- Dialog warga memakai objek dialog bawaan game (letterbox + potret +
 	     papan nama), sama seperti dialog Galih - Tukang Fotokopi. -->
 	<script src="menu/dialog-bawaan.js"></script>

@@ -5,7 +5,7 @@ const { pool, adalahDuplikat } = require('../db');
 const { asyncHandler, HttpError } = require('../utils/http');
 const V = require('../utils/validasi');
 const { pastikanSesi } = require('../services/sesi');
-const { klasifikasi: klasifikasiArgumen, valid: jenisArgumenValid } = require('../../../shared/argumen');
+const { klasifikasi: klasifikasiArgumen, valid: jenisArgumenValid } = require('../../../fitur/gameplay-debat/argumen');
 
 const router = express.Router();
 

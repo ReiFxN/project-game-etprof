@@ -12,7 +12,7 @@ const assert = require('assert');
 const crypto = require('crypto');
 const { buatApp } = require('../src/app');
 const { pool } = require('../src/db');
-const klasifikasiArgumen = require('../../shared/argumen');
+const klasifikasiArgumen = require('../../fitur/gameplay-debat/argumen');
 
 const CLOSING = 'Your journey may have ended, but the traces you leave behind will continue.';
 

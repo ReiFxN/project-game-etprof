@@ -576,13 +576,13 @@ bazar festival" (node `30:2`, panorama 8052×1080). Perpindahan terjadi dengan
   *"Balik ke Siteba"* → kembali ke Siteba di ujung kanan.
 
 Perpindahan ditutup tirai gelap ±200 ms supaya tidak terasa melompat, memakai
-`menu/transisi.js` (logika modul `scene-save` milik teman-teman) yang juga menolak
+`fitur/pindah-scene/transisi.js` (logika modul `scene-save` milik teman-teman) yang juga menolak
 permintaan kedua selama tirai masih berjalan. Setelah pindah, pemain muncul di sisi
 seberang (masuk Bazar di tepi kiri, balik ke Siteba di tepi kanan), jadi arah jalan
 tidak terputus.
 
-Berkas: `menu/peta-dua.js` (logika), `menu/peta-dua.css` (tirai + petunjuk), dan
-`menu/transisi.js` (urutan buka-tutup tirai).
+Berkas: `fitur/pindah-scene/peta-dua.js` (logika), `fitur/pindah-scene/peta-dua.css` (tirai + petunjuk), dan
+`fitur/pindah-scene/transisi.js` (urutan buka-tutup tirai).
 
 - **Tidak ada scene baru.** Seluruh kota adalah satu layout `Ingame Eksplor`, dan
   latar kotanya dipilih lewat animasi objek `Front`/`Black`/`Pohohon` yang namanya
@@ -627,7 +627,7 @@ Berkas: `menu/peta-dua.js` (logika), `menu/peta-dua.css` (tirai + petunjuk), dan
 Kota pertama hanya berisi **papan kota dan satu warga**: Pak Rusdi, pemberi quest
 pertama. Orang-orang yang harus ditanya tinggal di peta kedua (Bazar). Berkas:
 `menu/npc-quest.js` (logika + pil/toast), `menu/npc-quest.css` (pil + toast),
-`menu/dialog-bawaan.js` (penggerak dialog bawaan game), dan `menu/debat-warga.js`
+`menu/dialog-bawaan.js` (penggerak dialog bawaan game), dan `fitur/gameplay-debat/debat-warga.js`
 (isi debat tiap warga).
 
 | Warga | Peta | Posisi panorama | Peran |
@@ -731,7 +731,7 @@ pertama. Orang-orang yang harus ditanya tinggal di peta kedua (Bazar). Berkas:
   **Ilham** – panitia festival) memakai bentuk dua arah yang sama, tujuh sampai
   delapan baris per warga, dan baris terakhirnya juga langsung masuk debat.
 - **Baris terakhir dialog saksi langsung masuk debat.** Tiap warga membuka
-  **debat warga** (`menu/debat-warga.js`, tipe `Warga`) begitu dialognya selesai —
+  **debat warga** (`fitur/gameplay-debat/debat-warga.js`, tipe `Warga`) begitu dialognya selesai —
   debat ini mencatat `1/3`, `2/3`, `3/3`, tetapi **tidak** mengubah babak cerita,
   hari, atau lokasi. Bicara lagi dengan warga yang sudah didengar hanya
   menampilkan satu baris pengingat, tanpa membuka debat ulang.
@@ -816,20 +816,20 @@ Papan Kota, dan Bazar.
 
 | Modul asal | Yang dipakai | Berkas di game |
 | --- | --- | --- |
-| `scene-save/transisi.js` | tirai tutup → kerja saat layar gelap → jeda → buka, dengan satu penjaga agar klik kedua diabaikan | `menu/transisi.js` |
-| `scene-save/save.js` | nomor versi + migrasi, `JSON.parse` selalu dibungkus `try`, keterangan slot (`disimpanPada`, hari, lokasi), `terbaru()` | `menu/simpan-game.js` |
+| `scene-save/transisi.js` | tirai tutup → kerja saat layar gelap → jeda → buka, dengan satu penjaga agar klik kedua diabaikan | `fitur/pindah-scene/transisi.js` |
+| `scene-save/save.js` | nomor versi + migrasi, `JSON.parse` selalu dibungkus `try`, keterangan slot (`disimpanPada`, hari, lokasi), `terbaru()` | `fitur/pindah-scene/simpan-game.js` |
 | `jalan-karakter/game.js` | tidak dipindahkan — lihat catatan di bawah | — |
 
-**`menu/transisi.js`** menyediakan `Transisi.jalankan({tirai, durasi, jeda, tengah,
+**`fitur/pindah-scene/transisi.js`** menyediakan `Transisi.jalankan({tirai, durasi, jeda, tengah,
 selesai})`, `Transisi.terkunci()`, dan `Transisi.lepas()` (untuk pengujian). Pemakainya
 menyediakan elemen tirai sendiri, karena tiap bagian game punya tirai dengan warna dan
 z-index berbeda. Yang memakainya sekarang: perpindahan Siteba ↔ Bazar di
-`menu/peta-dua.js` (`durasi` 200 ms, `jeda` 120 ms — angka 200 sengaja sedikit di atas
+`fitur/pindah-scene/peta-dua.js` (`durasi` 200 ms, `jeda` 120 ms — angka 200 sengaja sedikit di atas
 `transition: opacity 190ms` di `peta-dua.css`, supaya peta tidak berganti sebelum layar
 benar-benar gelap). Kalau modul ini gagal dimuat, `peta-dua.js` kembali memakai urutan
 `setTimeout` lamanya, jadi peta kedua tidak ikut mati.
 
-**`menu/simpan-game.js`** menyimpan **potret seluruh berkas simpanan GDevelop**
+**`fitur/pindah-scene/simpan-game.js`** menyimpan **potret seluruh berkas simpanan GDevelop**
 (semua `localStorage` berawalan `GDJS_`) ke slot sendiri, bukan menyusun ulang daftar
 variabel. Satu slot berarti satu simpanan utuh — variabel global, array, boolean cerita,
 dan lokasi — tanpa perlu mendaftar satu per satu, dan tanpa risiko lupa satu kunci.
@@ -932,7 +932,7 @@ dalam meyakinkan para Kanti"* dan seluruh obrolan `F` lama (`Prezz_F`,
 
 Debat konfrontasi yang aktif di gameplay saat ini adalah **debat warga pemberi
 quest** (Pak Agus, Bang Remi, Rian, Tatang, Mamak Mamak, Ilham). Isi lawan ada di
-`menu/debat-warga.js` dan dijalankan oleh `script/game/debate.js` lewat
+`fitur/gameplay-debat/debat-warga.js` dan dijalankan oleh `fitur/gameplay-debat/debate.js` lewat
 `openWarga(id, ...)` dari `menu/npc-quest.js`. Scene tarung asli (`confront scene`)
 dan `Cutscene_Sukses` sudah dihapus pada Tahap 6; berkas `code0.js` dan `code10.js`
 dipindahkan ke `_sampah-repo-game/stage6/`.
@@ -943,7 +943,7 @@ dipindahkan ke `_sampah-repo-game/stage6/`.
 - Setiap ronde menampilkan pernyataan lawan, tiga pilihan jawaban, dan tombol
   **TEKAN** (`P`) untuk membuka petunjuk. Petunjuk memakai satu kesempatan tekanan.
 - **Setiap warga punya lima ronde.** Semua ronde, pilihan, dan target ditulis
-  lengkap di `menu/debat-warga.js`.
+  lengkap di `fitur/gameplay-debat/debat-warga.js`.
 - **Menang butuh meter *dan* jawaban tepat.** Selain `KEPERCAYAAN`/`KEPEDULIAN`
   mencapai target, jumlah jawaban tepat minimal `ceil(ronde / 2)` — 3 dari 5 untuk
   debat lima ronde. Target meter lima ronde dinaikkan bertahap
@@ -959,7 +959,7 @@ dipindahkan ke `_sampah-repo-game/stage6/`.
   `Ganti Hari` (hari berganti jadi siang/malam dan pemain dilempar kembali ke kamar)
   sudah dihapus dari `applySuccessProgress()`.
   - `Warga` (satu-satunya tipe yang punya data lawan saat ini) → debat dari
-    dialog warga quest (`menu/debat-warga.js`).
+    dialog warga quest (`fitur/gameplay-debat/debat-warga.js`).
     Lawan dan isinya diambil dari `window.GALAGAK_DEBAT_WARGA` lewat
     `openWarga(id, {location, onWin, onFail})`; enam warga (tahap 1: agus,
     remi, rian; tahap 2: tatang, mamak, ilham). Menang memberi 20 koin lalu
@@ -967,12 +967,12 @@ dipindahkan ke `_sampah-repo-game/stage6/`.
     memanggil `onFail`, dan tombolnya `LANJUT BERJALAN` (tanpa `COBA LAGI`).
     Keduanya mencatat `1/3`…`3/3`, tanpa menyentuh `Babak`, `Saiyo`, hari, atau
     lokasi. Label mode menampilkan `WARGA · <LOKASI>`.
-- Target, pilihan, dan dialog tiap warga ada di `menu/debat-warga.js`. Tampilan
-  dan animasi ada di `style/debate.css`.
+- Target, pilihan, dan dialog tiap warga ada di `fitur/gameplay-debat/debat-warga.js`. Tampilan
+  dan animasi ada di `fitur/gameplay-debat/debate.css`.
 - Kontrol: `Space`/`Enter` lanjut, `1`–`3` pilih jawaban, panah fokus pilihan,
   `P` tekan, `Esc` diabaikan agar tidak keluar tanpa sengaja. Mouse/touch juga aktif.
 - Untuk pengujian, tersedia `window.__galagakDebate.openWarga(id, opts)` (isi
-  lawan diambil dari `menu/debat-warga.js`), `openForTest({data, tipe, location})`
+  lawan diambil dari `fitur/gameplay-debat/debat-warga.js`), `openForTest({data, tipe, location})`
   bila ingin memberi data lawan sendiri, dan `window.__galagakDebate.state()`.
   `state()` memuat `ronde` (jumlah argumen lawan) serta `benar`/`jawab`.
 
@@ -1036,7 +1036,7 @@ bukan angka contoh):
   fasilitas yang dibangun, hari selesai, jawaban tepat, dan total ronde.
 - **Pemakaian argumen**: porsi *Evidence* (Bukti), *Consequence* (Konsekuensi),
   *Empathy* (Empati), dan *Listen* (Mendengar) beserta jumlah dan persentasenya.
-  Jenis argumen ditentukan dari teks pilihan pemain oleh `shared/argumen.js`
+  Jenis argumen ditentukan dari teks pilihan pemain oleh `fitur/gameplay-debat/argumen.js`
   (dipakai bersama browser dan backend), tanpa mengubah dialog debat.
 - **Riwayat keputusan**: NPC, teks argumen yang dipilih, jenis argumen, hari,
   dan hasil debatnya (*Sepakat* / *Belum Sepakat*).
@@ -1065,7 +1065,7 @@ bukan angka contoh):
     Tempat Pembuangan Baru). Komponen yang nilainya sudah ≥ 60 tidak disalahkan.
   - **Catatan tambahan** dari `player_decisions`: jumlah argumen lemah (`weak` /
     Ditolak) dan argumen cukup (`okay` / Cukup), serta porsi argumen Empati +
-    Mendengar yang rendah (< 40%) dari klasifikasi teks argumen (`shared/argumen.js`).
+    Mendengar yang rendah (< 40%) dari klasifikasi teks argumen (`fitur/gameplay-debat/argumen.js`).
   - Tiap komponen membawa `kode`, `judul`, `nilai`, `ringkas`, `rincian`, `saran`,
     dan angka pendukung; `menu/laporan-dampak.js` merendernya sebagai
     `.jl-kekurangan` (lencana `YANG MASIH KURANG`, kartu skor, daftar rincian,
@@ -1100,7 +1100,7 @@ Semua tabel anak memakai `session_id` dengan foreign key `ON DELETE CASCADE`.
   `null` untuk ending baik).
 
 Modul frontend: `menu/jejak-api.js` (klien API anonim, antrean + retry singkat),
-`shared/argumen.js` (klasifikasi jenis argumen), `menu/laporan-dampak.js` +
+`fitur/gameplay-debat/argumen.js` (klasifikasi jenis argumen), `menu/laporan-dampak.js` +
 `menu/laporan-dampak.css`. Pencatatan dipasang di `debate.js` (pilihan argumen
 dan hasil debat), `menu/kota-papan.js` (fasilitas), `menu/main-menu.js` (sesi
 baru), dan `menu/ending.js` (hasil akhir + pembukaan laporan).
@@ -1111,50 +1111,59 @@ baru), dan `menu/ending.js` (hasil akhir + pembukaan laporan).
 
 ```
 index.html              # bootstrap GDJS: new gdjs.RuntimeGame(...)
-script/engine/data.js   # project data (scene, objek, resource) — sumber kebenaran
-script/engine/code4,8,9,11,13,15,26.js # logika event scene yang tersisa (UTF-8; code11.js disesuaikan untuk START)
+manifest.webmanifest
+
+fitur/                  # modul fitur utama (kode buatan sendiri)
+  gameplay-debat/       # gameplay debat konfrontasi warga
+    debate.js           # mesin debat warga
+    debat-warga.js      # isi debat tiap warga quest (tipe Warga)
+    debate.css          # tampilan overlay debat konfrontasi
+    argumen.js          # klasifikasi jenis argumen (browser + backend)
+  gerak-karakter/       # gerak karakter Kevin di Ingame Eksplor
+    code4.js            # event scene: jalan, animasi, batas, kunci dialog, kamera/panorama
+  pindah-scene/         # pindah scene/peta + simpan lokasi
+    transisi.js         # tirai pindah layar + penjaga klik ganda (modul scene-save)
+    peta-dua.js         # peta kedua (Bazar) + perpindahan lewat ujung peta
+    peta-dua.css        # tirai pindah peta + petunjuk ujung peta
+    simpan-game.js      # simpanan berlapis 4 slot, versi + migrasi (modul scene-save)
+
+menu/                   # overlay & modul gameplay lain
+  main-menu.css         # tampilan overlay menu utama (desain JEJAK)
+  main-menu.js          # logika overlay menu + pindah scene
+  game-hud.css          # tampilan HUD gameplay di kota (desain JEJAK)
+  game-hud.js           # logika HUD kota + penerusan klik ke objek asli
+  kota-papan.css        # tampilan papan kota + panel BANGUN KOTA
+  kota-papan.js         # logika papan kota, koin, dan penyimpanannya
+  npc-quest.css         # tampilan pil "F Bicara" + toast quest
+  npc-quest.js          # warga pemberi quest di Siteba + keadaannya
+  dialog-bawaan.js      # penggerak dialog bawaan game (letterbox, potret, ketikan)
+  ending.css            # tampilan layar ending hari 3 (baik / buruk)
+  ending.js             # logika nilai debat + papan dan layar ending
+  opening.css           # tampilan cutscene pembuka (teks, gambar + letterbox, dialog)
+  opening.js            # alur cutscene pembuka sebelum hari 1 + API ujinya
+  musik.js              # musik latar per suasana + fade out/in
+  about.css             # tampilan halaman Tentang Game buatan sendiri
+  about.js              # overlay scene About: tujuan game + kredit Kelompok 11
+  jejak-api.js          # klien API laporan dampak (ID anonim, antrean, retry)
+  laporan-dampak.css    # tampilan Laporan Dampak Lingkungan
+  laporan-dampak.js     # logika + render Laporan Dampak Lingkungan
+  assets/               # gambar, SVG, dan font dari Figma
+  assets/gui/           # aset HUD gameplay (Figma 27:2) + acuan render + ikon koin
+  assets/kota/          # panorama latar kota (Figma 18:2 dan 30:2) + bahan mentahnya
+  assets/opening/       # 3 ilustrasi cutscene pembuka (tanpa teks permanen)
+  assets/about/         # 6 SVG orisinal halaman Tentang Game (ilustrasi, ikon, lencana, cap)
+  assets/audio/         # 4 lagu latar JEJAK (musik-menu, musik-kota, musik-debat, musik-akhir)
+
+script/engine/data.js   # project data (scene, objek, resource) - sumber kebenaran
+script/engine/code8,9,11,13,15,26.js # logika event scene lain (UTF-8; code11.js disesuaikan untuk START)
 script/engine/          # runtime GDJS (gd.js, runtimegame.js, scenestack.js, ...) + ekstensi event
-script/game/debate.js   # mesin debat warga
-style/debate.css        # tampilan overlay debat konfrontasi
 assets/images/          # gambar game (latar, karakter, NPC, potret, ikon lama)
 assets/audio/           # efek suara + musik bawaan game
 assets/fonts/           # font kustom game
 assets/data/            # data dialogue-tree (Bara.json, Ending.json, Sifa.json)
-menu/main-menu.css      # tampilan overlay menu utama (desain JEJAK)
-menu/main-menu.js       # logika overlay menu + pindah scene
-menu/game-hud.css       # tampilan HUD gameplay di kota (desain JEJAK)
-menu/game-hud.js        # logika HUD kota + penerusan klik ke objek asli
-menu/kota-papan.css     # tampilan papan kota + panel BANGUN KOTA
-menu/kota-papan.js      # logika papan kota, koin, dan penyimpanannya
-menu/peta-dua.css       # tirai pindah peta + petunjuk ujung peta
-menu/peta-dua.js        # peta kedua (Bazar) + perpindahan lewat ujung peta
-menu/npc-quest.css      # tampilan pil "F Bicara" + toast quest
-menu/npc-quest.js       # warga pemberi quest di Siteba + keadaannya
-menu/dialog-bawaan.js   # penggerak dialog bawaan game (letterbox, potret, ketikan)
-menu/debat-warga.js     # isi debat tiap warga quest (tipe Warga)
-menu/ending.css         # tampilan layar ending hari 3 (baik / buruk)
-menu/ending.js          # logika nilai debat + papan dan layar ending
-menu/opening.css        # tampilan cutscene pembuka (teks, gambar + letterbox, dialog)
-menu/opening.js         # alur cutscene pembuka sebelum hari 1 + API ujinya
-menu/musik.js           # musik latar per suasana (menu, kota, debat, ending + laporan) + fade out/in
-menu/about.css          # tampilan halaman Tentang Game buatan sendiri
-menu/about.js           # overlay scene About: tujuan game + kredit Kelompok 11
-menu/jejak-api.js       # klien API laporan dampak (ID anonim, antrean, retry)
-menu/laporan-dampak.css # tampilan Laporan Dampak Lingkungan
-menu/laporan-dampak.js  # logika + render Laporan Dampak Lingkungan
-shared/argumen.js       # klasifikasi jenis argumen (browser + backend)
-backend/                # REST API Express + MySQL (schema.sql, src/, test/)
-menu/transisi.js        # tirai pindah layar + penjaga klik ganda (modul scene-save)
-menu/simpan-game.js     # simpanan berlapis 4 slot, versi + migrasi (modul scene-save)
-menu/assets/            # gambar, SVG, dan font dari Figma
-menu/assets/gui/        # aset HUD gameplay (Figma 27:2) + acuan render + ikon koin
-menu/assets/kota/       # panorama latar kota (Figma 18:2 dan 30:2) + bahan mentahnya
-menu/assets/opening/    # 3 ilustrasi cutscene pembuka (tanpa teks permanen)
-menu/assets/about/      # 6 SVG orisinal halaman Tentang Game (ilustrasi, ikon, lencana, cap)
-menu/assets/audio/      # 4 lagu latar JEJAK (musik-menu, musik-kota, musik-debat, musik-akhir)
+backend/                # REST API Express + MySQL/Supabase (schema.sql, src/, test/)
 libs/, pixi-renderers/, Extensions/, events-tools/, splash/, object-capabilities/,
 howler-sound-manager/, fontfaceobserver-font-manager/
-manifest.webmanifest
 ```
 
 7 scene aktif: `Main_Menu`, `About`, `Ingame Eksplor`, `Phase`, `Ganti Hari`, `pause`,

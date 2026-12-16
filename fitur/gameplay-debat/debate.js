@@ -1,6 +1,6 @@
 /* ==========================================================================
    GALAGAK — DEBAT KONFRONTASI (engine)
-   Menjalankan debat warga pemberi quest (isi lawan ada di menu/debat-warga.js).
+   Menjalankan debat warga pemberi quest (isi lawan ada di fitur/gameplay-debat/debat-warga.js).
 
    Cara kerja:
    1. menu/npc-quest.js memanggil openWarga(id, ...) saat pemain berdebat.
@@ -799,7 +799,7 @@
   // (LATIHAN DEBAT dari HUD kota) bisa diulang tanpa batas, jadi sengaja tidak
   // memberi koin supaya tidak bisa dipakai menambang koin. Penyimpanan dan
   // pembelanjaan koin ada di modul Papan Kota (menu/kota-papan.js).
-  // "Warga" = debat warga pemberi quest (menu/debat-warga.js). Debat ini juga
+  // "Warga" = debat warga pemberi quest (fitur/gameplay-debat/debat-warga.js). Debat ini juga
   // debat cerita yang sesungguhnya, jadi tetap memberi koin.
   var TIPE_BERI_KOIN = { Real: true, Warga: true };
 
@@ -1619,7 +1619,7 @@
         onFail: opts.onFail
       });
     },
-    // Debat warga pemberi quest (menu/debat-warga.js). Isi lawan diambil dari
+    // Debat warga pemberi quest (fitur/gameplay-debat/debat-warga.js). Isi lawan diambil dari
     // id warga: agus, remi, rian (hari 1); tatang, mamak, ilham (hari 2).
     openWarga: function (id, opts) {
       var bank = window.GALAGAK_DEBAT_WARGA || {};

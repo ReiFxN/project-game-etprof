@@ -447,7 +447,7 @@
     lepasTombol();
     pastikanTirai();
 
-    // Tirai dan penjaga klik ganda dipinjam dari menu/transisi.js (logika
+    // Tirai dan penjaga klik ganda dipinjam dari fitur/pindah-scene/transisi.js (logika
     // modul scene-save): tutup 200 ms, ganti peta saat layar gelap, jeda
     // 120 ms, lalu buka. Angka 200 sengaja sedikit di atas `transition:
     // opacity 190ms` di peta-dua.css supaya peta tidak berganti sebelum

@@ -174,7 +174,7 @@
   // Save game disimpan GDevelop sebagai localStorage["GDJS_<nama file>"].
   // Berkas "Save_File" hanya dibuat saat pemain benar-benar menyimpan.
   //
-  // Sejak menu/simpan-game.js dipasang, isi berkas-berkas itu juga disalin ke
+  // Sejak fitur/pindah-scene/simpan-game.js dipasang, isi berkas-berkas itu juga disalin ke
   // slot sendiri ("galagak-save:0..3") bersama versi dan keterangannya. Slot
   // tetap sah walaupun berkas GDJS_ sudah terhapus, jadi tombol Lanjutkan
   // harus muncul selama salah satunya masih ada.
@@ -759,7 +759,7 @@
   // berikutnya. Akibatnya loop game mati permanen dan layar membeku.
   // Karena itu aset dimuat lebih dulu, supaya replace() menempuh jalur sinkron.
   //
-  // Kenapa tirai di sini tidak memakai menu/transisi.js: modul itu memakai
+  // Kenapa tirai di sini tidak memakai fitur/pindah-scene/transisi.js: modul itu memakai
   // durasi tetap (tutup - kerja - jeda - buka). Tirai menu tidak bisa begitu,
   // karena lama menutupnya bergantung pada berapa lama aset kota (panorama
   // 8052 x 1080) selesai dimuat dan digambar — bisa 1 detik, bisa 15 detik.
@@ -940,7 +940,7 @@
   // mereset penanda progres apa pun. Lokasi tidak ditentukan ulang — pemain
   // melanjutkan persis di tempat ia menyimpan.
   function lanjutkanGame() {
-    // Jalur utama memakai slot berlapis (menu/simpan-game.js). Satu slot
+    // Jalur utama memakai slot berlapis (fitur/pindah-scene/simpan-game.js). Satu slot
     // menyimpan potret seluruh berkas simpanan GDevelop, jadi memuatnya
     // berarti menulis ulang berkas-berkas itu ke localStorage; muatSimpanan()
     // lalu membacanya persis seperti tombol Continue bawaan.

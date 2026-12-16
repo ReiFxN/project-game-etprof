@@ -33586,7 +33586,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat menu/peta-dua.js). */
+/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat fitur/pindah-scene/peta-dua.js). */
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Bazar");
 }
 }
@@ -33622,7 +33622,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat menu/peta-dua.js). */
+/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat fitur/pindah-scene/peta-dua.js). */
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Bazar");
 }
 }
@@ -33658,7 +33658,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat menu/peta-dua.js). */
+/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat fitur/pindah-scene/peta-dua.js). */
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Bazar");
 }
 }
@@ -33694,7 +33694,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat menu/peta-dua.js). */
+/* JEJAK: NPC kota pertama dipindah ke peta Bazar (lihat fitur/pindah-scene/peta-dua.js). */
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(9).getAsString() == "Bazar");
 }
 }

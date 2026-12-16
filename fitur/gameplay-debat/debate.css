@@ -6,19 +6,19 @@
 
 @font-face {
   font-family: "GD Franchise";
-  src: url("../assets/fonts/Franchise-Free-Bold.otf") format("opentype");
+  src: url("../../assets/fonts/Franchise-Free-Bold.otf") format("opentype");
   font-display: swap;
 }
 @font-face {
   font-family: "GD Lugati";
-  src: url("../assets/fonts/Lugati%20RGLR.otf") format("opentype");
+  src: url("../../assets/fonts/Lugati%20RGLR.otf") format("opentype");
   font-display: swap;
 }
 /* FONT DIHAPUS (berkas sudah tidak ada): PilsenPlakat.ttf */
 
 @font-face {
   font-family: "GD Gomarice";
-  src: url("../assets/fonts/gomarice_no_continue.ttf") format("truetype");
+  src: url("../../assets/fonts/gomarice_no_continue.ttf") format("truetype");
   font-display: swap;
 }
 
