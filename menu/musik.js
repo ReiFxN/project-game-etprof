@@ -1,33 +1,3 @@
-/* ============================================================================
-   musik.js — musik latar JEJAK per suasana permainan.
-
-   Empat lagu (disalin ke menu/assets/audio/):
-     menu  : menu/assets/audio/musik-menu.mp3   — Main_Menu, About, cutscene pembuka
-     kota  : menu/assets/audio/musik-kota.mp3   — keliling kota (Ingame Eksplor, Phase, Ganti Hari)
-     debat : menu/assets/audio/musik-debat.mp3  — overlay debat konfrontasi
-     akhir : menu/assets/audio/musik-akhir.mp3  — layar ending dan Laporan Dampak
-
-   Prinsip:
-   - Tidak mengubah mekanika game. Modul ini hanya memantau keadaan (scene aktif,
-     menu, cutscene, debat, ending, laporan) lalu memutar satu <audio> yang sesuai.
-   - Saat suasana berganti, lagu lama memudar (fade out) lebih dulu sampai hening,
-     baru lagu berikutnya mulai dari awal sambil memudar naik (fade in). Kembali
-     dari scene pause ke suasana yang sama melanjutkan lagu dari posisi semula
-     dengan fade in. Durasi: FADE_KELUAR lalu FADE_MASUK.
-   - Efek suara (playSound) tetap ditangani GDJS; modul ini hanya mengatur
-     empat lagu latar JEJAK di atas. Musik kota dijeda sementara selama scene
-     pause dan dilanjutkan lagi setelahnya.
-   - Volume mengikuti pengaturan Volume game (0-100) yang sama dengan slider di
-     menu utama, dikalikan volume dasar 0.7.
-   - Browser modern melarang bunyi sebelum ada interaksi pengguna; bila play()
-     ditolak (NotAllowedError), modul menunggu gestur pertama (klik/sentuh/tombol)
-     lalu mencoba lagi.
-
-   Untuk pengujian tersedia window.__jejakMusik:
-     status(), konteks(), hitungKonteks(), daftar(), putarUlang(), volume().
-   status() juga memuat `transisi` ({jenis: 'keluar'|'masuk', ...} atau null)
-   dan `fadeMs` untuk memeriksa proses fade.
-   ========================================================================== */
 (function () {
   'use strict';
 
