@@ -1,21 +1,3 @@
-/* ============================================================================
-   game-hud.css — GUI gameplay JEJAK di atas canvas GDevelop.
-
-   Menggantikan HUD bawaan scene "Ingame Eksplor" dengan desain Figma
-   "JEJAK · GUI gameplay" (node 27:2, 1920 x 1080), lengkap dengan:
-
-     Indikator hari   (27:25)  plakat diagonal merah-krem + "DAY" + nomor hari
-     Quest            (27:34)  plakat bersudut krem, ikon tanda seru
-     Aksi latihan     (27:49)  plakat bersudut biru, ikon balon debat, panah
-
-   Semua ukuran di bawah memakai piksel desain 1920 x 1080, sama dengan kanvas
-   game. Skala ke ukuran layar diatur oleh game-hud.js lewat transform.
-
-   Catatan: file ini hanya menyentuh HUD kota. Elemen HUD asli di dalam kanvas
-   disembunyikan oleh game-hud.js, bukan dihapus dari proyek GDevelop, supaya
-   scene lain (nongkrong, tutorial, konfrontasi) tetap utuh.
-   ========================================================================== */
-
 @font-face {
   font-family: 'JEJAK Anton';
   font-style: normal;
