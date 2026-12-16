@@ -1,9 +1,3 @@
-/* ==========================================================================
-   JEJAK — DEBAT KONFRONTASI
-   Ace Attorney-style debate overlay. Semua class berawalan "gd-" agar tidak
-   bertabrakan dengan UI GDevelop.
-   ========================================================================== */
-
 @font-face {
   font-family: "GD Franchise";
   src: url("../../assets/fonts/Franchise-Free-Bold.otf") format("opentype");
