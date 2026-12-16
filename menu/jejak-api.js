@@ -1,16 +1,3 @@
-/* ============================================================================
-   jejak-api.js - klien REST untuk backend laporan dampak lingkungan JEJAK.
-
-   Prinsip:
-   - Tidak memblokir gameplay: pengiriman event berjalan "fire and forget"
-     dengan retry singkat di belakang layar.
-   - Tidak wajib login: identitas pemain adalah session ID anonim (UUID) yang
-     disimpan di localStorage. "Mulai Game" membuat sesi baru.
-   - Idempoten: setiap event membawa eventId unik; retry memakai eventId yang
-     sama sehingga server bisa menolak duplikat.
-   - Semua kegagalan jaringan ditangkap dan hanya menjadi console.warn; game
-     tetap berjalan normal meskipun backend mati.
-   ========================================================================== */
 (function () {
   'use strict';
 
