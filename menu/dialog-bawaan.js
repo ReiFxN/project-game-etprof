@@ -1,35 +1,3 @@
-/* ============================================================================
-   dialog-bawaan.js — dialog warga memakai tampilan dialog bawaan game.
-
-   Game (code4.js) sudah punya dialog cerita: layar jadi letterbox, potret
-   besar tokoh masuk dari kanan, gelembung bicara naik dari bawah, dan nama
-   tokoh muncul di papan merah. Dialog Galih - Tukang Fotokopi memakai itu.
-   Warga pemberi quest harus terasa sama, jadi modul ini TIDAK memakai overlay
-   HTML: ia menggerakkan objek-objek dialog milik game itu sendiri, dengan
-   urutan animasi yang sama seperti di code4.js.
-
-   Objek yang dipakai (semua sudah ada di scene "Ingame Eksplor"):
-     letterbox_atas / letterbox_bawah   — bilah hitam atas & bawah (scaleY 1 -> 3)
-     Taks_teks_tuks_container           — gelembung bicara (y -552 -> 69)
-     identity_cont                      — papan nama kecil (x -717 -> 0)
-     name_ini_name                      — papan nama besar (x -799 -> 0)
-     Nama_Karak                         — teks nama besar (x -792 -> 7)
-     profil_karakter                    — teks profesi (x -717 -> 0)
-     dialognya_dialog                   — teks isi dialog (BBText, y -355 -> 266)
-     NPC_Bust                           — potret warga cerita (dibuat saat dipakai)
-     NPQuest_Bust                       — potret warga quest (satu animasi per warga)
-
-   Catatan penting:
-   - Game TIDAK dipause selama dialog. Animasi Tween butuh loop game tetap
-     berjalan. Jalan kaki Kevin ditahan lewat variabel scene indeks 8, variabel
-     yang sama yang dipakai dialog cerita bawaan.
-   - Potret memakai objek NPQuest_Bust: tiap warga punya animasinya sendiri
-     (potret-<id>.png, kanvas 919 x 1766 sama seperti potret warga cerita).
-     Ukuran & titik duduknya dihitung supaya sama dengan potret Galih_Bust.
-   - Ketik-per-karakter ditiru dari dialog bawaan: huruf muncul bertahap;
-     F / Spasi / Enter / klik menyelesaikan baris dulu, baru pindah baris.
-   ========================================================================== */
-
 (function () {
   'use strict';
 
