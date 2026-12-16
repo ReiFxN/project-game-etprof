@@ -8,16 +8,15 @@
   var BLACK = 'Black';
   var POHOHON = 'Pohohon';
 
-  // Variabel scene "Ingame Eksplor" (lihat script/engine/data.js).
+  // Variabel scene "Ingame Eksplor" 
   var V_RIGHT_VALUE = 4;   // Right_Value: posisi paling kiri panorama (Front.x)
-  var V_BATAS_KIRI = 5;    // Kasih_Angka
-  var V_BATAS_KANAN = 6;   // kasih_angka2
-  var V_NGOMONG = 8;       // ngomong: true saat dialog/debat terbuka
+  var V_BATAS_KIRI = 5;    
+  var V_BATAS_KANAN = 6;   
+  var V_NGOMONG = 8;      
 
   // Kecepatan jalan Kevin di kota.
   var KECEPATAN = 600;
 
-  // ID triggerOnce dipertahankan sama dengan event GDJS aslinya supaya
   // perilaku "sekali saat ditekan" tidak berubah.
   var ONCE_PAN_KIRI = 154990788;
   var ONCE_PAN_KANAN = 154996396;
@@ -95,7 +94,7 @@
       for (var i = 0; i < arr.length; i++) arr[i].setX(x);
     }
 
-    // 1. Batas kiri & langkah ke kiri.
+    // Batas kiri & langkah ke kiri.
     // Saat panorama belum bergeser (Front.x >= 0), Kevin berhenti di x = 100.
     if (adaYang(front, function (f) { return f.getX() >= 0; }) && !ngomong) {
       svar(runtimeScene, V_BATAS_KIRI).setNumber(100);
@@ -129,7 +128,7 @@
       }
     }
 
-    // 2. Jalan ke kiri: hadap kiri, animasi Walk, dorongan awal sekali.
+    // Jalan ke kiri: hadap kiri, animasi Walk, dorongan awal sekali.
     if (!ngomong && kiriDitekan() && sekali(runtimeScene, ONCE_HADAP_KIRI)) {
       for (var iKiri = 0; iKiri < kevin.length; iKiri++) {
         kevin[iKiri].getBehavior('Flippable').flipX(true);
@@ -138,7 +137,7 @@
       gaya(kevin, -speed, 0, 1);
     }
 
-    // 3. Panorama mentok kiri: rem semua gaya dan kembalikan Front ke x = 0.
+    // Panorama mentok kiri: rem semua gaya dan kembalikan Front ke x = 0.
     var frontMundur = ambilYang(front, function (f) { return f.getX() >= 0; });
     if (frontMundur.length) {
       hapusGaya(frontMundur);
@@ -147,7 +146,7 @@
       setXSemua(frontMundur, 0);
     }
 
-    // 4. Panorama mentok kanan: rem semua gaya dan kunci Front di Right_Value.
+    // Panorama mentok kanan: rem semua gaya dan kunci Front di Right_Value.
     var frontMaju = ambilYang(front, function (f) { return f.getX() <= rightValue; });
     if (frontMaju.length) {
       hapusGaya(frontMaju);
@@ -156,7 +155,7 @@
       setXSemua(frontMaju, rightValue);
     }
 
-    // 5. Kevin menyentuh batas kiri: tahan di batas + geser panorama ke kiri.
+    // Kevin menyentuh batas kiri: tahan di batas + geser panorama ke kiri.
     var batasKiri = svar(runtimeScene, V_BATAS_KIRI).getAsNumber();
     var kevinDiKiri = ambilYang(kevin, function (k) { return k.getX() <= batasKiri; });
     if (kevinDiKiri.length && !ngomong) {
@@ -174,7 +173,7 @@
       }
     }
 
-    // 6. Jalan ke kanan: hadap kanan, animasi Walk, dorongan awal sekali.
+    // Jalan ke kanan: hadap kanan, animasi Walk, dorongan awal sekali.
     if (kananDitekan() && !ngomong && sekali(runtimeScene, ONCE_HADAP_KANAN)) {
       for (var iKanan = 0; iKanan < kevin.length; iKanan++) {
         kevin[iKanan].getBehavior('Flippable').flipX(false);
@@ -183,7 +182,7 @@
       gaya(kevin, speed, 0, 1);
     }
 
-    // 7. Kevin menyentuh batas kanan: tahan di batas + geser panorama ke kanan.
+    // Kevin menyentuh batas kanan: tahan di batas + geser panorama ke kanan.
     var batasKanan = svar(runtimeScene, V_BATAS_KANAN).getAsNumber();
     var kevinDiKanan = ambilYang(kevin, function (k) { return k.getX() >= batasKanan; });
     if (kevinDiKanan.length && !ngomong) {
@@ -201,7 +200,7 @@
       }
     }
 
-    // 8. Semua tombol gerak dilepas: kembali Idle dan berhenti bergerak.
+    // Semua tombol gerak dilepas: kembali Idle dan berhenti bergerak.
     if ((dilepas(runtimeScene, 'a') || dilepas(runtimeScene, 'd') ||
          dilepas(runtimeScene, 'Right') || dilepas(runtimeScene, 'Left')) &&
         sekali(runtimeScene, ONCE_LEPAS_TOMBOL)) {
@@ -212,7 +211,7 @@
       hapusGaya(pohon);
     }
 
-    // 9. Suara langkah selama Kevin beranimasi Walk (tiap 0,34 detik).
+    // Suara langkah selama Kevin beranimasi Walk (tiap 0,34 detik).
     if (adaYang(kevin, function (k) {
       return k.getBehavior('Animation').getAnimationName() === 'Walk';
     })) {
