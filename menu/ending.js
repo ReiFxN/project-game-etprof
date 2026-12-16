@@ -1,23 +1,3 @@
-/* ============================================================================
-   ending.js — akhir cerita JEJAK di hari 3.
-
-   Hari 3 adalah tahap terakhir. Di sana Pak Rusdi hanya muncul di kota kedua
-   (Bazar), bukan di Siteba. Saat pemain menemui dan mengobrol dengannya, dialog
-   terima kasihnya dibaca, lalu layar ini tampil.
-
-   Nilai akhir dihitung dari dua hal yang dikerjakan pemain sepanjang cerita:
-
-     nilai debat  = jawaban tepat / seluruh jawaban   (enam debat warga)
-     nilai papan  = fasilitas dibangun / seluruh fasilitas (Papan Kota)
-
-   Nilai akhir = 60 % debat + 40 % papan. Di atas ambang 60 = ENDING BAIK,
-   di bawahnya = ENDING BURUK. Dua-duanya menutup cerita; yang membedakan isi
-   dan nada teksnya.
-
-   Modul ini hanya menggambar; angka debat dicatat menu/npc-quest.js, angka
-   papan dibaca dari menu/kota-papan.js.
-   ========================================================================== */
-
 (function () {
   'use strict';
 
