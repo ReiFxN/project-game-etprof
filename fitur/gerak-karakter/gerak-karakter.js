@@ -1,3 +1,22 @@
+/* ============================================================================
+   gerak-karakter.js — gerak Kevin di scene "Ingame Eksplor".
+
+   Logika fitur yang dulu tertanam sebagai event GDJS generated di code4.js
+   (eventsList1..eventsList7 + blok kecepatan/batas di eventsList461) dipindah
+   dan ditulis ulang di sini supaya gampang dibaca dan diubah. Berkas GDJS
+   generated-nya sendiri sekarang ada di script/engine/code4.js.
+
+   Yang diatur modul ini (dipanggil code4.js lewat gerakKarakter(runtimeScene)):
+   - Tombol jalan: A / panah kiri dan D / panah kanan.
+   - Animasi Walk / Idle dan arah hadap (Flippable).
+   - Kecepatan jalan Kevin: 600 px.
+   - Batas kiri/kanan Kevin: Kasih_Angka (indeks 5) dan kasih_angka2 (indeks 6).
+   - Kunci gerak saat dialog/debat: variabel scene ngomong (indeks 8).
+   - Pergeseran panorama kota: objek Front/Black/Pohohon dengan Right_Value
+     (indeks 4) sebagai posisi paling kiri panorama.
+   - Langkah kaki: suara langkah.ogg tiap 0,34 detik selama Kevin berjalan.
+   ========================================================================== */
+
 (function () {
   'use strict';
 
@@ -8,17 +27,19 @@
   var BLACK = 'Black';
   var POHOHON = 'Pohohon';
 
-  var V_RIGHT_VALUE = 4;   // Right_Value: posisi paling kiri (Front.x)
-  var V_BATAS_KIRI = 5;    
-  var V_BATAS_KANAN = 6;   
-  var V_NGOMONG = 8;       
+  // Variabel scene "Ingame Eksplor" (lihat script/engine/data.js).
+  var V_RIGHT_VALUE = 4;   // Right_Value: posisi paling kiri panorama (Front.x)
+  var V_BATAS_KIRI = 5;    // Kasih_Angka
+  var V_BATAS_KANAN = 6;   // kasih_angka2
+  var V_NGOMONG = 8;       // ngomong: true saat dialog/debat terbuka
 
-  var G_LOCATION_NOW = 9;
+  // Kecepatan jalan Kevin di kota.
+  var KECEPATAN = 600;
 
+  // ID triggerOnce dipertahankan sama dengan event GDJS aslinya supaya
   // perilaku "sekali saat ditekan" tidak berubah.
   var ONCE_PAN_KIRI = 154990788;
   var ONCE_PAN_KANAN = 154996396;
-  var ONCE_TURUN = 154984956;
   var ONCE_HADAP_KIRI = 154986340;
   var ONCE_HADAP_KANAN = 154993444;
   var ONCE_LEPAS_TOMBOL = 154998084;
@@ -74,18 +95,12 @@
   }
 
   gdjs.Ingame_32EksplorCode.gerakKarakter = function (runtimeScene) {
-    var lokasi = runtimeScene.getGame().getVariables()
-      .getFromIndex(G_LOCATION_NOW).getAsString();
-    svar(runtimeScene, V_SPEED).setNumber(
-      (lokasi === 'Rumah_Padang' || lokasi === 'Rumah_Batusangkar') ? 300 : 600
-    );
-
     var kevin = daftar(runtimeScene, KEVIN);
     var front = daftar(runtimeScene, FRONT);
     var black = daftar(runtimeScene, BLACK);
     var pohon = daftar(runtimeScene, POHOHON);
     var ngomong = svar(runtimeScene, V_NGOMONG).getAsBoolean();
-    var speed = svar(runtimeScene, V_SPEED).getAsNumber();
+    var speed = KECEPATAN;
 
     function kiriDitekan() {
       return tekan(runtimeScene, 'a') || tekan(runtimeScene, 'Left');
@@ -99,7 +114,7 @@
       for (var i = 0; i < arr.length; i++) arr[i].setX(x);
     }
 
-    // Batas kiri & langkah ke kiri.
+    // 1. Batas kiri & langkah ke kiri.
     // Saat panorama belum bergeser (Front.x >= 0), Kevin berhenti di x = 100.
     if (adaYang(front, function (f) { return f.getX() >= 0; }) && !ngomong) {
       svar(runtimeScene, V_BATAS_KIRI).setNumber(100);
@@ -119,6 +134,7 @@
       svar(runtimeScene, V_BATAS_KIRI).setNumber(900);
     }
 
+    // Batas kanan: 980 saat panorama masih bisa bergeser, 1700 di ujung peta.
     var rightValue = svar(runtimeScene, V_RIGHT_VALUE).getAsNumber();
     if (adaYang(front, function (f) { return f.getX() > rightValue; }) && !ngomong) {
       svar(runtimeScene, V_BATAS_KANAN).setNumber(980);
@@ -132,17 +148,7 @@
       }
     }
 
-    // 3. Gerak vertikal sederhana: tombol S menurunkan Kevin ke lantai (y 1080).
-    var kevinTurun = ambilYang(kevin, function (k) { return k.getY() > 1080; });
-    if (kevinTurun.length && tekan(runtimeScene, 's') &&
-        sekali(runtimeScene, ONCE_TURUN)) {
-      hapusGaya(kevinTurun);
-      for (var iTurun = 0; iTurun < kevinTurun.length; iTurun++) {
-        kevinTurun[iTurun].setY(1080);
-      }
-    }
-
-    // 4. Jalan ke kiri: hadap kiri, animasi Walk, dorongan awal sekali.
+    // 2. Jalan ke kiri: hadap kiri, animasi Walk, dorongan awal sekali.
     if (!ngomong && kiriDitekan() && sekali(runtimeScene, ONCE_HADAP_KIRI)) {
       for (var iKiri = 0; iKiri < kevin.length; iKiri++) {
         kevin[iKiri].getBehavior('Flippable').flipX(true);
@@ -151,7 +157,7 @@
       gaya(kevin, -speed, 0, 1);
     }
 
-    // 5. Panorama mentok kiri: rem semua gaya dan kembalikan Front ke x = 0.
+    // 3. Panorama mentok kiri: rem semua gaya dan kembalikan Front ke x = 0.
     var frontMundur = ambilYang(front, function (f) { return f.getX() >= 0; });
     if (frontMundur.length) {
       hapusGaya(frontMundur);
@@ -160,7 +166,7 @@
       setXSemua(frontMundur, 0);
     }
 
-    // 6. Panorama mentok kanan: rem semua gaya dan kunci Front di Right_Value.
+    // 4. Panorama mentok kanan: rem semua gaya dan kunci Front di Right_Value.
     var frontMaju = ambilYang(front, function (f) { return f.getX() <= rightValue; });
     if (frontMaju.length) {
       hapusGaya(frontMaju);
@@ -169,7 +175,7 @@
       setXSemua(frontMaju, rightValue);
     }
 
-    // 7. Kevin menyentuh batas kiri: tahan di batas + geser panorama ke kiri.
+    // 5. Kevin menyentuh batas kiri: tahan di batas + geser panorama ke kiri.
     var batasKiri = svar(runtimeScene, V_BATAS_KIRI).getAsNumber();
     var kevinDiKiri = ambilYang(kevin, function (k) { return k.getX() <= batasKiri; });
     if (kevinDiKiri.length && !ngomong) {
@@ -187,7 +193,7 @@
       }
     }
 
-    // 8. Jalan ke kanan: hadap kanan, animasi Walk, dorongan awal sekali.
+    // 6. Jalan ke kanan: hadap kanan, animasi Walk, dorongan awal sekali.
     if (kananDitekan() && !ngomong && sekali(runtimeScene, ONCE_HADAP_KANAN)) {
       for (var iKanan = 0; iKanan < kevin.length; iKanan++) {
         kevin[iKanan].getBehavior('Flippable').flipX(false);
@@ -196,7 +202,7 @@
       gaya(kevin, speed, 0, 1);
     }
 
-    // 9. Kevin menyentuh batas kanan: tahan di batas + geser panorama ke kanan.
+    // 7. Kevin menyentuh batas kanan: tahan di batas + geser panorama ke kanan.
     var batasKanan = svar(runtimeScene, V_BATAS_KANAN).getAsNumber();
     var kevinDiKanan = ambilYang(kevin, function (k) { return k.getX() >= batasKanan; });
     if (kevinDiKanan.length && !ngomong) {
@@ -214,9 +220,8 @@
       }
     }
 
-    // 10. Semua tombol gerak dilepas: kembali Idle dan berhenti bergerak.
-    if ((dilepas(runtimeScene, 'w') || dilepas(runtimeScene, 's') ||
-         dilepas(runtimeScene, 'a') || dilepas(runtimeScene, 'd') ||
+    // 8. Semua tombol gerak dilepas: kembali Idle dan berhenti bergerak.
+    if ((dilepas(runtimeScene, 'a') || dilepas(runtimeScene, 'd') ||
          dilepas(runtimeScene, 'Right') || dilepas(runtimeScene, 'Left')) &&
         sekali(runtimeScene, ONCE_LEPAS_TOMBOL)) {
       animasi(kevin, 'Idle');
@@ -226,7 +231,7 @@
       hapusGaya(pohon);
     }
 
-    // 11. Suara langkah selama Kevin beranimasi Walk (tiap 0,34 detik).
+    // 9. Suara langkah selama Kevin beranimasi Walk (tiap 0,34 detik).
     if (adaYang(kevin, function (k) {
       return k.getBehavior('Animation').getAnimationName() === 'Walk';
     })) {

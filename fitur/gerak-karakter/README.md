@@ -11,8 +11,7 @@ menjalankan logika gerak.
 
 - Tombol jalan: `A` / panah kiri dan `D` / panah kanan.
 - Animasi `Walk` / `Idle` dan arah hadap (`Flippable`).
-- Kecepatan: variabel scene `Speed_Kamu` (indeks 13) - 300 di dalam rumah,
-  600 di kota.
+- Kecepatan jalan: 600 px (tetap; tidak ada lagi mode jalan pelan di rumah).
 - Batas kiri/kanan Kevin: `Kasih_Angka` (indeks 5) dan `kasih_angka2` (indeks 6).
 - Kunci gerak saat dialog/debat: variabel scene `ngomong` (indeks 8).
 - Pergeseran panorama kota: objek `Front`/`Black`/`Pohohon` dengan `Right_Value`
