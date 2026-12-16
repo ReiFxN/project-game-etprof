@@ -1,20 +1,3 @@
-/* ============================================================================
-   about.js — halaman "Tentang Game" JEJAK untuk scene About.
-
-   Scene About bawaan GDevelop (ruang pameran, kartu tanya-jawab)
-   tidak lagi ditampilkan. Saat scene aktif bernama "About", modul ini
-   menampilkan overlay HTML satu layar penuh berisi tujuan game dan kredit
-   pembuatnya, memakai ilustrasi, ikon, dan lencana buatan sendiri di
-   menu/assets/about/.
-
-   Isi utama:
-     - Tujuan game: membangun kesadaran masyarakat tentang iklim sekitarnya.
-     - Kredit: Dibuat oleh Kelompok 11.
-     - Tombol "Kembali ke Menu" (atau Esc) kembali ke Main_Menu.
-
-   Untuk pengujian tersedia window.__jejakAbout:
-     terbuka(), tampil(), sembunyi(), kembali(), status().
-   ========================================================================== */
 (function () {
   'use strict';
 
